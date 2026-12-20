@@ -337,6 +337,49 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   .hero-stats div{flex-basis:44%}
   .hero-stats div:nth-child(even){border-right:0}
 }
+
+/* ---------- 00 premise ---------- */
+.premise-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 28px}
+.premise-stats div{background:var(--paper);padding:16px 16px 14px;min-width:0}
+.premise-stats b{display:block;font-family:var(--serif);font-size:clamp(24px,2.35vw,32px);font-weight:700;color:var(--ink);line-height:1.15;white-space:nowrap}
+.premise-stats b i{font-style:normal;font-family:var(--sans);font-size:11px;font-weight:400;color:var(--muted);margin-left:3px}
+.premise-stats span{display:block;margin-top:6px;font-size:11.5px;color:var(--ink2);line-height:1.65}
+.premise-lead{max-width:800px;font-size:15px;line-height:1.95;color:var(--ink2);margin:0 0 22px}
+.premise-lead b{color:var(--ink);font-weight:600}
+.premise-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:24px}
+.premise-card{border:1px solid var(--line);border-radius:14px;padding:18px 18px 16px;background:rgba(255,255,255,.34)}
+.premise-card .p-k{font-family:var(--mono);font-size:9.5px;letter-spacing:.14em;color:var(--accent)}
+.premise-card h4{font-family:var(--serif);font-size:18px;margin:7px 0 8px;line-height:1.4}
+.premise-card p{font-size:13px;line-height:1.85;color:var(--ink2);margin:0}
+.premise-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:26px}
+.premise-flow div{border-top:2px solid var(--accent);padding:12px 12px 6px;background:rgba(255,255,255,.28)}
+.premise-flow b{display:block;font-size:13px;margin-bottom:4px;color:var(--ink)}
+.premise-flow p{font-size:12px;color:var(--ink2);line-height:1.75;margin:0}
+.premise-two{display:grid;grid-template-columns:1.05fr .95fr;gap:18px;margin-top:26px}
+.premise-box{border:1px solid var(--line);border-radius:14px;padding:18px 20px 16px;background:rgba(255,255,255,.32);min-width:0}
+.premise-box h5{font-family:var(--mono);font-size:10px;font-weight:500;letter-spacing:.13em;color:var(--accent);margin:0 0 10px;text-transform:uppercase}
+.premise-box ul{margin:0;padding-left:16px}
+.premise-box li{font-size:12.8px;line-height:1.85;color:var(--ink2);margin-bottom:6px}
+.premise-box li:last-child{margin-bottom:0}
+.premise-box li b{color:var(--ink);font-weight:600}
+.premise-books{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin-top:2px}
+.premise-books span{font-size:12.5px;line-height:1.75;color:var(--ink2)}
+.premise-books b{color:var(--ink);font-weight:600}
+.premise-note{margin:14px 0 0;font-size:11.5px;line-height:1.8;color:var(--faint)}
+@media(max-width:1080px){
+  .premise-stats{grid-template-columns:repeat(3,1fr)}
+  .premise-grid{grid-template-columns:1fr}
+  .premise-two{grid-template-columns:1fr}
+}
+@media(max-width:720px){
+  .premise-stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .premise-stats b{font-size:24px}
+  .premise-flow{grid-template-columns:1fr}
+  .premise-books{grid-template-columns:1fr}
+  .premise-stats div:nth-child(5){grid-column:1 / -1}
+  .premise-card{padding:16px}
+  .premise-box{padding:16px}
+}
 @media(prefers-reduced-motion:reduce){
   *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
   .rv{opacity:1;transform:none}
@@ -347,6 +390,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
 <aside class="rail">
   <div class="brand"><b>精力图库</b><span>ENERGY ATLAS</span></div>
   <nav id="railnav">
+    <a href="#premise"><em>00</em>认知前提</a>
     <a href="#model"><em>01</em>五层模型</a>
     <a href="#day"><em>02</em>一天的地图</a>
     <a href="#graph"><em>03</em>知识图谱</a>
@@ -357,10 +401,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <a href="#start"><em>08</em>14 天起步</a>
     <a href="#sources"><em>09</em>三本书</a>
   </nav>
-  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br>指南 · 量表（2026-12 补充）</div>
+  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br>指南 · 量表（2026-12 补充）<br>注意力与平民书单（2026-12）</div>
 </aside>
 <nav class="topnav" id="topnav">
-  <a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#screen">量表</a><a href="#audit">自测</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
+  <a href="#premise">前提</a><a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#screen">量表</a><a href="#audit">自测</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
 </nav>
 
 <main>
@@ -382,9 +426,76 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       <span><i class="dot" style="background:var(--lo)"></i>《精力管理》洛尔 &amp; 施瓦茨</span>
       <span><i class="dot" style="background:var(--pa)"></i>《科学休息》庞</span>
     </div>
-    <div class="scrollhint">向下 ↓ 五层模型 · 24 小时地图 · 42 个概念 · 量表分流 · 自测 · 15 张能力卡</div>
+    <div class="scrollhint">向下 ↓ 认知前提 · 五层模型 · 24 小时地图 · 42 个概念 · 量表分流 · 自测 · 15 张能力卡</div>
   </div>
 </header>
+
+<!-- ================= 00 PREMISE ================= -->
+<section class="sec" id="premise">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">00</div>
+      <div>
+        <span class="kicker">THE PREREQUISITE · ATTENTION FIRST</span>
+        <h2>认知前提：先拿回注意力，再谈精力</h2>
+        <p>时间没有变少，是注意力被重新分配了。流媒体不是“一种娱乐”，它已经是多数人一天里最大的一笔时间支出，还常常发生在最不该花的时间里。先把这件事看清楚，后面的五层模型才用得动。</p>
+      </div>
+    </div>
+    <div class="premise-stats">
+      <div><b>162<i>分钟/日</i></b><span>短视频人均单日使用时长，居各应用首位（2025）</span></div>
+      <div><b>10.74<i>亿</i></b><span>短视频用户，网民使用率 95.4%（2025-12）</span></div>
+      <div><b>≈180<i>分钟/日</i></b><span>大学生日均短视频（青少年 94 分钟，职场人 137 分钟）</span></div>
+      <div><b>47<i>秒</i></b><span>人在单一屏幕上的平均停留；2004 年约为 2.5 分钟</span></div>
+      <div><b>42.1<i>%</i></b><span>日均刷短视频超 4 小时的青少年中，抑郁风险检出比例</span></div>
+    </div>
+    <p class="premise-lead"><b>这不是“你不够自律”。</b>你面对的是几十万人用 A/B 测试打磨出来的注意力产品：视频永远没有“看完”的那一刻，下一条永远可能更对口味。把机制看清楚，是为了把力气用对地方——改环境、设规则、补睡眠，而不是每天跟意志力硬拼。</p>
+    <div class="premise-grid">
+      <div class="premise-card"><span class="p-k">01 · SUPPLY</span><h4>无限供给：没有终点</h4><p>全屏、自动播、上滑即换，一条 15–60 秒。传统视频有片尾，信息流没有；大脑等不到“看完了”的信号，于是停不下来。</p></div>
+      <div class="premise-card"><span class="p-k">02 · REWARD</span><h4>不确定的奖励最上头</h4><p>下一条可能很无聊，也可能刚好戳中你。这种“时好时坏”的不确定奖励，比稳定可预期的奖励更能维持反复动作；推荐算法再把命中率不断调高。</p></div>
+      <div class="premise-card"><span class="p-k">03 · ESCAPE</span><h4>刷，常常是为了不难受</h4><p>无聊、压力、孤单、不想面对任务时，手指一滑就有即时缓解。缓解来得快、去得也快，还留下时间账和愧疚——于是更需要下一次缓解。</p></div>
+    </div>
+    <div class="premise-flow">
+      <div><b>① 碎片化切换</b><p>每次切任务都有“注意残留”；被打断后回到原任务平均要 25 分钟左右，且近一半的打断是自己主动的。</p></div>
+      <div><b>② 睡眠被挤占</b><p>“再刷 5 分钟”变成就寝延迟。大学生短视频成瘾与睡眠拖延正相关，就寝延迟是主要中介路径之一。</p></div>
+      <div><b>③ 情绪变差</b><p>被动、失控地刷与更高的焦虑、抑郁和更低的幸福感相关；只是“总时长”与常规使用的关联很弱。</p></div>
+      <div><b>④ 更需要即时缓解</b><p>第二天更累、注意力更散、任务堆得更多 → 更想逃进屏幕。这是闭环，比单次“刷太久”更难跳出。</p></div>
+    </div>
+    <div class="premise-two">
+      <div class="premise-box">
+        <h5>证据边界 · 别被流行说法带跑</h5>
+        <ul>
+          <li><b>“脑腐”是热词，不是诊断。</b>2024 年牛津年度词；牛津词典自己注明，目前没有证据表明刷屏会让人脑“实际退化”。</li>
+          <li><b>相关 ≠ 因果。</b>现有研究多为横断面、自评；也可能是本来焦虑、注意力更差的人更容易刷，方向可能是双向的。</li>
+          <li><b>问题不只在“时长”，更在模式。</b>荟萃分析里，问题性/失控使用与抑郁、焦虑的关联（r≈0.34–0.38）明显强于常规使用（r≈0.02–0.09，且不稳定）。</li>
+          <li><b>不是越少越好。</b>大学生与成年人每天 30–60 分钟时心理状态较好，超过后下降；先砍“睡前 + 失控时段”，比一刀切卸载更可持续。</li>
+        </ul>
+      </div>
+      <div class="premise-box">
+        <h5>平民版反制 · 不花钱，先做这 5 件</h5>
+        <ul>
+          <li><b>① 手机出卧室。</b>买个十块钱的闹钟。睡眠是精力的地基，这一条收益最大。</li>
+          <li><b>② 给“刷”一个合法时段。</b>比如晚饭后 20:00–20:30，计划内的娱乐不算分心；其他时间不打开。</li>
+          <li><b>③ 给入口加摩擦。</b>卸载 App、把图标移出首屏、关自动播放、灰度屏、退出登录；想刷时多一步就够挡掉一半。</li>
+          <li><b>④ 睡前 60 分钟降刺激。</b>不刷短视频、不追自动连载，换成洗澡、拉伸、纸质书或音频。</li>
+          <li><b>⑤ 练无聊耐受。</b>散步不带手机、吃饭只看饭、一次只做一件事；无聊会过去，滑屏才让它延长。</li>
+        </ul>
+      </div>
+    </div>
+    <div class="premise-box" style="margin-top:18px">
+      <h5>平民书单与免费资料 · 先借后买</h5>
+      <div class="premise-books">
+        <span><b>先建立认知</b>　《注意力危机》约翰·海利（新华 2022）；《数字极简》卡尔·纽波特（九州 2024）；《不可打扰》尼尔·埃亚尔（中信 2022）</span>
+        <span><b>睡眠与恢复</b>　《睡眠革命》尼克·利特尔黑尔斯（北京联合 2017）；《我们为什么要睡觉？》马修·沃克（北京联合 2021）；《状态的科学》斯图尔伯格 &amp; 马格内斯（九州 2021）</span>
+        <span><b>孩子与家庭</b>　《焦虑的一代》乔纳森·海特（中国纺织 2025）；《动态专注力》格洛丽亚·马克（机械工业 2025）</span>
+        <span><b>免费官方</b>　《健康中国行动（2019—2030）》；《中国居民膳食指南（2022）》核心准则；12356 心理援助热线（免费）</span>
+        <span><b>在哪看</b>　省/市图书馆借书证（多数馆可免费借电子书）；微信读书免费体验卡；国图数字资源</span>
+        <span><b>延伸</b>　《娱乐至死》波兹曼；《注意力商人》吴修铭；《浅薄》尼古拉斯·卡尔</span>
+      </div>
+      <p class="premise-note">怎么读：先读 1 本认知（《注意力危机》或《数字极简》）＋ 1 本睡眠（《睡眠革命》或《我们为什么要睡觉？》），需要再补。别把“多巴胺排毒”“7 天戒断”当处方——它们没有可靠试验支持；你需要的只是把睡前和失控时段要回来。完整书单、免费资料与链接见仓库的《认知前提与平民书单》。</p>
+    </div>
+    <p class="note" style="margin-top:18px">读到这里，下一步：用 <b>04 量表分流</b> 看睡眠与情绪是否已到求助线，再回到 <b>01 五层模型</b> 从最低的一层开始修。</p>
+  </div>
+</section>
 
 <!-- ================= 01 MODEL ================= -->
 <section class="sec" id="model">
