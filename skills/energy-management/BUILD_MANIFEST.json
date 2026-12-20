@@ -32,7 +32,7 @@
   "bundle_id": "bundle.energy-management",
   "bundle_sha256": "d9219b15bd4592cdcf636f5ab18cf4d1ac962dabad12dd2268304ed6fa2d162f",
   "variant": "single",
-  "run_id": "run-20261221-002926-c6552c",
+  "run_id": "run-20261221-003607-010983",
   "decision": {
     "schema_version": 1,
     "requested": "single",
