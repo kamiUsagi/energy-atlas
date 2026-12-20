@@ -1,23 +1,23 @@
 schema_version: 1
 bundle_id: bundle.energy-management
 book:
-  title: 精力管理四书合编（《精力管理》《精力管理手册》《科学休息》《昼夜节律的密码》）
-  author: 吉姆·洛尔 & 托尼·施瓦茨；张萌；亚历克斯·索勇-金·庞；萨钦·潘达
+  title: 精力管理三书合编（《精力管理》《科学休息》《昼夜节律的密码》）
+  author: 吉姆·洛尔 & 托尼·施瓦茨；亚历克斯·索勇-金·庞；萨钦·潘达
   source_pack: books/energy-management
-  baseline_tag: v1-four-books-2003-2022
+  baseline_tag: v2-three-books-evidence-purged
 entry:
   name: energy-management
   description: |
-    把四本书合成一套日常精力管理系统：昼夜节律定"何时做"（晨光、进食窗口、睡眠窗口），90–120 分钟波动节律定"做多久休多久"，体能/情感/思维/意志四源定"哪里漏电"，科学休息与仪式习惯定"怎么落地"。
-    当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释四本书的主张与分歧。
+    把三本书里证据较硬的结论合成一套日常精力管理系统：昼夜节律定"何时做"（晨光、进食窗口、睡眠窗口），分段工作法定"做多久休多久"，体能/情感/思维三源定"哪里漏电"，恢复与仪式习惯定"怎么落地"。无出处、与更强证据冲突或仅属个人经验的内容（如 4 点起床、21 天习惯、咖啡盹、价值测评、深层游戏、90 分钟生理周期）已剔除。
+    当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释三本书的主张与分歧（仅限证据可查的部分）。
     不适用于：睡眠障碍/代谢病/心血管病等临床诊断与治疗、药物与补剂剂量决定、心理治疗、未成年人喂养与孕产妇方案、企业排班制度设计、原文逐字检索。
   core_principles:
   - 管精力，不是挤时间：先看能量供给与恢复，再谈日程与效率。
   - 时间是底层变量：昼夜节律决定"何时做"——晨光锚定早晨，所有进食压进白天窗口，睡眠守住 7–8 小时与入睡后前 4 小时。
-  - 波动而非直线：清醒时约 90–120 分钟一个活跃—休整周期；消耗越界与恢复不足同样削弱精力。
-  - 四源互补：体能是地基，情感、思维、意志各有各的肌肉与账户，睡够和咖啡因不能替代它们。
-  - 休息是主动技能：深度工作每天约 4 小时是上限；休息要主动设计（放松、控制、掌控体验、剥离），不是工作的剩余。
-  - 改变靠系统不靠自律：一次一项、具体到时间地点的仪式习惯，30–60 天固化，用每日自查与亲近者他评校准。
+  - 分段而非硬撑：高强度专注 60–120 分钟就该换频道休息（这是工作法，不是精确的生理定律）；消耗越界与恢复不足同样削弱精力。
+  - 三源互补：体能是地基，情感与思维各有各的"肌肉"，睡够和咖啡因不能替代它们。
+  - 休息是主动技能：高产者每天高强度原创工作常见上限约 4 小时（观察，不是定律）；休息要主动设计（放松、控制、掌控体验、剥离），不是工作的剩余。
+  - 改变靠系统不靠自律：一次一项、具体到时间地点的仪式习惯，一般需要约 2–3 个月（个体差异 18–254 天），用每日自查与亲近者他评校准。
   - 先做证据硬、风险低的事：人体实验/生理机制 > 动物实验 > 名人轶事与个人经验；有疾病或用药先就医。
   out_of_scope:
   - 睡眠障碍（失眠症、睡眠呼吸暂停）、代谢病、心血管病、进食障碍、抑郁焦虑等的诊断与治疗
@@ -32,10 +32,10 @@ entry:
   - 用户处于进食障碍风险（极端节食、暴食催吐、体重过低）时，禁用限制饮食窗口方案。
   - 用户问孕妇、哺乳期、1 型糖尿病、用胰岛素或降糖药者的断食/运动方案时，不给具体方案，建议遵医嘱。
   - 用户要求"保证有效/多久一定见效"时，明确不做承诺，并标注每条建议的证据等级。
-  - 意图超出四书范围（如纯时间管理软件、职场政治）时直说超出范围，不硬套。
+  - 意图超出三书范围（如纯时间管理软件、职场政治）时直说超出范围，不硬套。
 router_entry:
   name: energy-management-router
-  description: 精力管理四书合编的来源路由入口，按意图加载对应能力卡并说明适用边界。
+  description: 精力管理三书合编的来源路由入口，按意图加载对应能力卡并说明适用边界。
 promotion_budget: 8
 capabilities:
 - capability_id: cap.energy-management.energy-audit
@@ -45,22 +45,22 @@ capabilities:
   title: 精力审计：波点图与四源自评
   importance: critical
   importance_rationale: 所有后续安排的入口；用户最常单独问"我为什么总累、从哪开始"；有独立输入输出（7 天记录→分数表→第一优先项）；不依赖其他卡即可跑；每次重启计划复用。
-  one_liner: 先连记 7 天每小时 0–10 分的精力波点图，再用输入/输出/守恒与四源自评找最低分项，只修一项。
+  one_liner: 先连记 7 天每小时 0–10 分的精力波点图（自评记录，非量表），再用四源自评与他评找出最该修的一项。
   intents:
   - 不知道自己一天什么时候精力最好
   - 总累但说不清是睡、吃、情绪还是没动力
   - 想开始精力管理但不知从哪一步起
   - 想评估自己这套作息到底行不行
-  keywords: [精力自评, 波点图, 能量金三角, 精力审计, 四源, energy audit]
+  keywords: [精力自评, 波点图, 精力审计, 四源, 他评, energy audit]
   also_read: [chrono-schedule, circadian-anchor, sleep-window]
   card: cards/energy-audit.md
   frontmatter:
-    description: 用户说"不知道自己什么时候精力好""总累但说不清哪出问题""想开始精力管理从哪步起"时调用；产出 7 天波点图、输入/输出/守恒自评与唯一优先项。
+    description: 用户说"不知道自己什么时候精力好""总累但说不清哪出问题""想开始精力管理从哪步起"时调用；产出 7 天波点图、四源自评与他评、唯一优先项。
     tags: [energy, audit, self-assessment]
   source_evidence:
   - source_id: src-zhangmeng
     version_id: zhangmeng-2019
-    location: P38–P40 波点图；P48–P52 能量金三角自评；P13 效能三角形
+    location: P38–P40 波点图（仅采用自评记录表）
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P27–P28 三步骤；P199–P207 问卷与他评
@@ -77,7 +77,7 @@ capabilities:
   slug: circadian-anchor
   title: 昼夜节律锚定：晨光、固定起床、夜间降光
   importance: critical
-  importance_rationale: 四书共同的地基；独立意图高频（早起难、晚上精神、周一像倒时差）；输入输出明确；每天复用。
+  importance_rationale: 三书共同的地基；独立意图高频（早起难、晚上精神、周一像倒时差）；输入输出明确；每天复用。
   one_liner: 起床时间每天固定（周末不晚 2 小时），醒后尽快见 5–15 分钟户外晨光，白天凑够 1 小时≥1000 勒克斯，入夜关顶灯降色温。
   intents:
   - 早上起不来、起来也昏沉
@@ -127,9 +127,6 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P70–P73 睡眠与睡前仪式
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P74–P78 睡眠时长自测
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -140,8 +137,8 @@ capabilities:
   slug: eating-window
   title: 进食窗口：限制时间饮食与三餐节律
   importance: high
-  importance_rationale: 代谢与午后崩塌的高频问题；四书在这里有真实分歧（少食多餐 vs 限时进食），需要裁决规则；独立输入输出。
-  one_liner: 把一天所有入口食物压进 12→10→8 小时窗口，第一口在起床后 1 小时内、最后一口距睡前 3–4 小时；想减重与代谢优先限时，体量大/易低血糖者走三餐加规律加餐。
+  importance_rationale: 代谢与午后崩塌的高频问题；三书在这里有真实分歧（少食多餐 vs 限时进食），需要裁决规则；独立输入输出。
+  one_liner: 把一天所有入口食物压进 12→10→8 小时窗口，第一口在起床后 1 小时内、最后一口距睡前 3–4 小时；窗口的可靠作用是减少夜宵与无意识进食，人体 RCT 显示其额外减重收益有限；体弱或易低血糖者走三餐规律。
   intents:
   - 想减重但不想算卡路里
   - 晚饭太晚、睡前夜宵、早上没胃口
@@ -151,7 +148,7 @@ capabilities:
   also_read: [circadian-anchor, chrono-schedule, energy-audit]
   card: cards/eating-window.md
   frontmatter:
-    description: 用户问"怎么吃/几点吃/不吃早餐行不行/少食多餐还是断食/下午想吃甜食"时调用；给 12→10→8 小时窗口阶梯、第一口与最后一口规则，并裁决分餐与限时进食的冲突。
+    description: 用户问"怎么吃/几点吃/不吃早餐行不行/少食多餐还是断食/下午想吃甜食"时调用；给 12→10→8 小时窗口阶梯、第一口与最后一口规则，并如实说明限时进食在人体试验中的证据边界。
     tags: [nutrition, TRE, meal-timing]
   source_evidence:
   - source_id: src-circadian
@@ -160,9 +157,6 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P66 5–6 小餐；P70 血糖与进食
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P64–P70 低GI早餐与饮水；P93–P94 饮食比例
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -187,9 +181,6 @@ capabilities:
     description: 用户问"一天怎么排/重要的事放几点/上午没状态下午才清醒/日程总做不完"时调用；产出 24 小时可控×精力四象限表与一份错峰日程。
     tags: [schedule, priority, energy]
   source_evidence:
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P225–P226 时间四象限；P133–P136 低谷处置
   - source_id: src-circadian
     version_id: panda-2022
     location: P135–P136 10–15 点黄金窗
@@ -204,28 +195,25 @@ capabilities:
   revision: 1
   status: active
   slug: ultradian-blocks
-  title: 90 分钟节律：专注块与微休息
+  title: 专注块与微休息：分段工作，真正换频道
   importance: high
-  importance_rationale: 四书共识度最高的操作性规则；高频意图"一坐几小时越干越废"；可直接改造会议与个人日程。
-  one_liner: 每 90–120 分钟离开任务真正换频道 5–15 分钟；会议每 90 分钟休 15 分钟且休息不谈工作；休息要离开屏幕与工位。
+  importance_rationale: 三书共识度最高的操作性规则；高频意图"一坐几小时越干越废"；可直接改造会议与个人日程。
+  one_liner: 把工作切成 60–120 分钟的专注块，块间离开屏幕真正换频道 5–15 分钟；会议每 90 分钟休 15 分钟且休息不谈工作（经验规则，可用 25+5 调整）。
   intents:
   - 一坐就是三四个小时，越到后面越看不进去
   - 会开到后段没人清醒
   - 不知道多久该休息一次、休息时干什么
   - 休息刷手机反而更累
-  keywords: [90分钟, 次昼夜节律, BRAC, 微休息, 会议, 休息, break, ultradian]
+  keywords: [90分钟, 专注块, 微休息, 会议, 休息, break, ultradian]
   also_read: [chrono-schedule, ritual-design, walk-and-breakthrough]
   card: cards/ultradian-blocks.md
   frontmatter:
-    description: 用户说"坐久了效率越来越低/会议后段没人醒/多久休一次/休息刷手机更累"时调用；给 90–120 分钟专注块、5–15 分钟微休息菜单与 90+15 会议规则。
+    description: 用户说"坐久了效率越来越低/会议后段没人醒/多久休一次/休息刷手机更累"时调用；给 60–120 分钟专注块、5–15 分钟微休息菜单与 90+15 会议规则（并说明 90 分钟只是经验规则）。
     tags: [ultradian, breaks, meetings]
   source_evidence:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P45–P47 BRAC；P49 会议 90+15；P84 90–120 分钟；P209
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P124–P126 见缝插针休息五方式
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P54–P55 顶尖小提琴生 80–90 分钟一段
@@ -240,7 +228,7 @@ capabilities:
   title: 每天四小时深度工作与早晨惯例
   importance: high
   importance_rationale: 独立且反直觉的主张，用户会专门问"一天真只能干四小时？""怎么建早晨惯例"；有明确交付物（上午骨架）。
-  one_liner: 把最需原创的活装进每天 2–3 段 90–120 分钟、合计约 4 小时的深度工作，首段放早晨惯例之后；其余时间安排轻活、散步与恢复。
+  one_liner: 把最需原创的活装进每天 2–3 段 60–120 分钟、合计约 4 小时的深度工作（高产者的常见上限，非定律；新手 1–2 小时正常），首段放早晨惯例之后。
   intents:
   - 每天很忙却没产出、工时不等于成果
   - 想把最难的活放上午但不知道几点开始
@@ -297,28 +285,25 @@ capabilities:
   revision: 1
   status: active
   slug: power-nap
-  title: 小睡：20 分钟恢复、按时间点定制与咖啡盹
+  title: 小睡：20–30 分钟恢复、按时间点定制
   importance: high
-  importance_rationale: 最常单独提问“午睡多久/能不能睡/睡了更困”；四书都有数据且存在时长分歧，需裁决。
-  one_liner: 午后（起床后约 6 小时）睡 20–30 分钟、不超 40 分钟；要创造力可选约 1 小时整周期；咖啡盹只在 13 点前且不影响夜间睡眠时用；失眠者不午睡。
+  importance_rationale: 最常单独提问“午睡多久/能不能睡/睡了更困”；三书都有数据且存在时长分歧，需裁决。
+  one_liner: 午后（起床后约 6 小时）睡 20–30 分钟、不超 40 分钟；要创造力可考虑约 1 小时整周期但醒后有迟钝期；失眠者不午睡。咖啡盹证据弱，已剔除。
   intents:
   - 午饭后困得不行、下午三四点头昏
   - 想午睡又怕越睡越昏
   - 咖啡和午睡能不能一起用
   - 晚上睡不好，白天能不能补觉
-  keywords: [午睡, 小睡, nap, 咖啡盹, 20分钟, 中午, 睡眠惯性]
+  keywords: [午睡, 小睡, nap, 20分钟, 中午, 睡眠惯性]
   also_read: [sleep-window, circadian-anchor, ultradian-blocks]
   card: cards/power-nap.md
   frontmatter:
-    description: 用户问"午睡睡多久/睡了更困/咖啡盹有没有用/晚上失眠白天能不能补觉"时调用；给 20–30 分钟恢复型、1 小时创造型与失眠/超时的边界。
+    description: 用户问"午睡睡多久/睡了更困/晚上失眠白天能不能补觉"时调用；给 20–30 分钟恢复型、1 小时创造型与失眠/超时的边界。
     tags: [nap, sleep, timing]
   source_evidence:
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P84–P97 午睡实验与时间点定制
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P79–P83 小睡 20–30 分钟与 Nap-A-Latte
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P72–P75 午间小憩与 NASA 数据
@@ -336,28 +321,25 @@ capabilities:
   title: 情绪熔断与心理剥离
   importance: high
   importance_rationale: 情绪外溢与下班反刍是高频痛点；有可执行短流程（呼吸/暂停句/复述/剥离）；需边界提示（不用于掩盖霸凌等）。
-  one_liner: 情绪上来先停手：3 次吸—6 次呼（或吸3屏3呼6做8组）、预设暂停句与咒语；下班—周末—休假做心理剥离，用占注意力的活动把工作赶出脑子。
+  one_liner: 情绪上来先停嘴：延长呼气（3 吸 6 呼 ×8 组）、离开现场 1–3 分钟、预设一句暂停话术；下班—周末—休假做心理剥离，用占注意力的活动把工作赶出脑子。
   intents:
   - 一急就发火、说话变快、事后后悔
   - 下班了脑子还在上班、周末也在想工作
   - 休假还在回消息，回来更累
   - 被批评就崩、跟家人没耐心
   keywords: [情绪, 发火, 呼吸, 剥离, 下班, 压力, detachment, 3-3-6呼吸, 暂停]
-  also_read: [ritual-design, purpose-alignment, deep-play-vacation]
+  also_read: [ritual-design, deep-play-vacation, walk-and-breakthrough]
   card: cards/stress-circuit-breaker.md
   frontmatter:
-    description: 用户说"一急就发火/下班还在想工作/休假回消息更累/被说两句就崩"时调用；给 3-6 腹式呼吸、暂停句、复述倾听与心理剥离的具体流程和停止条件。
+    description: 用户说"一急就发火/下班还在想工作/休假回消息更累/被说两句就崩"时调用；给 3-6 腹式呼吸、暂停话术、复述式倾听与心理剥离的具体流程和停止条件。
     tags: [emotion, stress, detachment]
   source_evidence:
   - source_id: src-full-engagement
     version_id: loehr-2015
-    location: P65 3-6呼吸；P101–P104 倾听与三明治；P119 现实乐观
+    location: P65 3-6呼吸；P101–P104 倾听与复述；P119 现实乐观
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P120–P132 心理剥离与恢复四要素
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P62 3-3-6呼吸；P159–P182 情绪账户
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -366,28 +348,25 @@ capabilities:
   revision: 1
   status: active
   slug: ritual-design
-  title: 仪式习惯设计：一次一项、30–60 天固化
+  title: 仪式习惯设计：一次一项，约 8–12 周
   importance: critical
   importance_rationale: 把前面所有建议变成行为的转换层；高频问题"为什么坚持不下来"；有完整工具链。
-  one_liner: 一次只加一项、写清几点在哪做什么、起点小到不可能失败，用"如果…就…"替代"我不…"，30–60 天周期配每日 5 分制自查与亲近者他评。
+  one_liner: 一次只加一项、写清几点在哪做什么、起点小到不可能失败，用"如果…就…"替代"我不…"，以 4/8/12 周为检查点（习惯形成中位数约 66 天，个体 18–254 天），配每日 5 分制自查。
   intents:
   - 决心改变但三天就放弃
   - 早起、运动、戒糖总是坚持不下来
   - 计划列了做不到、自律不管用
   - 怎么把一个方法变成长期习惯
-  keywords: [习惯, 仪式习惯, 坚持, 自律, 打卡, 21天, 如果就, habit, ritual]
-  also_read: [energy-audit, purpose-alignment, ultradian-blocks]
+  keywords: [习惯, 仪式习惯, 坚持, 自律, 打卡, 如果就, habit, ritual]
+  also_read: [energy-audit, ultradian-blocks, deep-play-vacation]
   card: cards/ritual-design.md
   frontmatter:
-    description: 用户问"怎么坚持/为什么总放弃/想养成早起或运动习惯/计划做不到"时调用；给一次一项、具体时间地点、如果就、30–60 天与每日自查的完整设计。
+    description: 用户问"怎么坚持/为什么总放弃/想养成早起或运动习惯/计划做不到"时调用；给一次一项、具体时间地点、如果就、8–12 周检查点与每日自查的完整设计。
     tags: [habit, ritual, behavior-design]
   source_evidence:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P179–P192 仪式习惯；P190 事前准备；P192 每日自查
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P216–P222 反复铭刻术与18周期；P118 提前5分钟
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -396,56 +375,26 @@ capabilities:
   revision: 1
   status: active
   slug: deep-play-vacation
-  title: 深层游戏与短而频的休假
+  title: 恢复体验与休假：四要素、心理剥离、短而频
   importance: medium
   importance_rationale: 独立场景"周末/年假怎么过才恢复"；与 workday 协议不同；有明确设计要素与反直觉结论。
-  one_liner: 周末恢复要看四要素（放松、控制、掌控体验、心理剥离）而非时长；养一项需投入、有反馈、能玩多年的深层游戏；休假每两三个月一次短假优于一年一次长假。
+  one_liner: 周末恢复要看四要素（放松、控制、掌控体验、心理剥离）而非时长；养一项需要投入注意力、能把你从工作里拉出来的主动爱好；休假每两三个月一次短假优于一年一次长假。
   intents:
   - 周末躺了两天还是累
   - 除了工作不知道自己喜欢什么
   - 年假怎么休才真恢复、回来不崩溃
   - 假期越长越好吗
-  keywords: [休息日, 周末, 业余爱好, 深层游戏, 休假, 假期, vacation, deep play, 恢复]
-  also_read: [stress-circuit-breaker, purpose-alignment, ritual-design]
+  keywords: [休息日, 周末, 业余爱好, 休假, 假期, vacation, 恢复, 心理剥离]
+  also_read: [stress-circuit-breaker, ritual-design, deep-work-four-hours]
   card: cards/deep-play-vacation.md
   frontmatter:
-    description: 用户问"周末怎么过才恢复/躺两天还累/年假怎么休/除了工作没爱好"时调用；给恢复四要素清单、深层游戏四特征与短而频休假节奏。
+    description: 用户问"周末怎么过才恢复/躺两天还累/年假怎么休/除了工作没爱好"时调用；给恢复四要素清单、周末模块、主动爱好与短而频休假节奏。
     tags: [rest, vacation, hobby, recovery]
   source_evidence:
   - source_id: src-rest-pang
     version_id: pang-2021
-    location: P120–P132 恢复四要素与休假；P149–P166 深层游戏；P167–P180 思考周与休假
+    location: P120–P132 恢复四要素与心理剥离；P167–P180 休假
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
     notes: 独立场景，不与工作日程混用
-- capability_id: cap.energy-management.purpose-alignment
-  revision: 1
-  status: active
-  slug: purpose-alignment
-  title: 价值校准：价值观、目标与意志精力
-  importance: high
-  importance_rationale: 当问题不是"没电"而是"没意义"时的入口；两书都有自问工具；独立意图明显；需防成功学化。
-  one_liner: 用"人生尽头三件事"五问圈出 4–6 条价值观，各写成一句"为了实践 X，我会…"；再用三题自评（兴奋度/内在动机/责任感）校准今天的时间分配。
-  intents:
-  - 每天很忙但不知道为什么
-  - 迷茫、没动力、工作只是换钱
-  - 知道什么重要但每天做的都是另一套
-  - 想找到自己的长期目标
-  keywords: [价值观, 目标, 意义, 意志力, 动力, 人生十一问, purpose, burnout]
-  also_read: [ritual-design, stress-circuit-breaker, energy-audit]
-  card: cards/purpose-alignment.md
-  frontmatter:
-    description: 用户说"很忙但没意义/迷茫没动力/工作只是换钱/知道重要却做不到"时调用；给价值观五问、三题自评与把价值观转成每日行动的路径，并标注非心理诊断。
-    tags: [purpose, values, motivation]
-  source_evidence:
-  - source_id: src-full-engagement
-    version_id: loehr-2015
-    location: P146–P158 价值观四问；P151 三题自评；P131–P132 超越自我
-  - source_id: src-zhangmeng
-    version_id: zhangmeng-2019
-    location: P239–P253 人生十一问/七问/加速度
-  promotion:
-    destination: router
-    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
-    notes: 独立意图；与 time management 无关

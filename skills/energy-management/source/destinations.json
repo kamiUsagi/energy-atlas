@@ -1,18 +1,41 @@
 {
   "bundle_id": "bundle.energy-management",
   "destinations": {
-    "cap.energy-management.energy-audit": {"served_by": "energy-management"},
-    "cap.energy-management.circadian-anchor": {"served_by": "energy-management"},
-    "cap.energy-management.sleep-window": {"served_by": "energy-management"},
-    "cap.energy-management.eating-window": {"served_by": "energy-management"},
-    "cap.energy-management.chrono-schedule": {"served_by": "energy-management"},
-    "cap.energy-management.ultradian-blocks": {"served_by": "energy-management"},
-    "cap.energy-management.deep-work-four-hours": {"served_by": "energy-management"},
-    "cap.energy-management.walk-and-breakthrough": {"served_by": "energy-management"},
-    "cap.energy-management.power-nap": {"served_by": "energy-management"},
-    "cap.energy-management.stress-circuit-breaker": {"served_by": "energy-management"},
-    "cap.energy-management.ritual-design": {"served_by": "energy-management"},
-    "cap.energy-management.deep-play-vacation": {"served_by": "energy-management"},
-    "cap.energy-management.purpose-alignment": {"served_by": "energy-management"}
+    "cap.energy-management.energy-audit": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.circadian-anchor": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.sleep-window": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.eating-window": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.chrono-schedule": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.ultradian-blocks": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.deep-work-four-hours": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.walk-and-breakthrough": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.power-nap": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.stress-circuit-breaker": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.ritual-design": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.deep-play-vacation": {
+      "served_by": "energy-management"
+    }
   }
 }
