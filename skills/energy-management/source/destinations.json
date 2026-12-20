@@ -45,6 +45,24 @@
     },
     "cap.energy-management.shift-work": {
       "served_by": "energy-management"
+    },
+    "cap.energy-management.attention-switch": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.digital-declutter": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.phone-based-childhood": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.sleep-cycles": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.stress-recovery": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.thought-check": {
+      "served_by": "energy-management"
     }
   }
 }

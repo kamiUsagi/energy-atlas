@@ -5,14 +5,15 @@ description: |
   当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释三本书的主张与分歧（仅限证据可查的部分）。
   不适用于：睡眠障碍/代谢病/心血管病等临床诊断与治疗、药物与补剂剂量决定、心理治疗、未成年人喂养与孕产妇方案、企业排班制度设计、原文逐字检索。
   另配 3 张来自外部指南与量表的卡：screening-triage（量表分流：红旗＋STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ）、environment-fit（CO₂/噪声/温度）、shift-work（轮班与夜班）；按筛查结果分流到对应能力卡或建议就医。
+  2026-12 再补入 6 本认知管理书，各蒸馏成 1 张能力卡（共 21 张）：attention-switch（《动态专注力》：47 秒停留、25 分钟回神、四种注意力状态）、digital-declutter（《数字极简》：30 天清理与技术三筛选）、phone-based-childhood（《焦虑的一代》：手机式童年与四项基础改革）、sleep-cycles（《睡眠革命》：R90 固定起床锚与睡前 90 分钟例行）、stress-recovery（《状态的科学》：压力＋休息＝成长、挑战反应、一次只做一件事）、thought-check（《伯恩斯新情绪疗法》：三栏法与认知扭曲、行为激活）。同一批书里还有《注意力危机》（PDF 损坏，未提取）。
 metadata:
   cangjie.generated-by: cangjie-tools v2.5.0
   cangjie.variant: single
   cangjie.bundle-id: bundle.energy-management
-  cangjie.capability-count: 15
+  cangjie.capability-count: 21
   cangjie.entrypoint-count: 1
 ---
-# 精力管理三书合编（《精力管理》《科学休息》《昼夜节律的密码》） — 全书能力入口
+# 精力管理三书＋认知管理六书合编（《精力管理》《科学休息》《昼夜节律的密码》＋《动态专注力》《数字极简》《焦虑的一代》《睡眠革命》《状态的科学》《伯恩斯新情绪疗法》） — 全书能力入口
 
 ## 触发与不触发
 
@@ -54,6 +55,12 @@ metadata:
 | 我总累该从哪张卡开始、是不是病了；打鼾、白天困、开会秒睡；睡够还累，是不是失眠症；情绪低落、提不起劲，是没精力吗；我是早型还是晚型 | references/capabilities/screening-triage.md | references/capabilities/energy-audit.md、references/capabilities/sleep-window.md、references/capabilities/stress-circuit-breaker.md、references/capabilities/shift-work.md |
 | 一到下午开会就脑子发木、办公室闷；临街/楼上吵，晚上睡不好；卧室太热或太冷，半夜醒；室内有味道、潮湿发霉 | references/capabilities/environment-fit.md | references/capabilities/sleep-window.md、references/capabilities/deep-work-four-hours.md、references/capabilities/circadian-anchor.md |
 | 上夜班怎么睡、倒班倒不过来；夜班后睡不着、总缓不过来；夜班能不能喝咖啡、能不能吃夜宵；轮班会不会影响月经或怀孕 | references/capabilities/shift-work.md | references/capabilities/sleep-window.md、references/capabilities/circadian-anchor.md、references/capabilities/power-nap.md、references/capabilities/screening-triage.md、references/capabilities/environment-fit.md |
+| 一坐下就想摸手机、一天切几十次窗口、注意力只有几分钟；明明没人找我，我自己却切走了；被打断后半天接不上，回来要重新读一遍；下午三点后脑子像糊住，只想做不用脑的事；想开始深度工作，但不知从哪改 | references/capabilities/attention-switch.md | references/capabilities/digital-declutter.md、references/capabilities/chrono-schedule.md、references/capabilities/ultradian-blocks.md、references/capabilities/sleep-window.md、references/capabilities/environment-fit.md |
+| 每天刷手机好几个小时、想戒短视频或信息流；想试数字极简/30 天不碰社交；删了又装回来，怎么定用手机规则；周末被屏幕填满、想找回线下爱好 | references/capabilities/digital-declutter.md | references/capabilities/attention-switch.md、references/capabilities/ritual-design.md、references/capabilities/phone-based-childhood.md、references/capabilities/stress-circuit-breaker.md、references/capabilities/screening-triage.md |
+| 孩子几岁该给手机、能不能装社交/短视频；孩子沉迷手机游戏、一收手机就爆发；学校该不该禁手机、怎么和其他家长联合；孩子情绪低落、自伤、不想上学，是不是手机害的 | references/capabilities/phone-based-childhood.md | references/capabilities/digital-declutter.md、references/capabilities/attention-switch.md、references/capabilities/sleep-window.md、references/capabilities/screening-triage.md、references/capabilities/stress-circuit-breaker.md |
+| R90 怎么排、每天该几点睡、数周期怎么数；睡前仪式怎么建立、睡前该做什么；周末补觉行不行、午睡睡多久 | references/capabilities/sleep-cycles.md | references/capabilities/sleep-window.md、references/capabilities/circadian-anchor.md、references/capabilities/power-nap.md、references/capabilities/shift-work.md、references/capabilities/screening-triage.md、references/capabilities/environment-fit.md |
+| 我明明每天很拼，却越来越累、状态越来越差；压力到底是有害还是有益、一紧张就想逃；该怎么安排专注和休息、为什么一坐下就想摸手机；周末/休假休息了还是累，怎么算真的恢复 | references/capabilities/stress-recovery.md | references/capabilities/ultradian-blocks.md、references/capabilities/walk-and-breakthrough.md、references/capabilities/deep-play-vacation.md、references/capabilities/ritual-design.md、references/capabilities/screening-triage.md |
+| 情绪上来脑子停不下来、总往最坏处想；总觉得自己不够好、内疚自责；拖延、不想动、越拖越焦虑；容易紧张焦虑，想自助改善情绪 | references/capabilities/thought-check.md | references/capabilities/stress-circuit-breaker.md、references/capabilities/energy-audit.md、references/capabilities/circadian-anchor.md、references/capabilities/ritual-design.md、references/capabilities/screening-triage.md |
 
 **非能力类查询**：
 - 书名/作者/章节/整书概览 → references/overview.md

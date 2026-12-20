@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>精力图库 · 三本书，与一张证据地图</title>
+<title>精力图库 · 三本书 × 21 张能力卡，与一张证据地图</title>
 <style>
 :root{
   --paper:#f3eee3; --paper2:#eae3d4; --paper3:#e2dac8;
@@ -366,6 +366,15 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
 .premise-books span{font-size:12.5px;line-height:1.75;color:var(--ink2)}
 .premise-books b{color:var(--ink);font-weight:600}
 .premise-note{margin:14px 0 0;font-size:11.5px;line-height:1.8;color:var(--faint)}
+.found-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
+.found-book{display:block;width:100%;text-align:left;border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:rgba(255,255,255,.42);cursor:pointer;min-width:0;font-family:inherit;transition:border-color .2s,transform .2s,background .2s}
+.found-book:hover{border-color:var(--accent);transform:translateY(-1px);background:rgba(255,255,255,.7)}
+.found-book b{display:block;font-family:var(--serif);font-size:14px;color:var(--ink);line-height:1.5}
+.found-book span{display:block;font-size:11.5px;color:var(--ink2);line-height:1.65;margin-top:4px}
+.found-book em{display:inline-block;font-style:normal;font-family:var(--mono);font-size:9.5px;letter-spacing:.06em;color:var(--accent);margin-top:8px}
+.found-miss{margin:12px 0 0;font-size:11.5px;line-height:1.8;color:var(--faint)}
+@media(max-width:1080px){.found-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:720px){.found-grid{grid-template-columns:1fr}}
 @media(max-width:1080px){
   .premise-stats{grid-template-columns:repeat(3,1fr)}
   .premise-grid{grid-template-columns:1fr}
@@ -396,12 +405,12 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <a href="#graph"><em>03</em>知识图谱</a>
     <a href="#screen"><em>04</em>量表分流</a>
     <a href="#audit"><em>05</em>两分钟自测</a>
-    <a href="#protocols"><em>06</em>15 张能力卡</a>
+    <a href="#protocols"><em>06</em>21 张能力卡</a>
     <a href="#debate"><em>07</em>分歧与证据</a>
     <a href="#start"><em>08</em>14 天起步</a>
     <a href="#sources"><em>09</em>三本书</a>
   </nav>
-  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br>指南 · 量表（2026-12 补充）<br>注意力与平民书单（2026-12）</div>
+  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br>指南 · 量表（2026-12 补充）<br>认知管理 6 本（2026-12）<br>注意力与平民书单（2026-12）</div>
 </aside>
 <nav class="topnav" id="topnav">
   <a href="#premise">前提</a><a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#screen">量表</a><a href="#audit">自测</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
@@ -411,9 +420,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
 <!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap">
-    <div class="kicker">ENERGY ATLAS · 三本书 + 指南与量表</div>
+    <div class="kicker">ENERGY ATLAS · 三本书 + 指南量表 + 认知管理 6 本</div>
     <h1>把一天，<br>还给<span class="accent">精力</span>。</h1>
     <p class="lede">时间对每个人都是 24 小时，但可用精力的<strong>储量、节律和质量</strong>可以管理。三本书——一位运动心理学家、一位研究休息史的作者、一位昼夜节律生物学家——回答了同一个问题：<b>怎样在不增加时间的前提下，让今天比昨天更有电。</b></p>
+      <p class="lede" style="margin-top:14px">2026 年底补入 6 本认知管理书——动态专注力、数字极简、焦虑的一代、睡眠革命、状态的科学、伯恩斯新情绪疗法：先把注意力拿回来，再谈精力管理。</p>
     <div class="hero-stats">
       <div><b>7–9<i>h</i></b><span>成人睡眠（共识）</span></div>
       <div><b>20–30</b><span>恢复型小睡（分钟）</span></div>
@@ -426,7 +436,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       <span><i class="dot" style="background:var(--lo)"></i>《精力管理》洛尔 &amp; 施瓦茨</span>
       <span><i class="dot" style="background:var(--pa)"></i>《科学休息》庞</span>
     </div>
-    <div class="scrollhint">向下 ↓ 认知前提 · 五层模型 · 24 小时地图 · 42 个概念 · 量表分流 · 自测 · 15 张能力卡</div>
+    <div class="scrollhint">向下 ↓ 认知前提 · 五层模型 · 24 小时地图 · 59 个概念 · 量表分流 · 自测 · 21 张能力卡</div>
   </div>
 </header>
 
@@ -491,7 +501,19 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
         <span><b>在哪看</b>　省/市图书馆借书证（多数馆可免费借电子书）；微信读书免费体验卡；国图数字资源</span>
         <span><b>延伸</b>　《娱乐至死》波兹曼；《注意力商人》吴修铭；《浅薄》尼古拉斯·卡尔</span>
       </div>
-      <p class="premise-note">怎么读：先读 1 本认知（《注意力危机》或《数字极简》）＋ 1 本睡眠（《睡眠革命》或《我们为什么要睡觉？》），需要再补。别把“多巴胺排毒”“7 天戒断”当处方——它们没有可靠试验支持；你需要的只是把睡前和失控时段要回来。完整书单、免费资料与链接见仓库的《认知前提与平民书单》。</p>
+      <p class="premise-note">怎么读：已经找到的 6 本里，先读 1 本注意力（《动态专注力》或《数字极简》）＋ 1 本恢复（《睡眠革命》或《状态的科学》）；《伯恩斯新情绪疗法》当工具书，情绪上来时查三栏法；《焦虑的一代》给家长。别把“多巴胺排毒”“7 天戒断”当处方——它们没有可靠试验支持；你需要的只是把睡前和失控时段要回来。完整书单、免费资料与链接见仓库的《认知前提与平民书单》。</p>
+    </div>
+    <div class="premise-box" style="margin-top:18px">
+      <h5>书已找到 6 本 · 每本蒸馏成一张能力卡（点书名跳到 06 展开）</h5>
+      <div class="found-grid">
+        <button class="found-book" type="button" data-slug="attention-switch"><b>《动态专注力》</b><span>格洛丽亚·马克 · 47 秒停留 / 25 分钟回神 / 四种注意力状态 / 元觉知</span><em>打开能力卡 →</em></button>
+        <button class="found-book" type="button" data-slug="digital-declutter"><b>《数字极简》</b><span>卡尔·纽波特 · 30 天数字清理 / 技术三筛选 / 独处与高质量休闲</span><em>打开能力卡 →</em></button>
+        <button class="found-book" type="button" data-slug="phone-based-childhood"><b>《焦虑的一代》</b><span>乔纳森·海特 · 手机式童年四大伤害 / 四项基础改革 / 家长同盟</span><em>打开能力卡 →</em></button>
+        <button class="found-book" type="button" data-slug="sleep-cycles"><b>《睡眠革命》</b><span>尼克·利特尔黑尔斯 · 固定起床锚 / 90 分钟周期倒推 / 睡前 90 分钟例行</span><em>打开能力卡 →</em></button>
+        <button class="found-book" type="button" data-slug="stress-recovery"><b>《状态的科学》</b><span>斯图尔伯格 &amp; 马格内斯 · 压力＋休息＝成长 / 挑战反应 / 一次只做一件事</span><em>打开能力卡 →</em></button>
+        <button class="found-book" type="button" data-slug="thought-check"><b>《伯恩斯新情绪疗法》</b><span>戴维·伯恩斯 · 十种认知扭曲 / 三栏法 / 行为激活与反拖延</span><em>打开能力卡 →</em></button>
+      </div>
+      <p class="found-miss">还没找到：<b>《注意力危机》</b>《不可打扰》《我们为什么要睡觉？》——继续借或买都可以，不买不耽误用上面的卡。注：文件夹里的《注意力危机》PDF 页面是空白/损坏（无文字层、无图像），无法提取，需重新下载。</p>
     </div>
     <p class="note" style="margin-top:18px">读到这里，下一步：用 <b>04 量表分流</b> 看睡眠与情绪是否已到求助线，再回到 <b>01 五层模型</b> 从最低的一层开始修。</p>
   </div>
@@ -639,7 +661,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <div class="sec-head">
       <div class="sec-num">03</div>
       <div>
-        <span class="kicker">THE ATLAS · 42 CONCEPTS</span>
+        <span class="kicker">THE ATLAS · 59 CONCEPTS</span>
         <h2>知识图谱：概念之间怎么连</h2>
         <p>点一个节点看它的定义与相应能力卡；拖拽可移动节点；按书或按层筛选。颜色代表主要来源，连线不代表因果，只代表“读它时最好一起读”。</p>
       </div>
@@ -704,9 +726,9 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <div class="sec-head">
       <div class="sec-num">06</div>
       <div>
-        <span class="kicker">THE PROTOCOLS · 15 CAPABILITY CARDS</span>
-        <h2>15 张能力卡：按场景取用</h2>
-        <p>每张卡都是一段可以直接照做的流程，标注证据强度。展开看“什么时候用 / 怎么做 / 边界”。第 13–15 张来自补充指南与量表：量表分流、环境、轮班。</p>
+        <span class="kicker">THE PROTOCOLS · 21 CAPABILITY CARDS</span>
+        <h2>21 张能力卡：按场景取用</h2>
+        <p>每张卡都是一段可以直接照做的流程，标注证据强度。展开看“什么时候用 / 怎么做 / 边界”。第 13–15 张来自补充指南与量表（量表分流、环境、轮班）；第 16–21 张来自新找到的 6 本认知管理书（动态专注力、数字极简、焦虑的一代、睡眠革命、状态的科学、伯恩斯新情绪疗法）。</p>
       </div>
     </div>
     <div class="pfilters" id="pfilters"></div>
@@ -834,8 +856,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       <div class="sec-num">09</div>
       <div>
         <span class="kicker">THE BOOKS · HOW THIS WAS MADE</span>
-        <h2>三本书：这套图库的底稿</h2>
-        <p>本图库与同名的 <code>energy-management</code> 技能包，由三本书（另取用一本手册里的一张自评记录表）全文蒸馏，另补入 3 张来自外部指南与量表的能力卡（量表分流、环境、轮班），最终合成为 15 张能力卡与 42 个图谱概念。</p>
+        <h2>三本书 + 六本认知管理书：底稿与补充阅读</h2>
+        <p>本图库与同名的 <code>energy-management</code> 技能包，由三本书（另取用一本手册里的一张自评记录表）全文蒸馏，另补入 3 张来自外部指南与量表的能力卡（量表分流、环境、轮班），以及 6 张来自认知管理书的能力卡（注意力切换、数字极简、手机式童年、R90 周期、压力与恢复、三栏法），最终合成为 21 张能力卡与 59 个图谱概念。</p>
       </div>
     </div>
     <div class="books">
@@ -862,10 +884,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       </div>
       </div>
     <div class="method">
-      <b>方法与局限说明：</b>本页是三本书的合成品（另取用一本手册的自评记录表），不是其中任何一本的摘要。五层模型、15 张能力卡与 24 小时地图是本图库的二次组织；证据分级是本页编者的判断，不是原书作者的声明。<br><br>
+      <b>方法与局限说明：</b>本页是三本书的合成品（另取用一本手册的自评记录表），不是其中任何一本的摘要。五层模型、21 张能力卡与 24 小时地图是本图库的二次组织；6 本认知管理书里《状态的科学》《伯恩斯新情绪疗法》为扫描件，文字经 OCR 提取并校对关键引文；证据分级是本页编者的判断，不是原书作者的声明。<br><br>
       <b>免责声明：</b>本页不构成医疗建议。持续失眠、打鼾憋醒、体重异常变化、情绪低落或自伤念头、进食障碍、孕哺期、1 型糖尿病或使用胰岛素/降糖药者，请先咨询医生或专业人员；本页的断食、运动中高强度间歇、褪黑素等内容对这些人群不适用。若你正在被霸凌、家暴或持续性羞辱，那不是“情绪管理”问题——请寻求外部支持。
     </div>
-    <footer><span>精力图库 ENERGY ATLAS · 由三本书蒸馏，经证据审查，为日常使用而编</span><span>SKILL：energy-management · 15 CAPABILITY CARDS · 42 CONCEPTS</span></footer>
+    <footer><span>精力图库 ENERGY ATLAS · 由三本书 + 6 本认知管理书蒸馏，经证据审查，为日常使用而编</span><span>SKILL：energy-management · 21 CAPABILITY CARDS · 59 CONCEPTS</span></footer>
   </div>
 </section>
 </main>
@@ -1089,6 +1111,9 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'env-temp', label: '卧室温度', l: 1, b: 'ev', d: '热或冷都增加觉醒、减少慢波与 REM；卧室偏凉（约 ≤21°C）、被褥分层可调。', s: 'F03', cap: 'environment-fit' },
     { id: 'shift-work', label: '轮班与夜班', l: 1, b: 'ev', d: 'AASM 2026：夜班前小睡、夜班咖啡因+亮光、固定日间睡眠、避光通勤；全部为条件性建议。', s: 'A07', cap: 'shift-work' },
 
+    { id: 'r90', label: '90 分钟周期', l: 1, b: 'cg', d: '睡眠由约 90 分钟的 NREM–REM 周期组成（个体 70–120 分钟）；用周期安排起床与睡前缓冲，而不是精确算法。', s: '', cap: 'sleep-cycles' },
+    { id: 'fixed-wake', label: '固定起床锚', l: 1, b: 'cg', d: '固定起床时间（含周末）是 R90 与节律卡共同的锚；按周期倒推入睡时间，不靠周末补觉。', s: '', cap: 'sleep-cycles' },
+
     // L2 节律
     { id: 'brac', label: '专注块（经验规则）', l: 2, b: 'lo', d: '把工作切成 60–120 分钟一段，段间离开任务休 5–15 分钟。这是常用工作法，不是生理定律。', s: '洛 P45–49, P84', cap: 'ultradian-blocks' },
     { id: 'microbreak', label: '微休息', l: 2, b: 'lo', d: '5–15 分钟离开工位真正换频道；刷手机不是休息；会议 90+15。', s: '洛 P49, P84；萌 P124–126', cap: 'ultradian-blocks' },
@@ -1097,6 +1122,11 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'power-nap', label: '20 分钟小睡', l: 2, b: 'pa', d: '起床后约 6 小时睡 20–30 分钟，不超 30–40 分钟；超过会睡眠惰性。', s: '休 P92；萌 P80', cap: 'power-nap' },
     { id: 'walk-think', label: '散步思考', l: 2, b: 'pa', d: '卡住时走 10–20 分钟，不设目的地，兜里带小本只记关键词。', s: '休 P71–81', cap: 'walk-and-breakthrough' },
     { id: 'incubation', label: '不相干中断', l: 2, b: 'pa', d: '认真投入 2 分钟 → 做 5 分钟完全不相干的事 → 回来再想 2 分钟。', s: '休 P101', cap: 'walk-and-breakthrough' },
+    { id: 'attention-span', label: '47 秒注意力', l: 2, b: 'cg', d: '知识工作者在屏幕上的平均停留 47 秒（2016 中位 40 秒）；是观察值，不是个人诊断。', s: '', cap: 'attention-switch' },
+    { id: 'switch-cost', label: '切换成本 25 分钟', l: 2, b: 'cg', d: '被打断后转去至少两个别的项目，平均超过 25 分钟才回到原任务；近一半打断是自我干扰。', s: '', cap: 'attention-switch' },
+    { id: 'attention-states', label: '四种注意力状态', l: 2, b: 'cg', d: '按挑战 × 投入分：专注、机械（低挑战高投入，最常伴随积极情绪）、无聊、受挫；专注高峰约 11:00 与 15:00。', s: '', cap: 'attention-switch' },
+    { id: 'meta-awareness', label: '元觉知三问', l: 2, b: 'cg', d: '打开前问“我能得到什么价值？”；停留时问“已经花了多久？边际收益在降吗？”', s: '', cap: 'attention-switch' },
+    { id: 'hook', label: '钩子与负空间', l: 2, b: 'cg', d: '给娱乐设一个自然结束点（通话/到站/候诊叫号），日程里留不耗认知资源的空白。', s: '', cap: 'attention-switch' },
 
     // L3 燃料
     { id: 'four-sources', label: '精力三源（洛尔框架）', l: 3, b: 'lo', d: '洛尔的实践模型：体能是地基，情感与思维与之互补。', s: '洛 P11, P150', cap: 'energy-audit' },
@@ -1104,6 +1134,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'emotional', label: '情感精力', l: 3, b: 'lo', d: '正面情感与关系深度；自信、自控、共情、耐心像肌肉一样可训练。', s: '洛 P86–106', cap: 'stress-circuit-breaker' },
     { id: 'mental', label: '思维精力', l: 3, b: 'lo', d: '专注、现实乐观、时间管理、创造力；长期反刍会耗空。', s: '洛 P107–122', cap: 'chrono-schedule' },
     { id: 'realistic-optimism', label: '现实乐观主义', l: 3, b: 'lo', d: '看清最坏情况并接受其后果，再把注意力转向可行动的挑战与机会。', s: '洛 P119', cap: 'stress-circuit-breaker' },
+    { id: 'cognitive-distortion', label: '认知扭曲', l: 3, b: 'cg', d: '自动思维里的十种系统性扭曲（非黑即白、以偏概全、读心、应该、贴标签…）；是习惯，不是人格缺陷。', s: '', cap: 'thought-check' },
+    { id: 'three-column', label: '三栏法', l: 3, b: 'cg', d: '自动思维 → 扭曲类型 → 理性回应；每天 15 分钟写下来，比只在脑子里想有效。', s: '', cap: 'thought-check' },
 
     // L4 恢复
     { id: 'deliberate-rest', label: '刻意休息', l: 4, b: 'pa', d: '主动规划、用于恢复并为潜意识留出酝酿时间的休息；不是工作的剩余。', s: '休 P56, P181–182', cap: 'deep-play-vacation' },
@@ -1115,6 +1147,9 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'short-vacation', label: '短而频休假', l: 4, b: 'pa', d: '每 2–3 个月一次 2–4 天短假优于一年攒一次长假；休假中保留一点主动智力投入。', s: '休 P128–129, P180', cap: 'deep-play-vacation' },
     { id: 'supercomp', label: '超量补偿', l: 4, b: 'lo', d: '超出惯常极限后充分恢复，能力高于原水平；过度训练与训练不足同样削弱。', s: '洛 P44, P54', cap: 'ultradian-blocks' },
     { id: 'circuit-breaker', label: '情绪熔断', l: 4, b: 'lo', d: '3 吸 6 呼、预设暂停句、降音量、事后修复；在情绪临界点前打断。', s: '洛 P65, P103', cap: 'stress-circuit-breaker' },
+    { id: 'stress-recovery', label: '压力＋休息＝成长', l: 4, b: 'cg', d: '成长等式：压力（略超现有能力）与休息交替；长期只有一边就是耗竭或停滞。', s: '', cap: 'stress-recovery' },
+    { id: 'challenge-response', label: '挑战反应', l: 4, b: 'cg', d: '把心跳加速解读为“我在准备”，而不是“我快不行了”；挑战反应对应更好的表现与更高 DHEA/皮质醇比。', s: '', cap: 'stress-recovery' },
+    { id: 'self-compassion', label: '自我关怀', l: 4, b: 'cg', d: '像对朋友说话一样对自己；比自我批判更能坚持，别把它当借口。', s: '', cap: 'stress-recovery' },
 
     // L5 系统
     { id: 'ritual', label: '仪式习惯', l: 5, b: 'lo', d: '定义明确、高度计划化、具体到时间地点动作的自动程序。', s: '洛 P183, P188', cap: 'ritual-design' },
@@ -1123,7 +1158,12 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'daily-check', label: '每日自查表', l: 5, b: 'lo', d: '每天 5 分制记录完成度，只记录不批判；失败查因不惩罚。', s: '洛 P192', cap: 'ritual-design' },
     { id: 'screening', label: '量表分流', l: 5, b: 'ev', d: 'STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ 先筛查（不是诊断）：该就医就就医，其余落到对应能力卡。', s: 'A01–A07；B01–B06', cap: 'screening-triage' },
     { id: 'time-quadrant', label: '可控 × 精力排程', l: 5, b: 'zh', d: '实践框架（非量表）：可控 × 精力高低——高点做要事，低点做轻活。', s: '萌 P225–226（记录框架）', cap: 'chrono-schedule' },
-    { id: 'energy-audit', label: '精力审计', l: 5, b: 'lo', d: '波点图＋三源自评＋亲近者他评，三张表交叉纠偏，只修最低一项。', s: '洛 P27, P199–207；记录法：萌 P38–40', cap: 'energy-audit' }
+    { id: 'energy-audit', label: '精力审计', l: 5, b: 'lo', d: '波点图＋三源自评＋亲近者他评，三张表交叉纠偏，只修最低一项。', s: '洛 P27, P199–207；记录法：萌 P38–40', cap: 'energy-audit' },
+    { id: 'digital-declutter', label: '30 天数字清理', l: 5, b: 'cg', d: '列出“可有可无的技术”和操作规程，停用 30 天，同时补线下活动；再按三筛选法重新引入。', s: '', cap: 'digital-declutter' },
+    { id: 'tech-screening', label: '技术三筛选', l: 5, b: 'cg', d: '① 服务于珍视价值（不只是有益）② 是服务它的最佳方式 ③ 有何时/如何用的操作规程。', s: '', cap: 'digital-declutter' },
+    { id: 'solitude', label: '独处', l: 5, b: 'cg', d: '不带手机的独处时间（散步、写 10 分钟、看窗外），恢复思考空间；对孤独的恐惧会把你推回屏幕。', s: '', cap: 'digital-declutter' },
+    { id: 'phone-based-childhood', label: '手机式童年', l: 5, b: 'cg', d: '2010–2015 转折：玩耍式→手机式；四大伤害：社会剥夺、睡眠剥夺、注意力碎片化、成瘾。', s: '', cap: 'phone-based-childhood' },
+    { id: 'four-reforms', label: '四项基础改革', l: 5, b: 'cg', d: '14 岁前不用智能手机（先功能机）、16 岁前不开社交账号、学校禁手机、充足自由玩耍；需家长结盟与学校同步。', s: '', cap: 'phone-based-childhood' },
   ];
   var EDGES = [
     ['circadian', 'scn'], ['circadian', 'entrain'], ['entrain', 'morning-light'], ['entrain', 'evening-light'],
@@ -1142,14 +1182,26 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     ['energy-audit', 'ritual'], ['sleep-window', 'four-hours'], ['morning-light', 'physical'],
     ['env-co2', 'four-hours'], ['env-co2', 'brac'], ['env-noise', 'sleep-window'], ['env-temp', 'sleep-window'],
     ['env-temp', 'physical'], ['shift-work', 'sleep-window'], ['shift-work', 'circadian'], ['shift-work', 'power-nap'],
-    ['screening', 'sleep-window'], ['screening', 'energy-audit'], ['screening', 'circuit-breaker']
+    ['screening', 'sleep-window'], ['screening', 'energy-audit'], ['screening', 'circuit-breaker'],
+    ['attention-span', 'switch-cost'], ['attention-span', 'attention-states'], ['switch-cost', 'meta-awareness'],
+    ['attention-states', 'meta-awareness'], ['attention-states', 'peak-point'], ['meta-awareness', 'hook'],
+    ['hook', 'microbreak'], ['switch-cost', 'brac'],
+    ['digital-declutter', 'tech-screening'], ['digital-declutter', 'solitude'], ['digital-declutter', 'hook'],
+    ['digital-declutter', 'attention-span'], ['tech-screening', 'ritual'], ['solitude', 'deliberate-rest'],
+    ['solitude', 'walk-think'],
+    ['phone-based-childhood', 'four-reforms'], ['phone-based-childhood', 'attention-span'],
+    ['phone-based-childhood', 'sleep-window'], ['four-reforms', 'ritual'],
+    ['cognitive-distortion', 'three-column'], ['three-column', 'energy-audit'], ['three-column', 'emotional'],
+    ['stress-recovery', 'challenge-response'], ['stress-recovery', 'self-compassion'], ['stress-recovery', 'supercomp'],
+    ['challenge-response', 'circuit-breaker'], ['self-compassion', 'circuit-breaker'],
+    ['r90', 'fixed-wake'], ['r90', 'sleep-window'], ['fixed-wake', 'circadian'], ['r90', 'power-nap']
   ];
 
   var svg = document.getElementById('graphSvg');
   var panel = document.getElementById('nodePanel');
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var W = 1000, H = 640;
-  var BOOKS = { pd: { n: '潘达《昼夜节律的密码》', c: C.pd }, lo: { n: '洛尔《精力管理》', c: C.lo }, zh: { n: '手册（仅自评记录表）', c: C.zh }, pa: { n: '庞《科学休息》', c: C.pa }, ev: { n: '指南 · 量表（补充证据）', c: '#5d6470' }, all: { n: '综合', c: C.ink } };
+  var BOOKS = { pd: { n: '潘达《昼夜节律的密码》', c: C.pd }, lo: { n: '洛尔《精力管理》', c: C.lo }, zh: { n: '手册（仅自评记录表）', c: C.zh }, pa: { n: '庞《科学休息》', c: C.pa }, ev: { n: '指南 · 量表（补充证据）', c: '#5d6470' }, cg: { n: '认知管理 · 6 本', c: '#8a5a44' }, all: { n: '综合', c: C.ink } };
   var LAYERS = { 1: '01 时钟层 · 何时做', 2: '02 节律层 · 做多久休多久', 3: '03 燃料层 · 哪里漏电', 4: '04 恢复层 · 怎么恢复', 5: '05 系统层 · 怎么坚持' };
   var cluster = { 1: [500, 110], 2: [800, 270], 3: [650, 520], 4: [320, 520], 5: [170, 250] };
 
@@ -1299,7 +1351,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
 
   function renderPanel(n) {
     if (!n) {
-      panel.innerHTML = '<div class="np-k">NODE INSPECTOR</div><h4>' + NODES.length + ' 个概念，5 层地基</h4><div class="np-book">点一个节点 · 拖拽移动 · 按书/层筛选</div><p class="np-desc">这张图不是装饰：每个节点都对应三本书里一个可执行的概念（或一张标注为“实践框架”的记录表），并挂到一张能力卡上。先选“时钟层”或“节律层”看骨干，再按“燃料—恢复—系统”往外读。</p><div class="np-cap">颜色：<span style="color:' + C.pd + '">■</span> 潘达　<span style="color:' + C.lo + '">■</span> 洛尔　<span style="color:' + C.zh + '">■</span> 手册（仅记录表）　<span style="color:' + C.pa + '">■</span> 庞</div>';
+      panel.innerHTML = '<div class="np-k">NODE INSPECTOR</div><h4>' + NODES.length + ' 个概念，5 层地基</h4><div class="np-book">点一个节点 · 拖拽移动 · 按书/层筛选</div><p class="np-desc">这张图不是装饰：每个节点都对应一本书或补充指南里一个可执行的概念（或标注为“实践框架”的记录表），并挂到一张能力卡上。这张图已扩到 59 个概念：三本书（潘达/洛尔/庞）＋手册记录表＋指南与量表＋6 本认知管理书。先选“时钟层”或“节律层”看骨干，再按“燃料—恢复—系统”往外读。</p><div class="np-cap">颜色：<span style="color:' + C.pd + '">■</span> 潘达　<span style="color:' + C.lo + '">■</span> 洛尔　<span style="color:' + C.zh + '">■</span> 手册（仅记录表）　<span style="color:' + C.pa + '">■</span> 庞　<span style="color:#8a5a44">■</span> 认知管理 6 本</div>';
       return;
     }
     var near = Object.keys(neighborsOf(n.id)).filter(function (x) { return x !== n.id; });
@@ -1309,7 +1361,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   function rebuildFilters() {
     var fb = document.getElementById('filterBook');
     fb.innerHTML = '<span>按书</span>';
-    [['all', '全部', C.ink], ['pd', '潘达 · 昼夜节律', C.pd], ['lo', '洛尔 · 精力管理', C.lo], ['zh', '手册 · 仅自评表', C.zh], ['pa', '庞 · 科学休息', C.pa], ['ev', '指南 · 量表', '#5d6470']].forEach(function (x) {
+    [['all', '全部', C.ink], ['pd', '潘达 · 昼夜节律', C.pd], ['lo', '洛尔 · 精力管理', C.lo], ['zh', '手册 · 仅自评表', C.zh], ['pa', '庞 · 科学休息', C.pa], ['ev', '指南 · 量表', '#5d6470'], ['cg', '认知管理 · 6 本', '#8a5a44']].forEach(function (x) {
       var b = document.createElement('button');
       b.className = 'pill' + (fBook === x[0] ? ' on' : '');
       b.dataset.book = x[0];
@@ -1655,6 +1707,60 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       steps: ['红旗：打鼾憋醒/白天秒睡、开车险情、胸闷心悸、情绪低落 ≥2 周 → 先就医（screening-triage）', '定主睡眠段：每天固定 4–6 小时核心段（如 09:00–14:00），其余 20–90 分钟补；卧室遮光、耳塞、≤21°C', '夜班前：尽量睡 90–120 分钟或 20–30 分钟；醒后留 20–30 分钟清睡眠惰性再开车', '夜班中：前半夜亮光；咖啡因在班次前半段（距入睡 ≥6h）；吃小食不大餐；每 1–2 小时活动 5 分钟', '下班：墨镜＋避晨光；不再喝咖啡；回家直接睡', '轮转：优先顺时针；换班留过渡日；请主管按更稳定班次排（A07 / NIOSH）。药物只由医生评估'],
       warn: 'AASM 2026 全部为条件性建议、证据确定性 low–very low；莫达非尼、褪黑素、雷美替胺、苏沃雷生等由医生决定，不自行用。孕妇、哺乳、癫痫、精神疾病、慢病、服抗凝/免疫抑制剂者先问医生。频繁轮换不要追求完全适应。',
       src: 'A07 AASM 2026 轮班工作障碍指南；C02/C03/C05 CDC/NIOSH；A01/A02'
+    },
+    {
+      slug: 'attention-switch', num: '16', layer: 'rhythm', books: ['cg'], ev: 'm', evn: '中',
+      title: '注意力切换：47 秒停留、25 分钟回神、四种状态',
+      one: '记录 3 天切换日志与内部诱因；用元觉知三问、前瞻性想象、钩子、不切换屏幕与按节律排程，把专注块从几分钟拉回 30–60 分钟。',
+      why: '不是“你注意力差”，是有限认知资源被切换成本吃掉；近一半打断来自内部念头。先看见模式，再加摩擦，再按节律排。',
+      steps: ['连记 3 天切换日志：时间、切去哪、触发是外部通知还是内部念头；算出每日次数、最长专注块、内部诱因占比', '在显示器/手机边贴三问：我现在能拿到什么价值？已经在这多久了？边际收益在降吗？', '切换前做 20 秒前瞻性思考：如果现在开始，20 分钟后和今晚 11 点会怎样？', '改结构：关非必要通知、把游戏/社交移出首屏或藏进文件夹、手机放另一屋、浏览器关自动播放', '给娱乐设钩子（通话前/通勤到站/候诊叫号）；想切时先不切屏，站起来看窗外或喝水 60 秒再决定', '按节律排：难任务放 11:00 与 15:00 高峰，13:00 前后做机械活动；每 45–90 分钟离屏休 5–10 分钟', '第 7 天复评三个数；保留最有效的 1–2 条，其余删掉'],
+      warn: '47 秒/25 分钟是知识工作者的观察均值，不是个人上限或诊断；研究为观察性，不能反推焦虑/ADHD。持续难专注伴失眠、低落 ≥2 周请走量表分流或就医。正念干预证据有限；目标是有意识切换，不是零切换。',
+      src: ''
+    },
+    {
+      slug: 'digital-declutter', num: '17', layer: 'system', books: ['cg'], ev: 'm', evn: '中',
+      title: '数字极简：30 天清理，只请回服务于珍视之物的技术',
+      one: '30 天停用“可有可无的技术”并补上线下活动；第 31 天按“服务于珍视价值 / 是最佳方式 / 有操作规程”三筛选法，只把少数工具请回。',
+      why: '不是戒手机，而是把默认设置改回由你决定：先腾出空白看见自己珍视什么，再给每个请回的 App 写清何时、在哪、怎么结束。',
+      steps: ['写 3–5 件真正想花时间的事；把数字工具分三类：必需（写 1 条规程）/ 可有可无（30 天禁用）/ 想彻底告别（立即卸载）', '把禁用清单与操作规程写下来，贴在书桌或冰箱', '30 天执行：卸载、退出登录、关自动播放与通知；手机设停放点（晚上客厅充电＋独立闹钟）', '同时排 2 个线下替代进日历（每周 1 次运动＋1 次面对面社交/手工/阅读）；难受时记一句“我现在想要的是什么感觉”', '第 15 天复盘：最难的是什么、空出的时间有了什么新内容；第 31 天逐项过三筛选法', '请回的每个工具写规程（何时/在哪/用多久/怎么结束）；没过的默认不装', '每天留 15–30 分钟不带手机的独处；每周一次慢内容（长文/书/整集播客）'],
+      warn: '这不是临床试验：证据来自作者 2018 年 1600 多位自愿参与者的反馈与访谈，无对照。工作必需的工具别一刀切；前两周难受、无聊是正常的。明显抑郁/焦虑或成瘾（赌博、药物等）需专业帮助；孩子用 phone-based-childhood。',
+      src: ''
+    },
+    {
+      slug: 'phone-based-childhood', num: '18', layer: 'system', books: ['cg'], ev: 'm', evn: '中·争议',
+      title: '手机式童年：14 岁前不用智能机、16 岁前不开社交账号、学校禁手机、自由玩耍',
+      one: '两过错（现实过度保护、虚拟保护不足）→ 四项基础改革：延迟智能手机、延迟社交媒体、学校禁手机、充足自由玩耍；必须家长结盟与学校同步。',
+      why: '单个家庭延迟手机会让孩子被孤立；只有同班/同社区一批家长和学校一起做，孩子才不会因此被排挤。',
+      steps: ['全家（含父母）先做 1 周屏幕与睡眠基线', '按年龄定阶梯：高中前不配智能机（用功能机/手表）；约 14 岁第一部且先不装社交/短视频；16 岁前不开社交账号', '与学校站一边：确认并支持到校锁柜/袋；在班级群发起“同步延迟”家长联盟（目标 ≥5 个家庭）', '每周至少 2 次无屏幕同伴活动；每天留 30–60 分钟无监督的自由玩耍（按年龄调整）', '饭桌、卧室、车上看护全家一致；睡前手机出卧室', '已经依赖：先协商“睡前 60 分钟不刷＋手机出卧室＋关通知”，2–4 周逐步降，不突然全面没收', '红线：持续 2 周以上情绪低落、失去兴趣、自伤言语、拒学 → 联系学校心理老师 / 12356 / 精神科'],
+      warn: '因果关系在学界有实质争议（相关强、结论未定），别用它羞辱孩子或家长；手机并非一无是处（少数群体线上社群可能是支持）。自由玩耍≠放任；单靠家庭会失效，需社区与学校同步。中国作业 App/班级群场景需调整，只迁移原则不照搬 14/16 数字。',
+      src: ''
+    },
+    {
+      slug: 'sleep-cycles', num: '19', layer: 'clock', books: ['cg'], ev: 'm', evn: '中',
+      title: 'R90 周期法：固定起床锚、按 90 分钟倒推、睡前 90 分钟例行',
+      one: '固定起床作锚，按 90 分钟周期倒推上床时间；睡前 90 分钟降速例行；午后 20–30 分钟小睡；卧室凉爽、暗、静。',
+      why: '不是另一套睡眠理论，而是把“睡够 7–9 小时、固定起床、睡前降刺激”落成一张可执行的晚间日程。',
+      steps: ['定锚：选一个每天都能做到的起床时间（含周末差 ≤1 小时），先坚持 2 周，醒后见光 5–15 分钟', '倒推：起床 − 90 分钟 ×（4 或 5）− 15 分钟入睡缓冲；例 7:00 起、5 周期 → 23:15 上床', '按周看：目标 ≥4–5 晚做到 4–5 个周期，不每晚焦虑计数；避免连续 3 晚睡太少', '睡前 90 分钟例行：关顶灯暖光 → 温水澡/泡脚 → 写 10 分钟脑内清单 → 读纸质书 → 关灯；手机出卧室', '咖啡因：书说半衰期约 6 小时、晚上别喝（本包建议中午前后截止）；不靠酒精助眠；卧室遮光、偏凉（书：16–18°C）、安静', '午后 13:00 左右小睡 20–30 分钟；超过 30 分钟易昏沉；失眠者慎用傍晚小睡', '2 周记录：上床时间、入睡分钟、夜醒、晨起清醒度；上床 >30 分钟睡不着连续出现 → 推迟上床 20–30 分钟（刺激控制）', '4 周无改善或 ESS>10/打鼾憋醒 → 走 screening-triage；慢性失眠一线是 CBT-I'],
+      warn: 'R90 是教练实践框架，不是临床指南：90 分钟是平均周期（个体与整夜 70–120 分钟波动），“每周 35 个周期”是作者的目标而非医学指标（作者还说 28–30 个也理想，本包不采纳）；不能用它给 6 小时睡眠找理由（成人仍应 7–9 小时）。失眠症、OSA、不宁腿需就医。',
+      src: ''
+    },
+    {
+      slug: 'stress-recovery', num: '20', layer: 'recover', books: ['cg'], ev: 'm', evn: '中',
+      title: '压力与恢复：挑战反应、一次只做一件事、用休息补另一半',
+      one: '压力＋休息＝成长：把压力解读成“挑战反应”，一次只做一件事，50–90 分钟专注＋7–20 分钟离屏休息，再用散步、自然、社交、睡眠与目标感补另一半。',
+      why: '不是把压力降到零，而是把压力控制在“勉强可应对的挑战”，并在它之后真正休息——只练不休会耗尽；只休不练会停滞。',
+      steps: ['重新解读：心跳加速、手心出汗时告诉自己“身体在准备”，说“我很兴奋”；把注意力放在可控的部分', '给压力定量：选略超当前能力的挑战；专注 50–90 分钟（上限约 2 小时）就插 7–20 分钟离屏休息；专注力差从 10–15 分钟起步', '一次只做一件事：手机放另一个房间，关通知，同一时段只开一个任务窗口', '休息清单：正念呼吸 1–10 分钟 → 站起来走动/散步 10–20 分钟 → 看窗外或自然 → 与友善的人聊几句 → 晚上睡够', '每天结束时做一次“停机仪式”（写 3 行复盘＋明天第一步），把工作从脑子里放下', '每 2–3 个月安排一次 2–4 天短假；周末至少半天不用屏幕', '写下来：我的 3 条主要价值观＋一句目标宣言（我为什么做这些），卡住时回看', '4 周复盘：白天精力（1–5）、下班后能否放下工作、每周是否有 2 次以上“真休息”'],
+      warn: '本书是研究综述＋访谈，不是临床方案；挑战心态的研究多在实验/运动场景，小样本与短期为主。持续焦虑、抑郁、失眠、躯体症状先走 screening-triage；不要把“硬扛压力”当美德，也不要用“自我关怀”回避该修的问题。',
+      src: ''
+    },
+    {
+      slug: 'thought-check', num: '21', layer: 'fuel', books: ['cg'], ev: 'm', evn: '中',
+      title: '三栏法与认知扭曲：情绪上来时先查想法',
+      one: '情绪上来时先写“三栏”：自动思维 / 属于哪种认知扭曲 / 更平衡的回应；配合行为激活与反拖延，每天 15–30 分钟。',
+      why: '让你难受的往往不是事情本身，而是自动化解读；写下来能看见“我此刻在对自己说什么”，再用证据回应。',
+      steps: ['认出触发：哪件事、身体什么感觉、最强情绪是什么（0–100）', '写三栏：左栏写脑子里的自动思维（原话）；中栏标扭曲类型（非黑即白、以偏概全、读心、应该、贴标签、灾难化等）；右栏写更平衡的回应（承认事实，不粉饰）', '每天两次、每次 15 分钟；只记最难受的 1–2 个时刻，不用全天监控', '行为激活：把回避/拖延的事拆成 15–30 分钟最小一步，先做 10 分钟；用“预测 vs 实际结果”校准（如“我一定会搞砸”）', '反拖延：给任务设 15 分钟计时器，不要求写好，只要求开始；把“应该”改成“我选择/我宁愿”', '每周回看：哪种扭曲最常见、哪种回应最有用；做一次 PHQ-9/GAD-7 复测（见 04 量表分流）', '4 周无改善或 PHQ-9 ≥10 / 第 9 题 >0 → 找专业评估（CBT 或药物由医生决定），自助书不替代治疗'],
+      warn: '自助书写对轻中度抑郁有证据，但只做这么点：不是治疗。PHQ-9 ≥10、第 9 题 >0、持续 2 周以上明显影响生活 → 立即求助（12356 或精神科/心理门诊）。别把“更平衡的回应”写成“我很好”的假话；青少年、创伤、双相需专业评估。',
+      src: ''
     }
   ];
   var PFL = { clock: '时钟', rhythm: '节律', fuel: '燃料', recover: '恢复', system: '系统' };
@@ -1677,7 +1783,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     grid.innerHTML = html;
     var fl = document.getElementById('pfilters');
     fl.innerHTML = '';
-    [['all', '全部 13'], ['clock', '时钟 4'], ['rhythm', '节律 4'], ['fuel', '燃料 2'], ['recover', '恢复 3'], ['system', '系统 1']].forEach(function (x) {
+    [['all', '全部 21'], ['clock', '时钟 6'], ['rhythm', '节律 5'], ['fuel', '燃料 2'], ['recover', '恢复 4'], ['system', '系统 4']].forEach(function (x) {
       var b = document.createElement('button');
       b.className = 'pill' + (x[0] === 'all' ? ' on' : '');
       b.textContent = x[1];
@@ -2080,6 +2186,15 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
         el.classList.add('rv'); io.observe(el);
       });
     }
+  })();
+  /* 00 premise: 书名卡点击 → 展开对应能力卡 */
+  (function () {
+    var pr = document.getElementById('premise');
+    if (!pr) return;
+    pr.addEventListener('click', function (e) {
+      var t = e.target.closest('[data-slug]');
+      if (t) openProtocol(t.dataset.slug);
+    });
   })();
 })();
 

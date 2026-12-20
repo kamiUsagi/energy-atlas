@@ -1,8 +1,8 @@
 schema_version: 1
 bundle_id: bundle.energy-management
 book:
-  title: 精力管理三书合编（《精力管理》《科学休息》《昼夜节律的密码》）
-  author: 吉姆·洛尔 & 托尼·施瓦茨；亚历克斯·索勇-金·庞；萨钦·潘达
+  title: 精力管理三书＋认知管理六书合编（《精力管理》《科学休息》《昼夜节律的密码》＋《动态专注力》《数字极简》《焦虑的一代》《睡眠革命》《状态的科学》《伯恩斯新情绪疗法》）
+  author: 吉姆·洛尔 & 托尼·施瓦茨；亚历克斯·索勇-金·庞；萨钦·潘达；格洛丽亚·马克；卡尔·纽波特；乔纳森·海特；尼克·利特尔黑尔斯；布拉德·斯图尔伯格 & 史蒂夫·马格内斯；戴维·伯恩斯
   source_pack: books/energy-management
   baseline_tag: v3-three-books-guidelines-scales
 entry:
@@ -12,6 +12,7 @@ entry:
     当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释三本书的主张与分歧（仅限证据可查的部分）。
     不适用于：睡眠障碍/代谢病/心血管病等临床诊断与治疗、药物与补剂剂量决定、心理治疗、未成年人喂养与孕产妇方案、企业排班制度设计、原文逐字检索。
     另配 3 张来自外部指南与量表的卡：screening-triage（量表分流：红旗＋STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ）、environment-fit（CO₂/噪声/温度）、shift-work（轮班与夜班）；按筛查结果分流到对应能力卡或建议就医。
+    2026-12 再补入 6 本认知管理书，各蒸馏成 1 张能力卡（共 21 张）：attention-switch（《动态专注力》：47 秒停留、25 分钟回神、四种注意力状态）、digital-declutter（《数字极简》：30 天清理与技术三筛选）、phone-based-childhood（《焦虑的一代》：手机式童年与四项基础改革）、sleep-cycles（《睡眠革命》：R90 固定起床锚与睡前 90 分钟例行）、stress-recovery（《状态的科学》：压力＋休息＝成长、挑战反应、一次只做一件事）、thought-check（《伯恩斯新情绪疗法》：三栏法与认知扭曲、行为激活）。同一批书里还有《注意力危机》（PDF 损坏，未提取）。
   core_principles:
   - 管精力，不是挤时间：先看能量供给与恢复，再谈日程与效率。
   - 时间是底层变量：昼夜节律决定"何时做"——晨光锚定早晨，所有进食压进白天窗口，睡眠守住 7–8 小时与入睡后前 4 小时。
@@ -520,3 +521,165 @@ capabilities:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
     notes: 轮班场景独立卡；常规作息问题仍走 sleep-window/circadian-anchor
+- capability_id: cap.energy-management.attention-switch
+  revision: 1
+  status: active
+  slug: attention-switch
+  title: 注意力切换：47 秒的屏幕停留、25 分钟的回神、四种注意力状态
+  importance: high
+  importance_rationale: 高频问题（一坐下就摸手机、被打断后半天回不来、下午脑子糊）；有独立输入（3 天切换日志）与独立产出（三个数＋一个结构改动）；与 digital-declutter 的“30 天清理”边界清楚：本卡讲切换机制与节律，那张讲价值筛选与停用流程。
+  one_liner: 记 3 天切换日志（外部通知/内部念头），用元觉知三问、前瞻性思考、钩子与“不切换屏幕”加摩擦，把专注块从几分钟拉回 30–60 分钟。
+  intents:
+  - 一坐下就想摸手机、一天切几十次窗口、注意力只有几分钟
+  - 明明没人找我，我自己却切走了
+  - 被打断后半天接不上，回来要重新读一遍
+  - 下午三点后脑子像糊住，只想做不用脑的事
+  - 想开始深度工作，但不知从哪改
+  keywords: [注意力切换, 47秒, 切换成本, 多任务, 元觉知, 深度专注, attention switch, context switching]
+  also_read: [digital-declutter, chrono-schedule, ultradian-blocks, sleep-window, environment-fit]
+  card: cards/attention-switch.md
+  frontmatter:
+    description: 用户说“一坐下就摸手机/一天切几十次窗口/被打断后半天回不来/下午脑子糊”时调用；产出 3 天切换日志、三个数（切换次数、最长专注块、内部诱因占比）与 1–2 个结构改动。
+    tags: [attention, focus, switching]
+  source_evidence:
+  - source_id: src-cog-focus
+    version_id: cog-2026-12
+    location: 《动态专注力》引言、第 4–5 章、第 13 章（books-more/text/focus-mark.txt）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 成人注意力碎片化走本卡；手机成瘾/想停用走 digital-declutter；孩子走 phone-based-childhood
+- capability_id: cap.energy-management.digital-declutter
+  revision: 1
+  status: active
+  slug: digital-declutter
+  title: 数字极简：30 天清理，只请回服务于珍视之物的技术
+  importance: high
+  importance_rationale: 高频（刷手机/短视频/信息流失控、想戒社交）；有完整可执行流程（30 天停用→第 31 天技术三筛选→操作规程）；与 attention-switch（机制）和 phone-based-childhood（孩子）边界清楚。
+  one_liner: 30 天停用“可有可无的技术”并同时补上线下活动；第 31 天按“服务于珍视价值/是最佳方式/有操作规程”三筛选法，只把少数工具请回。
+  intents:
+  - 每天刷手机好几个小时、想戒短视频或信息流
+  - 想试数字极简/30 天不碰社交
+  - 删了又装回来，怎么定用手机规则
+  - 周末被屏幕填满、想找回线下爱好
+  keywords: [数字极简, 30天, 数字清理, 技术三筛选, 社交媒体, 短视频, 成瘾, digital minimalism, declutter]
+  also_read: [attention-switch, ritual-design, phone-based-childhood, stress-circuit-breaker, screening-triage]
+  card: cards/digital-declutter.md
+  frontmatter:
+    description: 用户说“想戒短视频/每天刷手机几小时/试数字极简/删了又装回来”时调用；产出 30 天停用清单、2 项线下替代、第 31 天技术三筛选与每项工具的操作规程。
+    tags: [digital-minimalism, phone, habits]
+  source_evidence:
+  - source_id: src-cog-minimal
+    version_id: cog-2026-12
+    location: 《数字极简》30 天数字清理、技术三筛选法、独处与高质量休闲（books-more/text/digital-minimalism.txt）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 成人主动清理走本卡；机制解释走 attention-switch；未成年人与家庭规则走 phone-based-childhood
+- capability_id: cap.energy-management.phone-based-childhood
+  revision: 1
+  status: active
+  slug: phone-based-childhood
+  title: 手机式童年：14 岁前不用智能机、16 岁前不开社交账号、学校禁手机、自由玩耍
+  importance: high
+  importance_rationale: 家长与教师高频且高风险（孩子情绪低落、沉迷、几岁给手机）；有独立输入（年龄、家庭屏幕现状、学校政策）与独立产出（年龄阶梯、家长同盟、红线转介）；与成人数字极简边界清楚。
+  one_liner: 两过错（现实过度保护、虚拟保护不足）→ 四项基础改革：延迟智能手机、延迟社交媒体、学校禁手机、充足自由玩耍；单靠一个家庭会失效，必须家长结盟与学校同步。
+  intents:
+  - 孩子几岁该给手机、能不能装社交/短视频
+  - 孩子沉迷手机游戏、一收手机就爆发
+  - 学校该不该禁手机、怎么和其他家长联合
+  - 孩子情绪低落、自伤、不想上学，是不是手机害的
+  keywords: [手机式童年, 青少年, 智能手机, 社交媒体, 家长, 自由玩耍, 焦虑的一代, anxious generation]
+  also_read: [digital-declutter, attention-switch, sleep-window, screening-triage, stress-circuit-breaker]
+  card: cards/phone-based-childhood.md
+  frontmatter:
+    description: 用户问“孩子几岁给手机/沉迷短视频/学校禁手机/孩子情绪低落”时调用；产出年龄阶梯、家庭屏幕规则、家长同盟（≥5 家庭）与红线转介（12356/精神科）。
+    tags: [children, adolescents, smartphone, parenting]
+  source_evidence:
+  - source_id: src-cog-anxious
+    version_id: cog-2026-12
+    location: 《焦虑的一代》童年大重构（2010–2015）、四大伤害、两项过错、四项基础改革（books-more/text/anxious-generation.txt）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 未成年人场景专卡；证据争议须显式标注（相关强、因果未定）
+- capability_id: cap.energy-management.sleep-cycles
+  revision: 1
+  status: active
+  slug: sleep-cycles
+  title: R90 周期法：固定起床锚、按 90 分钟倒推、睡前 90 分钟例行
+  importance: medium
+  importance_rationale: 常见问题（“每天几点睡、睡前做什么、周末补觉”），但 R90 是教练实践框架而非指南；仅作为 sleep-window / circadian-anchor 的执行层收录，避免与两张高证据卡重复计权。
+  one_liner: 固定起床作锚，按 90 分钟周期倒推上床时间；睡前 90 分钟降速例行；午后 20–30 分钟小睡；卧室凉爽、暗、静。
+  intents:
+  - R90 怎么排、每天该几点睡、数周期怎么数
+  - 睡前仪式怎么建立、睡前该做什么
+  - 周末补觉行不行、午睡睡多久
+  keywords: [R90, 睡眠周期, 固定起床, 睡前例行, 小睡, 睡眠革命, 90分钟]
+  also_read: [sleep-window, circadian-anchor, power-nap, shift-work, screening-triage, environment-fit]
+  card: cards/sleep-cycles.md
+  frontmatter:
+    description: 用户问“R90 怎么排/每天几点睡/睡前做什么/周末补觉/午睡多久”时调用；产出固定起床锚、倒推的上床时间、睡前 90 分钟例行、2 周记录表与就医边界。
+    tags: [sleep, routine, R90]
+  source_evidence:
+  - source_id: src-cog-sleeprev
+    version_id: cog-2026-12
+    location: 《睡眠革命》R90 周期、固定起床锚、睡前例行与日间小睡（books-more/text/sleep-revolution-ocr.txt，OCR）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 只做“把睡眠落成日程”的执行卡；睡眠时长与医学边界回 sleep-window / screening-triage
+- capability_id: cap.energy-management.stress-recovery
+  revision: 1
+  status: active
+  slug: stress-recovery
+  title: 压力与恢复：挑战反应、一次只做一件事、用休息补另一半
+  importance: high
+  importance_rationale: 高频（越拼越累、压力到底好不好、脑子停不下来）；有独立流程（压力剂量→专注-休息循环→挑战心态→价值观）；与 ultradian-blocks（日常分段法）和 stress-circuit-breaker（情绪当场降温）边界清楚。
+  one_liner: 压力＋休息＝成长：把压力读成挑战反应，一次只做一件事，50–90 分钟专注＋7–20 分钟离屏休息，再用正念、散步、自然、社交、睡眠、休假与价值观补另一半。
+  intents:
+  - 我明明每天很拼，却越来越累、状态越来越差
+  - 压力到底是有害还是有益、一紧张就想逃
+  - 该怎么安排专注和休息、为什么一坐下就想摸手机
+  - 周末/休假休息了还是累，怎么算真的恢复
+  keywords: [压力, 恢复, 挑战反应, 一次只做一件事, 专注, 休息, 成长, 状态的科学, peak performance]
+  also_read: [ultradian-blocks, walk-and-breakthrough, deep-play-vacation, ritual-design, screening-triage]
+  card: cards/stress-recovery.md
+  frontmatter:
+    description: 用户说“越拼越累/压力有害还是有益/一紧张就想逃/专注和休息怎么交替/休假也恢复不了”时调用；产出专注-休息循环、挑战反应改写、恢复清单与价值观目标宣言。
+    tags: [stress, recovery, performance]
+  source_evidence:
+  - source_id: src-cog-peak
+    version_id: cog-2026-12
+    location: 《状态的科学》第 1–5 章、第 9 章（books-more/text/state-science.txt，OCR）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 压力-恢复整合卡；具体时段排程回 chrono-schedule，情绪当场降温回 stress-circuit-breaker
+- capability_id: cap.energy-management.thought-check
+  revision: 1
+  status: active
+  slug: thought-check
+  title: 三栏法与认知扭曲：情绪上来时先查想法
+  importance: high
+  importance_rationale: 高频（情绪上来脑子停不下来、自责、拖延）；有明确工具（三栏法/行为激活/反拖延）与红线转介（PHQ-9/GAD-7、12356）；与 stress-circuit-breaker（90 秒情绪熔断）分工明确：先降温，再查想法。
+  one_liner: 情绪上来时写“三栏”：自动思维/属于哪种认知扭曲/更平衡的回应；配合行为激活与反拖延，每天 15–30 分钟；按 PHQ-9/GAD-7 复测与红线转介。
+  intents:
+  - 情绪上来脑子停不下来、总往最坏处想
+  - 总觉得自己不够好、内疚自责
+  - 拖延、不想动、越拖越焦虑
+  - 容易紧张焦虑，想自助改善情绪
+  keywords: [三栏法, 认知扭曲, 自动思维, 认知行为疗法, CBT, 情绪, 拖延, 行为激活, 伯恩斯]
+  also_read: [stress-circuit-breaker, energy-audit, circadian-anchor, ritual-design, screening-triage]
+  card: cards/thought-check.md
+  frontmatter:
+    description: 用户说“情绪上来脑子停不下来/总往坏处想/自责/拖延”时调用；产出三栏表、行为激活预测 vs 实际、反拖延 15 分钟启动与红线转介。
+    tags: [cbt, mood, thought-record]
+  source_evidence:
+  - source_id: src-cog-feeling
+    version_id: cog-2026-12
+    location: 《伯恩斯新情绪疗法》认知扭曲、三栏法、行为激活与反拖延（books-more/text/feeling-good-full.txt，OCR）
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 自助情绪工具卡；PHQ-9 ≥10、第 9 题 >0、持续 ≥2 周 → 立即转专业评估
