@@ -1,0 +1,1593 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>精力图库 · 四本书里的一天</title>
+<style>
+:root{
+  --paper:#f3eee3; --paper2:#eae3d4; --paper3:#e2dac8;
+  --ink:#1b1916; --ink2:#3a352d; --muted:#6f675a; --faint:#9a9182;
+  --line:rgba(27,25,22,.15); --line2:rgba(27,25,22,.08);
+  --accent:#b5462a; --jade:#225550; --gold:#9d7222; --indigo:#3c5787; --plum:#76567f;
+  --lo:#ad4a2b; --zh:#a8792a; --pa:#2c6a63; --pd:#3c5787;
+  --serif:"Noto Serif SC","Source Han Serif SC","Songti SC","STSong","SimSun",Georgia,serif;
+  --sans:"PingFang SC","Microsoft YaHei","Noto Sans SC","Helvetica Neue",Arial,sans-serif;
+  --mono:"JetBrains Mono","SFMono-Regular",Consolas,"Liberation Mono",monospace;
+  --rail:236px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);font-size:16px;line-height:1.75;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.5;
+  background-image:radial-gradient(rgba(27,25,22,.045) 0.6px,transparent 0.6px);background-size:4px 4px}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+::selection{background:rgba(181,70,42,.22)}
+
+/* ---------- rail ---------- */
+.rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);border-right:1px solid var(--line);background:rgba(243,238,227,.92);backdrop-filter:blur(6px);z-index:20;display:flex;flex-direction:column;padding:34px 26px 24px}
+.brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-bottom:1px solid var(--ink);padding-bottom:16px;white-space:nowrap}
+.brand b{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
+.brand span{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--muted)}
+.rail nav{margin-top:26px;display:flex;flex-direction:column}
+.rail nav a{display:flex;gap:12px;align-items:baseline;padding:9px 0;font-size:13.5px;color:var(--ink2);border-bottom:1px solid var(--line2);transition:color .2s,padding .2s}
+.rail nav a em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--faint);letter-spacing:.06em}
+.rail nav a:hover,.rail nav a.on{color:var(--accent);padding-left:4px}
+.rail-foot{margin-top:auto;font-size:11.5px;color:var(--muted);line-height:1.7;border-top:1px solid var(--line2);padding-top:14px}
+.rail-foot b{display:block;font-family:var(--mono);font-weight:500;letter-spacing:.12em;font-size:9.5px;color:var(--faint);margin-bottom:4px}
+.topnav{display:none}
+
+main{margin-left:var(--rail);position:relative;z-index:1}
+.wrap{max-width:1160px;margin:0 auto;padding:0 clamp(22px,4.5vw,64px)}
+
+/* ---------- hero ---------- */
+.hero{position:relative;min-height:94vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-180px;top:50%;width:680px;height:680px;transform:translateY(-50%);border-radius:50%;
+  background:repeating-radial-gradient(circle at center,transparent 0 46px,rgba(27,25,22,.055) 46px 47px);opacity:.9;pointer-events:none;z-index:-1}
+.hero::before{content:"";position:absolute;right:40px;top:50%;width:480px;height:1px;background:var(--line);transform:rotate(-28deg);z-index:-1}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.2em;color:var(--muted);text-transform:uppercase}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(52px,8.4vw,118px);line-height:1.02;letter-spacing:-.01em;margin:26px 0 0}
+.hero h1 .accent{color:var(--accent);position:relative;display:inline-block}
+.hero h1 .accent::after{content:"";position:absolute;left:0;right:-6px;bottom:6px;height:8px;background:rgba(181,70,42,.16);z-index:-1}
+.hero .lede{max-width:620px;margin:34px 0 0;font-size:clamp(16px,1.35vw,19px);color:var(--ink2);line-height:1.9}
+.hero .lede b{font-weight:600;box-shadow:inset 0 -0.55em 0 rgba(157,114,34,.16)}
+.hero-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:52px;border-top:1px solid var(--ink);border-bottom:1px solid var(--line);max-width:860px}
+.hero-stats div{flex:1 1 0;min-width:0;padding:18px 10px 16px 0;border-right:1px solid var(--line2)}
+.hero-stats div:last-child{border-right:0}
+.hero-stats b{display:block;font-family:var(--serif);font-size:clamp(24px,2.4vw,30px);font-weight:700;line-height:1.1;white-space:nowrap}
+.hero-stats b i{font-style:normal;font-size:.52em;font-weight:400;color:var(--muted);margin-left:3px;font-family:var(--sans)}
+.hero-stats span{display:block;font-size:12px;color:var(--muted);margin-top:6px;letter-spacing:.03em}
+.hero-books{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:30px;font-size:12.5px;color:var(--muted)}
+.hero-books span{display:inline-flex;align-items:center;gap:7px}
+.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
+.scrollhint{margin-top:44px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
+
+/* ---------- sections ---------- */
+.sec{padding:110px 0 40px;border-top:1px solid var(--ink);position:relative}
+.sec:first-of-type{border-top:0}
+.sec-head{display:grid;grid-template-columns:86px 1fr;gap:0 10px;align-items:start;margin-bottom:34px}
+.sec-num{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--accent);padding-top:12px}
+.sec-head h2{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4vw,52px);line-height:1.24;margin:8px 0 0;letter-spacing:.005em}
+.sec-head .kicker{display:block}
+.sec-head p{margin:16px 0 0;max-width:720px;color:var(--ink2);font-size:15.5px}
+.note{font-size:12.5px;color:var(--muted);line-height:1.8}
+.note b{color:var(--ink2)}
+
+/* ---------- layers ---------- */
+.layers{border-top:1px solid var(--ink)}
+.layer{border-bottom:1px solid var(--line);display:grid;grid-template-columns:74px 1fr 230px;gap:10px 24px;padding:24px 4px 22px;cursor:pointer;transition:background .25s;position:relative}
+.layer:hover{background:rgba(27,25,22,.025)}
+.layer .li{font-family:var(--serif);font-size:38px;line-height:1;color:var(--faint);font-weight:700}
+.layer.open .li{color:var(--accent)}
+.layer h3{font-family:var(--serif);font-size:clamp(21px,2.2vw,27px);margin:0;font-weight:700;line-height:1.3;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.layer h3 small{font-family:var(--mono);font-size:10px;letter-spacing:.16em;color:var(--faint);font-weight:400}
+.layer .q{font-family:var(--serif);color:var(--accent);font-size:15px;margin:4px 0 6px}
+.layer .d{color:var(--ink2);font-size:14.5px;max-width:64ch;margin:0}
+.layer .meta{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:7px;padding-top:2px}
+.layer .meta .swatches{display:flex;gap:6px;align-items:center}
+.layer .meta .swatches i{width:14px;height:5px;display:inline-block}
+.layer-detail{grid-column:2 / -1;display:none;margin-top:8px;border-left:2px solid var(--accent);padding:4px 0 4px 18px}
+.layer.open .layer-detail{display:grid;grid-template-columns:1fr 1fr;gap:6px 28px}
+.layer-detail p{margin:0;font-size:13.5px;color:var(--ink2);line-height:1.8}
+.layer-detail p b{font-weight:600;color:var(--ink)}
+.layer-detail p span{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
+
+/* ---------- day timeline ---------- */
+.tl-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:20px}
+.pill{border:1px solid var(--line);background:transparent;color:var(--ink2);padding:7px 14px;font-size:12.5px;border-radius:999px;letter-spacing:.02em;transition:all .2s}
+.pill:hover{border-color:var(--ink);color:var(--ink)}
+.pill.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.tl-legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:11.5px;color:var(--muted);margin-bottom:18px}
+.tl-legend span{display:inline-flex;align-items:center;gap:6px}
+.tl-legend i{width:11px;height:11px;display:inline-block;border-radius:2px}
+#timeline{border:1px solid var(--line);background:rgba(255,255,255,.28);padding:22px 22px 6px;position:relative;overflow:hidden}
+.tl-markers{position:relative;height:28px;margin-bottom:4px}
+.tl-mark{position:absolute;top:0;transform:translateX(-50%);font-size:10.5px;color:var(--muted);white-space:nowrap;display:flex;flex-direction:column;align-items:center;gap:2px}
+.tl-mark::after{content:"";width:1px;height:14px;background:var(--ink2)}
+.tl-mark.coffee{color:var(--gold)} .tl-mark.coffee::after{background:var(--gold)}
+.tl-mark.lights{color:var(--indigo)} .tl-mark.lights::after{background:var(--indigo)}
+.tl-track{position:relative;height:132px;border-bottom:1px solid var(--line2)}
+.tl-track.tl-diet{height:46px;border-bottom:1px solid var(--line);margin-top:4px}
+.tl-axis{position:relative;height:34px}
+.tl-axis span{position:absolute;top:8px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.tl-axis span::before{content:"";position:absolute;left:50%;top:-9px;width:1px;height:6px;background:var(--line)}
+.tl-block{position:absolute;height:34px;border-radius:2px;border:0;padding:0 6px;text-align:left;font-size:11px;line-height:34px;color:#fff;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;transition:filter .15s,transform .15s,box-shadow .15s;cursor:pointer;font-family:var(--sans)}
+.tl-block:hover,.tl-block.sel{filter:brightness(1.08);transform:translateY(-1px);box-shadow:0 4px 0 rgba(27,25,22,.16);z-index:2}
+.tl-block.lightc{color:var(--ink)}
+.tl-block .lbl{pointer-events:none}
+.tl-block .tick{pointer-events:none;display:inline-block;width:4px;height:4px;border-radius:50%;background:currentColor;opacity:.9}
+.tl-dietbar{position:absolute;top:8px;height:30px;background:rgba(157,114,34,.16);border:1px solid rgba(157,114,34,.5);border-radius:2px;display:flex;align-items:center;justify-content:space-between;padding:0 10px;font-size:11px;color:#6d4f15;white-space:nowrap;overflow:hidden;cursor:pointer}
+.tl-dietbar b{font-weight:600}
+.tl-dietbar em{font-style:normal;font-family:var(--mono);font-size:10px;opacity:.8}
+.day-detail{margin-top:0;border:1px solid var(--line);border-top:0;background:var(--paper2);padding:20px 24px;display:grid;grid-template-columns:1.2fr .8fr;gap:12px 34px;min-height:118px}
+.day-detail h4{margin:0;font-family:var(--serif);font-size:22px;line-height:1.3}
+.day-detail .dd-time{font-family:var(--mono);font-size:11.5px;color:var(--accent);letter-spacing:.06em;margin-bottom:6px}
+.day-detail p{margin:6px 0 0;font-size:14px;color:var(--ink2);line-height:1.8}
+.day-detail .dd-side{font-size:12.5px;color:var(--muted);line-height:1.9;border-left:1px solid var(--line);padding-left:20px}
+.day-detail .dd-side b{color:var(--ink2);font-weight:600}
+.day-detail .dd-side a{color:var(--accent);border-bottom:1px solid rgba(181,70,42,.35);cursor:pointer}
+
+/* ---------- graph ---------- */
+.gfilters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
+.gfilters .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.gfilters .row>span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);width:44px}
+.graph-layout{display:grid;grid-template-columns:minmax(0,1fr) 296px;gap:0;border:1px solid var(--line);background:rgba(255,255,255,.24)}
+.graph-canvas{position:relative;min-height:600px;overflow:hidden}
+#graph{display:block;width:100%;height:auto;min-height:600px;touch-action:none}
+#graph .edge{stroke:rgba(27,25,22,.16);stroke-width:1}
+#graph .edge.hi{stroke:rgba(181,70,42,.55);stroke-width:1.4}
+#graph .node circle{stroke:var(--paper);stroke-width:2;cursor:grab;transition:opacity .2s}
+#graph .node text{font-family:var(--sans);font-size:12px;fill:var(--ink);paint-order:stroke;stroke:rgba(243,238,227,.85);stroke-width:3px;pointer-events:none;user-select:none}
+#graph .node.dim{opacity:.14}
+#graph .edge.dim{opacity:.28}
+#graph .node.sel circle{stroke:var(--ink);stroke-width:2.2}
+.node-panel{border-left:1px solid var(--line);padding:22px 22px 18px;background:var(--paper2);min-height:600px;display:flex;flex-direction:column}
+.node-panel .np-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);text-transform:uppercase}
+.node-panel h4{font-family:var(--serif);font-size:25px;margin:8px 0 2px;line-height:1.25}
+.node-panel .np-book{font-size:12px;color:var(--muted);margin-bottom:14px}
+.node-panel .np-desc{font-size:14px;color:var(--ink2);line-height:1.85;margin:0}
+.node-panel .np-quote{margin:16px 0 0;padding:12px 0 0;border-top:1px solid var(--line);font-family:var(--serif);font-size:13.5px;color:var(--ink2);line-height:1.8}
+.node-panel .np-quote span{display:block;font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:6px}
+.node-panel .np-rel{margin-top:16px;border-top:1px solid var(--line);padding-top:12px}
+.node-panel .np-rel b{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint);font-weight:500;display:block;margin-bottom:7px}
+.node-panel .np-rel button{display:inline-block;border:1px solid var(--line);background:transparent;padding:4px 9px;font-size:12px;color:var(--ink2);margin:0 5px 6px 0;border-radius:999px}
+.node-panel .np-rel button:hover{border-color:var(--accent);color:var(--accent)}
+.node-panel .np-cap{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted)}
+.node-panel .np-cap a{color:var(--accent);border-bottom:1px solid rgba(181,70,42,.3);cursor:pointer}
+
+/* ---------- audit ---------- */
+.audit-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border:1px solid var(--line);background:rgba(255,255,255,.24)}
+#quiz{padding:8px 28px 20px}
+.q{padding:16px 0 14px;border-bottom:1px solid var(--line2)}
+.q:last-child{border-bottom:0}
+.q .qt{display:flex;gap:12px;font-size:14.5px;color:var(--ink);line-height:1.65;margin-bottom:9px}
+.q .qt em{font-family:var(--mono);font-style:normal;font-size:10px;color:var(--accent);padding-top:4px;flex:none}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.opts label{position:relative;display:block}
+.opts input{position:absolute;opacity:0;pointer-events:none}
+.opts span{display:block;text-align:center;border:1px solid var(--line);padding:6px 4px;font-size:12px;color:var(--muted);border-radius:2px;transition:all .18s;cursor:pointer;white-space:nowrap}
+.opts label:hover span{border-color:var(--ink2);color:var(--ink)}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:var(--paper)}
+.audit-side{border-left:1px solid var(--line);padding:22px 24px 18px;background:var(--paper2);display:flex;flex-direction:column;position:sticky;top:0;align-self:start}
+.audit-side .as-k{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint)}
+#radar{width:100%;max-width:300px;margin:6px auto 0;display:block}
+.quiz-result{margin-top:6px;border-top:1px solid var(--line);padding-top:14px}
+.quiz-result .score{display:flex;align-items:baseline;gap:8px}
+.quiz-result .score b{font-family:var(--serif);font-size:46px;line-height:1}
+.quiz-result .score span{font-size:12px;color:var(--muted)}
+.quiz-result h5{margin:10px 0 4px;font-family:var(--serif);font-size:18px;font-weight:700}
+.quiz-result p{margin:0;font-size:13px;color:var(--ink2);line-height:1.75}
+.quiz-result ul{margin:10px 0 0;padding:0;list-style:none;font-size:12.5px}
+.quiz-result li{padding:6px 0;border-top:1px dashed var(--line);color:var(--ink2)}
+.quiz-result li b{color:var(--accent);font-weight:600}
+.quiz-result .dis{margin-top:12px;font-size:11px;color:var(--faint);line-height:1.7}
+
+/* ---------- protocols ---------- */
+.pfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
+.protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--ink)}
+.proto{border-bottom:1px solid var(--line);padding:24px 0 20px}
+.proto.hide{display:none}
+.proto .ptop{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint)}
+.proto .ptop .tags{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end}
+.ev{border:1px solid currentColor;padding:1px 6px;border-radius:999px;font-size:9.5px;letter-spacing:.04em;white-space:nowrap}
+.ev.s{color:var(--jade)} .ev.m{color:var(--gold)} .ev.w{color:var(--accent)}
+.proto h3{font-family:var(--serif);font-size:22px;margin:9px 0 6px;line-height:1.35;font-weight:700}
+.proto .one{font-size:14px;color:var(--ink2);margin:0 0 10px;line-height:1.8}
+.proto details{border-top:1px dashed var(--line)}
+.proto summary{list-style:none;cursor:pointer;padding:9px 0 0;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--accent);display:flex;align-items:center;gap:6px}
+.proto summary::-webkit-details-marker{display:none}
+.proto summary::before{content:"+";font-size:13px;line-height:1}
+.proto details[open] summary::before{content:"–"}
+.proto .pbody{padding-top:8px}
+.proto .pbody h6{margin:10px 0 3px;font-size:11px;letter-spacing:.08em;color:var(--muted);font-weight:600}
+.proto .pbody ol,.proto .pbody ul{margin:0;padding-left:18px;font-size:13px;color:var(--ink2);line-height:1.8}
+.proto .pbody p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.75}
+.proto .pbody .src{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px}
+
+/* ---------- debate ---------- */
+.debates{border-top:1px solid var(--ink)}
+.debate{border-bottom:1px solid var(--line);display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:0 24px;padding:22px 0}
+.debate h4{margin:0;font-family:var(--serif);font-size:19px;line-height:1.4}
+.debate h4 small{display:block;font-family:var(--mono);font-size:9.5px;color:var(--faint);letter-spacing:.1em;margin-top:4px;font-weight:400}
+.debate p{margin:0;font-size:13px;color:var(--ink2);line-height:1.8}
+.debate .side b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;color:var(--faint);font-weight:500;margin-bottom:4px}
+.debate .verdict p{color:var(--ink)}
+.debate .verdict b{color:var(--accent);font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;display:block;margin-bottom:4px;font-weight:500}
+.tiers{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:34px}
+.tier{border-top:3px solid var(--jade);padding-top:14px}
+.tier.mid{border-top-color:var(--gold)} .tier.weak{border-top-color:var(--accent)}
+.tier h5{margin:0 0 4px;font-family:var(--serif);font-size:18px}
+.tier span{font-family:var(--mono);font-size:10px;letter-spacing:.12em;color:var(--faint)}
+.tier ul{margin:10px 0 0;padding:0;list-style:none;font-size:13px;color:var(--ink2);line-height:1.8}
+.tier li{padding:6px 0;border-bottom:1px solid var(--line2)}
+.tier li b{font-weight:600;color:var(--ink)}
+
+/* ---------- plan ---------- */
+.plan-top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
+.progress{flex:1;height:4px;background:var(--paper3);position:relative;overflow:hidden}
+.progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .4s}
+.plan-top b{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--muted);font-weight:500}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--ink)}
+.phase{border-bottom:1px solid var(--line);border-right:1px solid var(--line);padding:22px 22px 18px}
+.phase:last-child{border-right:0}
+.phase .pk{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--accent)}
+.phase h4{font-family:var(--serif);font-size:21px;margin:6px 0 2px}
+.phase>p{font-size:12.5px;color:var(--muted);margin:0 0 12px;line-height:1.7}
+.phase label{display:flex;gap:10px;align-items:flex-start;padding:9px 0;border-top:1px dashed var(--line2);font-size:13.5px;color:var(--ink2);line-height:1.65;cursor:pointer}
+.phase input{appearance:none;-webkit-appearance:none;width:15px;height:15px;border:1px solid var(--muted);border-radius:2px;flex:none;margin-top:4px;position:relative;cursor:pointer;background:transparent}
+.phase input:checked{background:var(--accent);border-color:var(--accent)}
+.phase input:checked::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid var(--paper);border-width:0 1.5px 1.5px 0;transform:rotate(40deg)}
+.phase input:checked+span{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(27,25,22,.25)}
+
+/* ---------- sources ---------- */
+.books{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--ink)}
+.book{border-bottom:1px solid var(--line);padding:22px 0 18px}
+.book .bk{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
+.book h4{font-family:var(--serif);font-size:21px;margin:8px 0 2px;line-height:1.35}
+.book .by{font-size:12px;color:var(--muted);margin-bottom:8px}
+.book p{font-size:13.5px;color:var(--ink2);margin:0 0 8px;line-height:1.8}
+.book .sw{font-size:12px;color:var(--muted)}
+.book .sw b{color:var(--jade);font-weight:600}
+.book .sw i{font-style:normal;color:var(--accent)}
+.method{margin-top:34px;border:1px solid var(--line);padding:20px 24px;background:rgba(255,255,255,.25);font-size:12.5px;color:var(--muted);line-height:1.85}
+.method b{color:var(--ink2)}
+footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);margin-top:50px}
+
+/* reveal */
+.rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- responsive ---------- */
+@media(max-width:1080px){
+  .rail{display:none}
+  main{margin-left:0}
+  .topnav{display:flex;position:sticky;top:0;z-index:30;background:rgba(243,238,227,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 16px;gap:6px;overflow-x:auto;white-space:nowrap}
+  .topnav a{font-size:12px;color:var(--ink2);padding:5px 10px;border:1px solid var(--line);border-radius:999px}
+  .topnav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .hero{min-height:auto;padding-top:70px}
+  .graph-layout,.audit-layout{grid-template-columns:1fr}
+  .node-panel{border-left:0;border-top:1px solid var(--line);min-height:0}
+  .audit-side{border-left:0;border-top:1px solid var(--line);position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
+  .audit-side .as-k,.audit-side .quiz-result{grid-column:1 / -1}
+  #radar{max-width:220px}
+  .debate{grid-template-columns:1fr 1fr;gap:10px 24px}
+  .debate h4{grid-column:1 / -1}
+  .tiers{grid-template-columns:1fr}
+  .plan{grid-template-columns:1fr}
+  .phase{border-right:0}
+}
+@media(max-width:720px){
+  body{font-size:15px}
+  .sec{padding:76px 0 30px}
+  .sec-head{grid-template-columns:1fr}
+  .sec-num{padding-top:0}
+  .layer{grid-template-columns:46px 1fr;padding:20px 0}
+  .layer .li{font-size:28px}
+  .layer .meta{grid-column:2;flex-direction:row;flex-wrap:wrap;gap:6px 16px}
+  .layer.open .layer-detail{grid-template-columns:1fr;grid-column:2}
+  .day-detail{grid-template-columns:1fr}
+  .day-detail .dd-side{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:12px}
+  .protocol-grid,.books{grid-template-columns:1fr}
+  .debate{grid-template-columns:1fr}
+  .audit-side{display:block}
+  .opts{grid-template-columns:repeat(2,1fr)}
+  #timeline{padding:16px 12px 4px}
+  .hero-stats div{flex-basis:44%}
+  .hero-stats div:nth-child(even){border-right:0}
+}
+@media(prefers-reduced-motion:reduce){
+  *{transition:none!important;animation:none!important;scroll-behavior:auto!important}
+  .rv{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<aside class="rail">
+  <div class="brand"><b>精力图库</b><span>ENERGY ATLAS</span></div>
+  <nav id="railnav">
+    <a href="#model"><em>01</em>五层模型</a>
+    <a href="#day"><em>02</em>一天的地图</a>
+    <a href="#graph"><em>03</em>知识图谱</a>
+    <a href="#audit"><em>04</em>两分钟自测</a>
+    <a href="#protocols"><em>05</em>13 张能力卡</a>
+    <a href="#debate"><em>06</em>分歧与证据</a>
+    <a href="#start"><em>07</em>14 天起步</a>
+    <a href="#sources"><em>08</em>书与引用</a>
+  </nav>
+  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《精力管理手册》张萌 2019<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018</div>
+</aside>
+<nav class="topnav" id="topnav">
+  <a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#audit">自测</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
+</nav>
+
+<main>
+<!-- ================= HERO ================= -->
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">ENERGY ATLAS · 四本书蒸成的一套日常操作系统</div>
+    <h1>把一天，<br>还给<span class="accent">精力</span>。</h1>
+    <p class="lede">时间对每个人都是 24 小时，但可用精力的<strong>储量、节律和质量</strong>可以管理。四本书——一位运动心理学家、一位中国时间管理讲师、一位研究休息史的作者、一位昼夜节律生物学家——从四个方向回答了同一个问题：<b>怎样在不增加时间的前提下，让今天比昨天更有电。</b></p>
+    <div class="hero-stats">
+      <div><b>7–8<i>h</i></b><span>睡眠窗口（成人）</span></div>
+      <div><b>10–11<i>h</i></b><span>推荐进食窗口</span></div>
+      <div><b>90–120</b><span>专注—休整周期</span></div>
+      <div><b>≈4<i>h</i></b><span>每天深度工作上限</span></div>
+      <div><b>20–30</b><span>恢复型小睡</span></div>
+    </div>
+    <div class="hero-books">
+      <span><i class="dot" style="background:var(--pd)"></i>《昼夜节律的密码》潘达</span>
+      <span><i class="dot" style="background:var(--lo)"></i>《精力管理》洛尔 &amp; 施瓦茨</span>
+      <span><i class="dot" style="background:var(--zh)"></i>《精力管理手册》张萌</span>
+      <span><i class="dot" style="background:var(--pa)"></i>《科学休息》庞</span>
+    </div>
+    <div class="scrollhint">向下 ↓ 五层模型 · 24 小时地图 · 47 个概念 · 自测 · 13 张能力卡</div>
+  </div>
+</header>
+
+<!-- ================= 01 MODEL ================= -->
+<section class="sec" id="model">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">01</div>
+      <div>
+        <span class="kicker">THE FIVE LAYERS</span>
+        <h2>五层模型：先修地基，再谈屋顶</h2>
+        <p>任何“我没精力”的问题，都从下往上排查：时间错了 → 节奏错了 → 哪一源漏电 → 不会恢复 → 坚持不了。点开任意一层看它负责什么、来自哪本书。</p>
+      </div>
+    </div>
+    <div class="layers" id="layers">
+      <article class="layer" data-layer="1">
+        <div class="li">01</div>
+        <div>
+          <h3>时钟层 <small>WHEN · THE CLOCK</small></h3>
+          <div class="q">“什么时候做？”</div>
+          <p class="d">昼夜节律是底层硬件：光给大脑对表，进食给器官对表。晨光亮、夜间暗、饭在白天吃、睡够 7–8 小时，其他层才有意义。</p>
+        </div>
+        <div class="meta"><span class="swatches"><i style="background:var(--pd)"></i>潘达 · 洛尔</span><span>能力卡：circadian-anchor / sleep-window / eating-window</span></div>
+        <div class="layer-detail">
+          <p><b>晨光锚定</b>：醒后 30–60 分钟内户外 5–15 分钟，白天累计 ≥1 小时 ≥1000 勒克斯。夜间关顶灯、换暖光、屏幕夜览。<span>节 P106, P139, P169</span></p>
+          <p><b>进食窗口</b>：第一口在醒后 1 小时内，最后一口距睡前 ≥3–4 小时；12→10→8 小时阶梯（TRE）。<span>节 P54, P76–77, P110–111</span></p>
+          <p><b>睡眠窗口</b>：成人卧床 8 小时、实睡 ≥7 小时；守住入睡后前 4 小时（约 22:00–02:00）。<span>节 P85</span></p>
+          <p><b>咖啡因截止</b>：中午前后停咖啡；半衰期约 5 小时，下午喝等于把清醒往后推。<span>节 P121; 洛 P35–36</span></p>
+          <p><b>固定起床</b>：周末与工作日差 ≤1–2 小时，否则每周一次“社交时差”。<span>节 P21, P76</span></p>
+          <p><b>为什么放最底下</b>：光与进食直接改写 SCN 与外周钟的相位；这一层错了，后面所有技巧都在逆流划船。<span>节 P47–P55</span></p>
+        </div>
+      </article>
+
+      <article class="layer" data-layer="2">
+        <div class="li">02</div>
+        <div>
+          <h3>节律层 <small>HOW LONG · THE WAVE</small></h3>
+          <div class="q">“做多久、休多久？”</div>
+          <p class="d">清醒时约 90–120 分钟一个活跃—休整周期。工作切成专注块，段间真正换频道；午后 20–30 分钟小睡越过极限点；卡住时走一走。</p>
+        </div>
+        <div class="meta"><span class="swatches"><i style="background:var(--lo)"></i><i style="background:var(--zh)"></i><i style="background:var(--pa)"></i>洛尔 · 张萌 · 庞</span><span>能力卡：ultradian-blocks / power-nap / walk-and-breakthrough</span></div>
+        <div class="layer-detail">
+          <p><b>专注块</b>：90–120 分钟一段；顶级小提琴生的练习也是 80–90 分钟一段、休 30 分钟。<span>洛 P84; 休 P54</span></p>
+          <p><b>微休息</b>：5–15 分钟离开工位、换频道；刷手机不算休息。会议 90 分钟＋15 分钟休息。<span>洛 P49; 张 P124–126</span></p>
+          <p><b>精准小睡</b>：起床后约 6 小时睡 20–30 分钟；超过 30–40 分钟易睡眠惰性。<span>休 P92; 张 P80; 洛 P72</span></p>
+          <p><b>散步与中断</b>：认真投入 2 分钟 → 做 5 分钟不相干的事或走 10–20 分钟 → 记关键词。<span>休 P101, P78–81</span></p>
+          <p><b>波点图</b>：连记 7 天每小时 0–10 分，找出自己的峰与谷，而不是照抄别人的钟表。<span>张 P38–P40</span></p>
+          <p><b>极限点</b>：下午 3–4 点最易疲倦，用走动/小睡越过，不靠第三杯咖啡。<span>洛 P75</span></p>
+        </div>
+      </article>
+
+      <article class="layer" data-layer="3">
+        <div class="li">03</div>
+        <div>
+          <h3>燃料层 <small>WHAT · THE FOUR SOURCES</small></h3>
+          <div class="q">“哪里在漏电？”</div>
+          <p class="d">精力有四个来源：体能、情感、思维、意志。体能是地基；情感账户、专注模式、意义感各自会亏空，也会被“肌肉式”的训练练强。</p>
+        </div>
+        <div class="meta"><span class="swatches"><i style="background:var(--lo)"></i><i style="background:var(--zh)"></i>洛尔 · 张萌</span><span>能力卡：energy-audit / purpose-alignment</span></div>
+        <div class="layer-detail">
+          <p><b>体能</b>：吃（5–6 小餐 vs 限时进食，见分歧）、睡、动、呼吸（3 吸 6 呼）。它是其他三源的地基。<span>洛 P11, P61–P85</span></p>
+          <p><b>情感</b>：正面情感活动要写进日程、视为神圣时间；关系要固定投入。情绪账户会亏空也会扩容。<span>洛 P92–P94; 张 P175–179</span></p>
+          <p><b>思维</b>：现实乐观主义、间歇切换频道、保护黄金时间块；长期反刍会耗空。<span>洛 P112, P119–121</span></p>
+          <p><b>意志</b>：价值观—美德—构想蓝图；做超出个人利益的事恢复意志精力，但长期无恢复的奉献会耗竭。<span>洛 P131–132, P146–158</span></p>
+          <p><b>能量金三角</b>：输入（呼吸/饮食/睡眠/运动）—输出（情绪释放/排压）—守恒（情绪/思维/习惯/目标）。<span>张 P24–28</span></p>
+          <p><b>高—正面象限</b>：储量高且情感为正，才是最佳表现区；高-负面是愤怒焦虑，低-负面是抑郁疲惫。<span>洛 P21–23</span></p>
+        </div>
+      </article>
+
+      <article class="layer" data-layer="4">
+        <div class="li">04</div>
+        <div>
+          <h3>恢复层 <small>RECHARGE · THE ART OF REST</small></h3>
+          <div class="q">“怎么真的恢复？”</div>
+          <p class="d">休息是主动技能：每天深度工作约 4 小时是上限；停工要留尾巴；下班做心理剥离；周末要有放松、控制、掌控体验；休假短而频。</p>
+        </div>
+        <div class="meta"><span class="swatches"><i style="background:var(--pa)"></i>庞 · 洛尔</span><span>能力卡：deep-work-four-hours / stress-circuit-breaker / deep-play-vacation</span></div>
+        <div class="layer-detail">
+          <p><b>每天四小时</b>：最需原创的活装进 2–3 段 90–120 分钟，合计约 4 小时；其余时间恢复。<span>休 P47, P54</span></p>
+          <p><b>早晨惯例</b>：前一晚准备 → 起床固定动作链 → 到点坐下，不等灵感；固定时间地点只规定最低动作。<span>休 P67, P58–70</span></p>
+          <p><b>适时停工</b>：在“知道下一步但还没做”时停下，留一点尾巴给明天。<span>休 P98</span></p>
+          <p><b>心理剥离</b>：几天与几周效果相当；关通知、度假不带工作设备、用占注意力的活动填空档。<span>休 P126–128</span></p>
+          <p><b>恢复四要素</b>：放松、控制、掌控体验、心理剥离；缺了就像“没有营养的热量”。<span>休 P125</span></p>
+          <p><b>深层游戏与短假</b>：满足四条特征之一的长期爱好；每 2–3 个月一次短假优于一年一次长假。<span>休 P151–152, P128–129</span></p>
+        </div>
+      </article>
+
+      <article class="layer" data-layer="5">
+        <div class="li">05</div>
+        <div>
+          <h3>系统层 <small>HOW TO KEEP · THE RITUAL</small></h3>
+          <div class="q">“怎么坚持？”</div>
+          <p class="d">改变不靠自律，靠仪式习惯：一次只改一项，写清几点在哪做什么，起点小到不可能失败，用“如果…就…”替代“我不…”，30–60 天周期配每日自查。</p>
+        </div>
+        <div class="meta"><span class="swatches"><i style="background:var(--lo)"></i><i style="background:var(--zh)"></i>洛尔 · 张萌</span><span>能力卡：ritual-design / chrono-schedule</span></div>
+        <div class="layer-detail">
+          <p><b>仪式习惯</b>：定义明确、高度计划化、具体到时间地点动作的自动程序；减少对自律的消耗。<span>洛 P183, P188</span></p>
+          <p><b>一次一项</b>：30–60 天周期只锁定一个行为；同时改四项几乎必崩。<span>洛 P188–191</span></p>
+          <p><b>如果…就…</b>：为特定情境预设正面行为（“如果感到甜点诱惑，就去吃一片水果”）。<span>洛 P190</span></p>
+          <p><b>每日自查表</b>：每天 5 分制，只记录不批判；失败查因，不惩罚。<span>洛 P192</span></p>
+          <p><b>“具体化”实验</b>：写清时间地点的一组执行率从约 1/3 升到 75%。<span>洛 P188–189</span></p>
+          <p><b>18 周期礼物法</b>：一年约 18 个 21 天周期，80% 天数达标给小奖励；把“21 天”当检查点而非终点。<span>张 P218–219</span></p>
+        </div>
+      </article>
+    </div>
+    <p class="note" style="margin-top:18px"><b>怎么用这套模型：</b>例如“下午三点总犯困”——先看时钟层（昨夜是否睡够、咖啡是否喝到下午、午饭是否太晚太饱），再看节律层（是否连干四小时没休、有无 20 分钟小睡），再看燃料与恢复，最后才谈“要不要靠意志力”。</p>
+  </div>
+</section>
+
+<!-- ================= 02 DAY ================= -->
+<section class="sec" id="day">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">02</div>
+      <div>
+        <span class="kicker">THE DAY · 24 HOURS</span>
+        <h2>一天的地图：24 小时怎么摆</h2>
+        <p>这不是“标准答案”，而是一张把四本书重叠起来的参考日程。点任意色块看理由与出处；切换上方预设看周末与夜猫子版本。真正属于你的版本应该按自测里的波点图调整。</p>
+      </div>
+    </div>
+    <div class="tl-controls">
+      <button class="pill on" data-preset="weekday">工作日 · 早起型</button>
+      <button class="pill" data-preset="weekend">周末 · 恢复型</button>
+      <button class="pill" data-preset="owl">夜猫子 · 整体后移 2h</button>
+      <span class="note" style="margin-left:8px">起床时间固定在 6:40；周末也建议不超过工作日起床 +1h。</span>
+    </div>
+    <div class="tl-legend">
+      <span><i style="background:var(--pd)"></i>光与节律</span>
+      <span><i style="background:var(--gold)"></i>进食</span>
+      <span><i style="background:var(--lo)"></i>深度工作</span>
+      <span><i style="background:var(--jade)"></i>微休息 / 小睡</span>
+      <span><i style="background:#8a8172"></i>沟通 / 执行</span>
+      <span><i style="background:var(--plum)"></i>运动</span>
+      <span><i style="background:#9a6b43"></i>恢复 / 深层游戏</span>
+      <span><i style="background:#2b3140"></i>睡眠</span>
+    </div>
+    <div id="timeline"></div>
+    <div class="day-detail" id="dayDetail"></div>
+    <p class="note" style="margin-top:14px"><b>说明：</b>时间点为综合四书的示意，非任何一本书的原表。潘达的“10:00–15:00 脑功能最佳”是人群平均；张萌的 4 点起是个人习惯；洛尔的 90–120 分钟与庞的 4 小时上限是上限而非义务。轮班者、照护者、夜型人请以个人波点图整体平移。</p>
+  </div>
+</section>
+
+<!-- ================= 03 GRAPH ================= -->
+<section class="sec" id="graph">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">03</div>
+      <div>
+        <span class="kicker">THE ATLAS · 47 CONCEPTS</span>
+        <h2>知识图谱：概念之间怎么连</h2>
+        <p>点一个节点看它的定义、出处与相应能力卡；拖拽可移动节点；按书或按层筛选。颜色代表主要来源，连线不代表因果，只代表“读它时最好一起读”。</p>
+      </div>
+    </div>
+    <div class="gfilters">
+      <div class="row" id="filterBook"><span>按书</span></div>
+      <div class="row" id="filterLayer"><span>按层</span></div>
+    </div>
+    <div class="graph-layout">
+      <div class="graph-canvas"><svg id="graphSvg" viewBox="0 0 1000 640" role="img" aria-label="精力管理概念知识图谱"></svg></div>
+      <aside class="node-panel" id="nodePanel"></aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 04 AUDIT ================= -->
+<section class="sec" id="audit">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">04</div>
+      <div>
+        <span class="kicker">THE CHECK · 15 QUESTIONS</span>
+        <h2>两分钟自测：你的精力漏在哪一层</h2>
+        <p>14 道题覆盖五层，每题按最近一个月的真实情况选。它只做一件事：帮你定位最该先修的那一层，并给出三条下一步。不是诊断，也不制造分数焦虑。</p>
+      </div>
+    </div>
+    <div class="audit-layout">
+      <form id="quiz" autocomplete="off"></form>
+      <aside class="audit-side">
+        <div class="as-k">YOUR PROFILE · 五层得分</div>
+        <svg id="radar" viewBox="0 0 300 290" role="img" aria-label="五层精力得分雷达图"></svg>
+        <div class="quiz-result" id="quizResult"></div>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 05 PROTOCOLS ================= -->
+<section class="sec" id="protocols">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">05</div>
+      <div>
+        <span class="kicker">THE PROTOCOLS · 13 CAPABILITY CARDS</span>
+        <h2>13 张能力卡：按场景取用</h2>
+        <p>每张卡都是一段可以直接照做的流程，标注证据强度与原文页码。展开看“什么时候用 / 怎么做 / 边界”。完整版能力卡已随技能包装进 <code>energy-management</code>。</p>
+      </div>
+    </div>
+    <div class="pfilters" id="pfilters"></div>
+    <div class="protocol-grid" id="protocolGrid"></div>
+  </div>
+</section>
+
+<!-- ================= 06 DEBATE ================= -->
+<section class="sec" id="debate">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <span class="kicker">THE DISAGREEMENTS · EVIDENCE TIERS</span>
+        <h2>四处分歧，与一张证据地图</h2>
+        <p>四本书不是一套整齐的教义。它们在三餐顿数、睡眠与早起、咖啡、午睡时长上互相矛盾。把分歧藏起来、只给“统一结论”，是不诚实的蒸馏。</p>
+      </div>
+    </div>
+    <div class="debates">
+      <div class="debate">
+        <h4>吃几顿？<small>MEAL FREQUENCY</small></h4>
+        <div class="side"><b>一方 · 洛尔 / 张萌</b><p>每天 5–6 小餐、两餐间 100–150 卡零食，维持稳定精力；不吃早餐是误区。</p></div>
+        <div class="side"><b>另一方 · 潘达</b><p>把全部进食压进 8–12 小时；少食多餐只适合糖尿病与健美/铁三，“不建议任何人终生”。</p></div>
+        <div class="verdict"><b>本图库裁决</b><p>以目标定：减重、脂肪肝、血糖偏高、夜间易暴食 → 先 TRE（12→10→8h）；体力劳动、运动量大、易低血糖、用降糖药/胰岛素、孕哺 → 三餐规律＋必要加餐，遵医嘱。共同底线：不吃夜宵、晚餐不过晚、早餐别高糖。</p></div>
+      </div>
+      <div class="debate">
+        <h4>起多早？<small>EARLY RISING</small></h4>
+        <div class="side"><b>一方 · 张萌</b><p>4 点起床，坚持 20 年；自测 6–6.5 小时够用；一年可提前 1.5 小时。</p></div>
+        <div class="side"><b>另一方 · 庞 / 潘达</b><p>顶尖小提琴生比普通生多睡约 1 小时；成人需 7–9 小时；睡 7 小时者在百万人追踪中死亡率最低。</p></div>
+        <div class="verdict"><b>本图库裁决</b><p>先睡够，再谈早起。早起的好处来自不受打扰的黄金时段，不是少睡。固定起床（周末差 ≤1–2h）比具体几点更重要；夜型人把深度块放在你的第一个波峰，不必硬搬 4 点。</p></div>
+      </div>
+      <div class="debate">
+        <h4>咖啡怎么喝？<small>CAFFEINE</small></h4>
+        <div class="side"><b>一方 · 潘达</b><p>咖啡因可停留约 10 小时，下午不喝；咖啡不偿还睡眠债。</p></div>
+        <div class="side"><b>另一方 · 张萌</b><p>推荐“Nap-A-Latte”：喝黑咖啡后立刻睡 20 分钟，借咖啡因起效延迟叠加小睡。</p></div>
+        <div class="verdict"><b>本图库裁决</b><p>夜间睡眠优先。咖啡盹只对 13 点前、无失眠、当晚不早睡的人开放，每周 ≤2 次；有失眠、焦虑、心悸者用 20 分钟纯小睡或散步。</p></div>
+      </div>
+      <div class="debate">
+        <h4>午睡多久？<small>NAP LENGTH</small></h4>
+        <div class="side"><b>一方 · 洛尔 / 张萌 / 潘达</b><p>20–30 分钟，不超 30–40 分钟；超时进入深睡，醒后更昏。</p></div>
+        <div class="side"><b>另一方 · 庞</b><p>起床后约 5 小时睡 1 小时（整周期），利于创造力；约 7 小时睡 1 小时偏体力修复。</p></div>
+        <div class="verdict"><b>本图库裁决</b><p>默认 20–30 分钟恢复型；要创造力才用 1 小时整周期，并预留 10–20 分钟醒后缓冲；失眠者不午睡；都不替代夜间睡眠。</p></div>
+      </div>
+    </div>
+    <div class="tiers">
+      <div class="tier">
+        <h5>较强</h5><span>人体实验 · 生理机制 · 大样本观察</span>
+        <ul>
+          <li><b>晨光牵引节律</b>：露营两天使夜猫子褪黑素提前、22 点前入睡（节 P52）</li>
+          <li><b>睡眠时长 U 型</b>：百万人追踪，7 小时组死亡率最低（节 P87–88，观察性）</li>
+          <li><b>小睡 20–30 分钟</b>：提升警觉，超 30–40 分钟出现惰性（休 P88–92；洛 P72）</li>
+          <li><b>步行提升发散思维</b>：4 项实验，81% 学生得分更高（休 P78–81）</li>
+          <li><b>写清时间地点</b>：执行率约 1/3 → 75%（洛 P188–189）</li>
+        </ul>
+      </div>
+      <div class="tier mid">
+        <h5>中等</h5><span>小样本人体 · 动物实验外推</span>
+        <ul>
+          <li><b>TRE 的代谢收益</b>：小鼠因果＋156 人自报 app＋10 人试点（节 P108–110）</li>
+          <li><b>每天 4 小时</b>：历史日程＋科学家调查＋小提琴生研究（休 P47–55）</li>
+          <li><b>全天 1 小时日照</b>：机制与观察，勒克斯阈值多为经验（节 P139）</li>
+          <li><b>心理剥离</b>：团队问卷与干预，几晚≈几周（休 P126–128）</li>
+          <li><b>3-6 呼吸</b>：延长呼气降唤醒的生理基础（洛 P65；张 P62）</li>
+        </ul>
+      </div>
+      <div class="tier weak">
+        <h5>较弱</h5><span>个案 · 教练经验 · 名人轶事</span>
+        <ul>
+          <li><b>罗杰 / 乔治 / 弗兰克</b>等客户案例：无对照，靠自评与他评（洛 P195–207）</li>
+          <li><b>张萌的个人实践</b>：甲状腺结节“自愈”、连续讲课 21.5 小时（萌 P10–11）</li>
+          <li><b>“95% 行为是自动反应”</b>：无出处；<b>“30 天养成习惯”</b>：无出处</li>
+          <li><b>名人作息</b>：达尔文、丘吉尔、盖茨，幸存者偏差＋财力前提</li>
+          <li><b>“12 周改变基因表达”</b>：作者的修辞，不作医学结论</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 07 START ================= -->
+<section class="sec" id="start">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">07</div>
+      <div>
+        <span class="kicker">THE FIRST 14 DAYS</span>
+        <h2>14 天起步：一次只改一件事</h2>
+        <p>不要从明天起同时早睡、早起、断糖、跑步、冥想。按“测 → 锚 → 排”三步，每 7 天只加一层。勾选会保存在本机浏览器。</p>
+      </div>
+    </div>
+    <div class="plan-top">
+      <div class="progress"><i id="planBar"></i></div>
+      <b id="planCount">0 / 12</b>
+    </div>
+    <div class="plan" id="plan">
+      <div class="phase">
+        <div class="pk">DAY 01–04 · MEASURE</div>
+        <h4>先测，不改</h4>
+        <p>用数据找到你的波峰、波谷与错误的进食时间。这四天只记录，不评判自己。</p>
+        <label><input type="checkbox" data-plan="p1"><span>每小时给精力打 0–10 分，连续记 4 天</span></label>
+        <label><input type="checkbox" data-plan="p2"><span>给所有入口食物拍照或记时间，找真实的第一口与最后一口</span></label>
+        <label><input type="checkbox" data-plan="p3"><span>写下当前起床/入睡时间，算工作日与周末的差</span></label>
+        <label><input type="checkbox" data-plan="p4"><span>选出一个最低分项（睡眠 / 进食 / 节律 / 情绪 / 目标）</span></label>
+      </div>
+      <div class="phase">
+        <div class="pk">DAY 05–09 · ANCHOR</div>
+        <h4>先锚时钟，再加别的</h4>
+        <p>只动“光、饭点、咖啡、起床”四件事；睡够是前提，不是牺牲项。</p>
+        <label><input type="checkbox" data-plan="p5"><span>固定起床时间，周末不超过工作日起床 +1 小时</span></label>
+        <label><input type="checkbox" data-plan="p6"><span>醒后 30–60 分钟内户外或窗边见光 5–15 分钟</span></label>
+        <label><input type="checkbox" data-plan="p7"><span>最后一餐距睡前 ≥3 小时；咖啡改到中午前</span></label>
+        <label><input type="checkbox" data-plan="p8"><span>21:30 后关顶灯、开暖光；睡前 1 小时屏幕离开床</span></label>
+      </div>
+      <div class="phase">
+        <div class="pk">DAY 10–14 · SHAPE</div>
+        <h4>再把要事放到波峰</h4>
+        <p>从“改很多”变成“改对位置”：深度块、微休息、小睡、一个仪式习惯。</p>
+        <label><input type="checkbox" data-plan="p9"><span>把当天最重要的一件事放进你最大的可控高精力块（90–120 分钟）</span></label>
+        <label><input type="checkbox" data-plan="p10"><span>每 90–120 分钟离开工位休息 5–15 分钟，不刷手机</span></label>
+        <label><input type="checkbox" data-plan="p11"><span>午后困时试 20 分钟小睡或下楼走 10 分钟</span></label>
+        <label><input type="checkbox" data-plan="p12"><span>选唯一一个仪式习惯，写成“几点、在哪、做什么”，每日打 1–5 分</span></label>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= 08 SOURCES ================= -->
+<section class="sec" id="sources">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">08</div>
+      <div>
+        <span class="kicker">THE BOOKS · HOW THIS WAS MADE</span>
+        <h2>四本书，与引用说明</h2>
+        <p>本图库与同名的 <code>energy-management</code> 技能包，由四本书的全文蒸馏而成：逐章通读、抽取框架/原则/案例/反例/术语、三重验证后合成为 13 张能力卡。所有页码为各书 PDF 页码。</p>
+      </div>
+    </div>
+    <div class="books">
+      <div class="book">
+        <div class="bk"><i class="dot" style="background:var(--lo)"></i>LOR &amp; SCHWARTZ · 2003 / 中译 2015</div>
+        <h4>《精力管理》The Power of Full Engagement</h4>
+        <div class="by">吉姆·洛尔、托尼·施瓦茨 著，高向文 译，中国青年出版社</div>
+        <p>提出“管精力而非时间”：精力分体能、情感、思维、意志四源；高低正面四象限；90–120 分钟波动；超量补偿；仪式习惯。给出问卷、他评、计划表、自查表的完整落地链。</p>
+        <div class="sw"><b>最强：</b>框架完整、可执行 <b style="color:var(--jade)">·</b> <i>最弱：</i>证据为教练个案与自评；案例以男性高管、运动员为主；2003 年的技术环境已过时。</div>
+      </div>
+      <div class="book">
+        <div class="bk"><i class="dot" style="background:var(--pd)"></i>PANDA · 2018 / 中译 2022</div>
+        <h4>《昼夜节律的密码》The Circadian Code</h4>
+        <div class="by">萨钦·潘达 著，徐璎、董莺莺、徐扬歌 译，南京大学出版社</div>
+        <p>底层时钟：SCN、时钟基因、两条授时通路（光与食物）。给出 TRE 阶梯（12→11→10→8 小时）、晨光与夜间降光、睡眠 7–8 小时与前 4 小时、运动时间点、12 周习惯。</p>
+        <div class="sw"><b>最强：</b>时间阈值具体、机制硬 <b style="color:var(--jade)">·</b> <i>最弱：</i>核心因果多来自小鼠；人体数据多为小样本/自报；作者实验室推广自家 app；轮班与低收入人群适配少。</div>
+      </div>
+      <div class="book">
+        <div class="bk"><i class="dot" style="background:var(--pa)"></i>PANG · 2016 / 中译 2021</div>
+        <h4>《科学休息》Rest</h4>
+        <div class="by">亚历克斯·索勇-金·庞 著，赵富强 译，中信出版集团</div>
+        <p>休息是主动技能：每天专注 4 小时、早晨惯例、散步、精准午睡、适时停工、心理剥离、恢复四要素、深层游戏、短而频休假。用名人日程与睡眠/神经科学互证。</p>
+        <div class="sw"><b>最强：</b>反直觉且跨学科 <b style="color:var(--jade)">·</b> <i>最弱：</i>名人/精英样本偏差；大量轶事；因果推断弱；“4 小时”是上限不是定律。</div>
+      </div>
+      <div class="book">
+        <div class="bk"><i class="dot" style="background:var(--zh)"></i>ZHANG MENG · 2019</div>
+        <h4>《精力管理手册》</h4>
+        <div class="by">张萌 著，中信出版集团，2019 年 4 月</div>
+        <p>把四源模型做成中国职场工具箱：精力波点图、能量金三角、体能金三角、时间四象限、21 天/18 周期礼物法、人生十一问与加速度公式。可抄性最强。</p>
+        <div class="sw"><b>最强：</b>自测具体、门槛低 <b style="color:var(--jade)">·</b> <i>最弱：</i>成功学色彩重；数据多无出处；个人经验外推；绑定课程与社群；把结构问题归因于个人。</div>
+      </div>
+    </div>
+    <div class="method">
+      <b>方法与局限说明：</b>本页是四本书的合成品，不是其中任何一本的摘要。五层模型、13 张能力卡与 24 小时地图是本图库的二次组织；每条具体数字与引语均可在标注的 PDF 页码处核对（《昼夜节律的密码》底本为扫描件，经 OCR 识别，个别字词已按上下文校顺，页码为 PDF 页）。证据分级是本页编者的判断，不是原书作者的声明。<br><br>
+      <b>免责声明：</b>本页不构成医疗建议。持续失眠、打鼾憋醒、体重异常变化、情绪低落或自伤念头、进食障碍、孕哺期、1 型糖尿病或使用胰岛素/降糖药者，请先咨询医生或专业人员；本页的断食、运动中高强度间歇、褪黑素等内容对这些人群不适用。若你正在被霸凌、家暴或持续性羞辱，那不是“情绪管理”问题——请寻求外部支持。
+    </div>
+    <footer><span>精力图库 ENERGY ATLAS · 由四本书蒸馏，为日常使用而编</span><span>SKILL：energy-management · 13 CAPABILITY CARDS · 47 CONCEPTS</span></footer>
+  </div>
+</section>
+</main>
+
+<script>
+(function () {
+  'use strict';
+  var C = { pd: '#3c5787', lo: '#ad4a2b', zh: '#a8792a', pa: '#2c6a63', accent: '#b5462a', jade: '#225550', gold: '#a8792a', plum: '#76567f', grey: '#8a8172', brown: '#9a6b43', night: '#2b3140', paper: '#f3eee3', ink: '#1b1916' };
+  var CAT = {
+    circadian: { c: C.pd, n: '光与节律' },
+    eating: { c: C.gold, n: '进食' },
+    deep: { c: C.lo, n: '深度工作' },
+    brk: { c: C.jade, n: '微休息' },
+    nap: { c: '#4f7a68', n: '小睡' },
+    light: { c: C.grey, n: '沟通 / 执行' },
+    move: { c: C.plum, n: '运动' },
+    rest: { c: C.brown, n: '恢复 / 深层游戏' },
+    sleep: { c: C.night, n: '睡眠' }
+  };
+
+  /* =========================================================
+     LAYER ACCORDION
+  ========================================================= */
+  document.querySelectorAll('.layer').forEach(function (el) {
+    el.addEventListener('click', function (e) {
+      if (e.target.closest('a')) return;
+      el.classList.toggle('open');
+    });
+  });
+
+  /* =========================================================
+     TIMELINE
+  ========================================================= */
+  var AXIS_START = 6 * 60;
+  var WEEKDAY = [
+    { s: '06:40', d: 15, cat: 'circadian', lane: 1, title: '起床 · 开帘见光', note: '固定起床，周末不超过 +1 小时；闹钟放远处', src: '节 P106；萌 P118', slug: 'circadian-anchor' },
+    { s: '07:00', d: 15, cat: 'circadian', lane: 1, title: '晨间快走', note: '户外 5–15 分钟，不戴墨镜；阴天照做', src: '节 P106, P139', slug: 'circadian-anchor' },
+    { s: '07:15', d: 20, cat: 'eating', lane: 1, title: '早餐', note: '醒后 1 小时内，蛋白＋复合碳水＋好脂肪', src: '节 P54, P112', slug: 'eating-window' },
+    { s: '07:35', d: 20, cat: 'deep', lane: 0, title: '早晨惯例', note: '喝水 → 见光 → 早餐 → 写下今天唯一一件要事', src: '休 P58–70', slug: 'deep-work-four-hours' },
+    { s: '08:00', d: 90, cat: 'deep', lane: 0, title: '深度块 ①', note: '最需原创的活；手机静音、IM 免打扰；先做 5 分钟启动动作', src: '休 P47；洛 P121', slug: 'deep-work-four-hours' },
+    { s: '09:30', d: 15, cat: 'brk', lane: 0, title: '微休息', note: '离开工位，走动、喝水、看远处；不刷手机', src: '洛 P84', slug: 'ultradian-blocks' },
+    { s: '09:45', d: 90, cat: 'deep', lane: 0, title: '深度块 ②', note: '90 分钟后收手，不追加第三小时', src: '洛 P84；休 P54', slug: 'deep-work-four-hours' },
+    { s: '11:15', d: 15, cat: 'brk', lane: 0, title: '休息', note: '站起来、伸展、续水', src: '洛 P84', slug: 'ultradian-blocks' },
+    { s: '11:30', d: 30, cat: 'light', lane: 2, title: '回消息 · 短会', note: '把沟通集中到这里，别让消息切碎上午', src: '洛 P120–121', slug: 'chrono-schedule' },
+    { s: '12:00', d: 40, cat: 'eating', lane: 1, title: '午餐', note: '七八分饱；先蛋白蔬菜后主食，少精制碳水', src: '节 P135–136', slug: 'eating-window' },
+    { s: '12:40', d: 20, cat: 'brk', lane: 1, title: '餐后走动', note: '10–15 分钟散步或站做家务，别趴桌', src: '节 P156', slug: 'eating-window' },
+    { s: '13:00', d: 20, cat: 'nap', lane: 0, title: '小睡 20 分钟', note: '起床后约 6 小时；不超 30 分钟；醒后见光喝水', src: '休 P92；萌 P80；洛 P72', slug: 'power-nap' },
+    { s: '13:30', d: 90, cat: 'light', lane: 2, title: '会议 / 协作', note: '90 分钟一节，节间休 15 分钟且不谈工作', src: '洛 P49', slug: 'ultradian-blocks' },
+    { s: '15:00', d: 15, cat: 'brk', lane: 2, title: '极限点 · 走动', note: '下午 3–4 点最易疲倦：下楼、喝水、看远处', src: '洛 P75', slug: 'chrono-schedule' },
+    { s: '15:15', d: 75, cat: 'light', lane: 2, title: '执行型工作', note: '回复、流程、整理；不动脑的活放低点', src: '萌 P226', slug: 'chrono-schedule' },
+    { s: '16:30', d: 45, cat: 'move', lane: 1, title: '力量 / 快走', note: '15:00 至晚餐前是运动最佳窗', src: '节 P155', slug: 'circadian-anchor' },
+    { s: '18:30', d: 40, cat: 'eating', lane: 1, title: '晚餐结束', note: '距睡前 ≥3 小时，关厨房；酒放餐中', src: '节 P76–77', slug: 'eating-window' },
+    { s: '19:10', d: 15, cat: 'move', lane: 1, title: '餐后散步', note: '15 分钟轻活动，助消化与降糖', src: '节 P156', slug: 'circadian-anchor' },
+    { s: '19:30', d: 60, cat: 'rest', lane: 0, title: '个人目标 / 深层游戏', note: '与工作无关、能让你投入的事', src: '休 P153', slug: 'deep-play-vacation' },
+    { s: '20:30', d: 15, cat: 'circadian', lane: 1, title: '关顶灯 · 暖光', note: '≤2200K 暖光；只留台灯照桌面', src: '节 P167–169', slug: 'circadian-anchor' },
+    { s: '21:30', d: 15, cat: 'sleep', lane: 0, title: '屏幕下线 · 关机链', note: '写 10 分钟脑子里的事 → 读非小说 15 分钟', src: '洛 P73', slug: 'sleep-window' },
+    { s: '22:30', d: 480, cat: 'sleep', lane: 0, title: '关灯 · 睡够 8 小时', note: '守住入睡后前 4 小时（22:30–02:30）', src: '节 P85', slug: 'sleep-window' }
+  ];
+  var WEEKEND = [
+    { s: '08:00', d: 20, cat: 'circadian', lane: 1, title: '起床 · 见光', note: '不超过工作日起床 +1 小时', src: '节 P76；休 P43', slug: 'circadian-anchor' },
+    { s: '08:20', d: 40, cat: 'eating', lane: 1, title: '户外早餐', note: '从容吃早餐，不刷工作消息', src: '节 P54, P139', slug: 'eating-window' },
+    { s: '09:10', d: 150, cat: 'rest', lane: 0, title: '深层游戏 / 户外', note: '徒步、木工、乐器、画画——有投入、能进步', src: '休 P149–166', slug: 'deep-play-vacation' },
+    { s: '12:00', d: 60, cat: 'eating', lane: 1, title: '午餐', note: '正常吃，不必补昨天的卡路里', src: '节 P110–111', slug: 'eating-window' },
+    { s: '13:00', d: 30, cat: 'brk', lane: 1, title: '午后小睡或散步', note: '20 分钟恢复型小睡，或下楼走一圈', src: '休 P92', slug: 'power-nap' },
+    { s: '13:30', d: 120, cat: 'rest', lane: 0, title: '短途外出 · 完全自主', note: '交通、公园、展览——换环境但别赶场', src: '休 P129, P180', slug: 'deep-play-vacation' },
+    { s: '15:30', d: 90, cat: 'rest', lane: 0, title: '与朋友 / 家人真实相处', note: '不看手机；一段不被打算的对话', src: '洛 P92–97；休 P125', slug: 'deep-play-vacation' },
+    { s: '17:00', d: 60, cat: 'move', lane: 1, title: '运动', note: '骑车、球类、游泳；不把它变成 KPI', src: '节 P155；休 P143', slug: 'deep-play-vacation' },
+    { s: '18:30', d: 45, cat: 'eating', lane: 1, title: '晚餐', note: '仍守住睡前 ≥3 小时', src: '节 P76–77', slug: 'eating-window' },
+    { s: '19:30', d: 60, cat: 'rest', lane: 0, title: '放松：读小说 / 音乐', note: '低激活、积极情感', src: '休 P125', slug: 'deep-play-vacation' },
+    { s: '21:30', d: 20, cat: 'sleep', lane: 0, title: '关机链', note: '周日 20:00 可用 20 分钟做下周排程', src: '洛 P73', slug: 'sleep-window' },
+    { s: '22:30', d: 570, cat: 'sleep', lane: 0, title: '关灯 · 睡够', note: '周末也不晚于工作日起床 +1 小时', src: '节 P76, P85', slug: 'sleep-window' }
+  ];
+
+  function toMin(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1]); }
+  function fmt(min) { var m = ((min % 1440) + 1440) % 1440; var h = Math.floor(m / 60), mm = m % 60; return (h < 10 ? '0' : '') + h + ':' + (mm < 10 ? '0' : '') + mm; }
+  function posPct(min) { return ((min - AXIS_START + 1440) % 1440) / 1440 * 100; }
+  function rangeText(s, d) {
+    var e = s + d; var day2 = e >= 1440 ? '次日 ' : '';
+    return fmt(s) + ' – ' + day2 + fmt(e) + '（' + (d >= 60 ? (Math.floor(d / 60) + ' 小时 ' + (d % 60 ? (d % 60) + ' 分钟' : '')).trim() : d + ' 分钟') + '）';
+  }
+
+  var tlEl = document.getElementById('timeline');
+  var ddEl = document.getElementById('dayDetail');
+  var current = 'weekday';
+  var selectedBlock = null;
+
+  function detailIntro() {
+    ddEl.innerHTML = '<div><div class="dd-time">点击时间轴上的色块</div><h4>每块都有理由，也有出处</h4><p>默认是“工作日·早起型”的参考版。真正属于你的时间表，应该按自测里的波点图，把最重要的 90 分钟移到你自己的波峰。</p></div><div class="dd-side"><b>读图提示</b><br>橙色＝深度工作，蓝色＝光与节律，金色＝进食，绿色＝微休息/小睡，紫色＝运动，深色＝睡眠。下方的横条是当天进食窗口：从第一口到最后一口。</div>';
+  }
+
+  function renderTimeline() {
+    var base = current === 'weekend' ? WEEKEND : (current === 'owl' ? WEEKDAY : WEEKDAY);
+    var shift = current === 'owl' ? 120 : 0;
+    var blocks = base.map(function (b) {
+      var s = toMin(b.s) + shift;
+      if (s >= 1440) s -= 1440;
+      return Object.assign({}, b, { sm: s });
+    });
+    blocks.sort(function (a, b) { return a.sm - b.sm; });
+
+    var sh = current === 'owl' ? 120 : 0;
+    var marks = current === 'weekend'
+      ? [{ t: 8 * 60 + 20, label: '第一口' }, { t: 22 * 60 + 30, label: '关灯', cls: 'lights' }]
+      : [{ t: 12 * 60 + sh, label: '咖啡截止', cls: 'coffee' }, { t: 20 * 60 + 30 + sh, label: '关顶灯', cls: 'lights' }, { t: 22 * 60 + 30 + sh, label: '关灯', cls: 'lights' }];
+
+    var html = '<div class="tl-markers">';
+    marks.forEach(function (m) {
+      var p = posPct(m.t % 1440);
+      html += '<div class="tl-mark ' + m.cls + '" style="left:' + p.toFixed(2) + '%">' + m.label + '</div>';
+    });
+    html += '</div>';
+
+    html += '<div class="tl-track">';
+    blocks.forEach(function (b, i) {
+      var p = posPct(b.sm);
+      var w = b.d / 1440 * 100;
+      var cat = CAT[b.cat];
+      var dark = (b.cat === 'light');
+      var label = '';
+      if (w >= b.title.length * 1.15 + 2.2) label = b.title;
+      else if (w >= 3.4) label = b.title.slice(0, 3);
+      var style = 'left:' + p.toFixed(2) + '%;width:' + Math.max(w, 0.35).toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c;
+      if (dark) style += ';color:#f3eee3';
+      if (p + w > 100.05) {
+        // block crosses the axis end: draw clipped head and a wrapped tail
+        var w1 = 100 - p, w2 = w - w1;
+        html += '<button class="tl-block' + (dark ? ' lightc' : '') + (selectedBlock === i ? ' sel' : '') + '" data-i="' + i + '" style="left:' + p.toFixed(2) + '%;width:' + w1.toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c + (dark ? ';color:#f3eee3' : '') + '" title="' + b.title + '">' + (label && w1 >= 6 ? '<span class="lbl">' + label + '</span>' : '<span class="tick"></span>') + '</button>';
+        html += '<button class="tl-block' + (dark ? ' lightc' : '') + (selectedBlock === i ? ' sel' : '') + '" data-i="' + i + '" style="left:0%;width:' + w2.toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c + (dark ? ';color:#f3eee3' : '') + '" title="' + b.title + '（接次日）"><span class="lbl">' + b.title + '</span></button>';
+      } else {
+        html += '<button class="tl-block' + (dark ? ' lightc' : '') + (selectedBlock === i ? ' sel' : '') + '" data-i="' + i + '" style="' + style + '" title="' + b.title + '">' + (label ? '<span class="lbl">' + label + '</span>' : '<span class="tick"></span>') + '</button>';
+      }
+    });
+    html += '</div>';
+
+    // diet window
+    var eat = blocks.filter(function (b) { return b.cat === 'eating'; });
+    var first = eat.length ? Math.min.apply(null, eat.map(function (b) { return b.sm; })) : null;
+    var last = eat.length ? Math.max.apply(null, eat.map(function (b) { return b.sm + b.d; })) : null;
+    html += '<div class="tl-track tl-diet">';
+    if (first !== null) {
+      var dp = posPct(first), dw = (last - first) / 1440 * 100;
+      if (dp + dw > 100) dw = 100 - dp;
+      html += '<div class="tl-dietbar" data-diet="1" style="left:' + dp.toFixed(2) + '%;width:' + dw.toFixed(2) + '%"><span><b>进食窗口 ' + Math.floor((last - first) / 60) + 'h' + ((last - first) % 60 ? (last - first) % 60 + 'm' : '') + '</b> · 第一口 ' + fmt(first) + ' → 最后一口 ' + fmt(last) + '</span><em>' + (current === 'weekend' ? '周末也可压缩' : '阶梯：12 → 11 → 10 → 8h') + '</em></div>';
+    }
+    html += '</div>';
+
+    html += '<div class="tl-axis">';
+    for (var h = 6; h <= 30; h += 3) {
+      var pp = (h - 6) / 24 * 100;
+      var lab = ('0' + (h % 24)).slice(-2) + (h === 30 ? '+' : '');
+      var tr = pp > 95 ? 'transform:translateX(-100%)' : '';
+      html += '<span style="left:' + pp.toFixed(2) + '%;' + tr + '">' + lab + '</span>';
+    }
+    html += '</div>';
+
+    tlEl.innerHTML = html;
+    tlEl.dataset.blocks = '1';
+    tlEl._blocks = blocks;
+
+    tlEl.querySelectorAll('.tl-block').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var b = blocks[+btn.dataset.i];
+        selectedBlock = +btn.dataset.i;
+        tlEl.querySelectorAll('.tl-block').forEach(function (x) { x.classList.remove('sel'); });
+        btn.classList.add('sel');
+        showBlock(b);
+      });
+    });
+    var db = tlEl.querySelector('.tl-dietbar');
+    if (db) db.addEventListener('click', function () {
+      showCustom('进食窗口', rangeText(first, last - first), '把一天所有入口食物压进这个窗口：第一口在醒后 1 小时内，最后一口距睡前 3–4 小时。先从 12 小时开始，每 1–2 周缩 1 小时，到 10 小时已足够长期维持；8 小时减重最优但难长期坚持。', '节 P110–119；洛 P66', 'eating-window');
+    });
+    if (selectedBlock !== null && blocks[selectedBlock]) { /* keep selection visual only */ }
+  }
+
+  function showBlock(b) {
+    var cat = CAT[b.cat];
+    ddEl.innerHTML = '<div><div class="dd-time" style="color:' + cat.c + '">' + rangeText(b.sm, b.d) + ' · ' + cat.n + '</div><h4>' + b.title + '</h4><p>' + b.note + '</p></div>' +
+      '<div class="dd-side"><b>依据</b>　' + b.src + '<br><span style="color:' + C.accent + '" data-slug="' + b.slug + '">打开对应能力卡 →</span></div>';
+  }
+  function showCustom(title, time, note, src, slug) {
+    ddEl.innerHTML = '<div><div class="dd-time">' + time + '</div><h4>' + title + '</h4><p>' + note + '</p></div><div class="dd-side"><b>依据</b>　' + src + '<br><span style="color:' + C.accent + '" data-slug="' + slug + '">打开对应能力卡 →</span></div>';
+  }
+
+  document.querySelectorAll('.tl-controls .pill').forEach(function (p) {
+    p.addEventListener('click', function () {
+      document.querySelectorAll('.tl-controls .pill').forEach(function (x) { x.classList.remove('on'); });
+      p.classList.add('on');
+      current = p.dataset.preset;
+      selectedBlock = null;
+      renderTimeline();
+      detailIntro();
+    });
+  });
+  renderTimeline();
+  detailIntro();
+
+  ddEl.addEventListener('click', function (e) {
+    var t = e.target.closest('[data-slug]');
+    if (t) openProtocol(t.dataset.slug);
+  });
+
+  /* =========================================================
+     GRAPH
+  ========================================================= */
+  var NODES = [
+    // L1 时钟
+    { id: 'circadian', label: '昼夜节律', l: 1, b: 'pd', d: '约 24 小时的内源节律，由主钟与器官钟共同维持；可被光与进食重置。', s: '节 P7–8', cap: 'circadian-anchor' },
+    { id: 'scn', label: 'SCN 主钟', l: 1, b: 'pd', d: '下丘脑约两万细胞的主时钟，经视网膜蓝光信号对表，并指挥全身器官钟。', s: '节 P47', cap: 'circadian-anchor' },
+    { id: 'entrain', label: '光牵引', l: 1, b: 'pd', d: '内部时钟每天与自然昼夜循环对齐的过程；晨光把它往前拉，夜光往后推。', s: '节 P30', cap: 'circadian-anchor' },
+    { id: 'morning-light', label: '晨光', l: 1, b: 'pd', d: '醒后 30–60 分钟内户外 5–15 分钟；白天累计至少 1 小时 ≥1000 勒克斯。', s: '节 P106, P139', cap: 'circadian-anchor' },
+    { id: 'evening-light', label: '夜间降光', l: 1, b: 'pd', d: '晚饭后关顶灯、换 ≤2200K 暖光；蓝光眼镜只在晚间戴 3–4 小时。', s: '节 P163–169', cap: 'circadian-anchor' },
+    { id: 'social-jetlag', label: '社交时差', l: 1, b: 'pd', d: '周末比工作日晚睡晚起 ≥2 小时；约 87% 成人存在，等于每周飞一次时区。', s: '节 P21', cap: 'circadian-anchor' },
+    { id: 'tre', label: '进食窗口 TRE', l: 1, b: 'pd', d: '把全部入口食物压进 8–12 小时；阶梯 12→11→10→8 小时，10 小时可长期维持。', s: '节 P110–111', cap: 'eating-window' },
+    { id: 'caffeine', label: '咖啡因截止', l: 1, b: 'pd', d: '半衰期约 5 小时、作用可停留 10 小时；中午前后截止，下午不靠咖啡还债。', s: '节 P121', cap: 'sleep-window' },
+    { id: 'sleep-window', label: '睡眠窗口', l: 1, b: 'pd', d: '成人卧床 8 小时、实睡 ≥7 小时；固定起床比固定入睡更可控。', s: '节 P85–89', cap: 'sleep-window' },
+    { id: 'key4h', label: '关键 4 小时', l: 1, b: 'pd', d: '入睡后的前 4 小时（约 22:00–02:00）睡眠质量最高，慢波与修复最集中。', s: '节 P85', cap: 'sleep-window' },
+
+    // L2 节律
+    { id: 'brac', label: '90–120 分钟周期', l: 2, b: 'lo', d: 'BRAC／次昼夜节律：清醒时约 90–120 分钟一个活跃—休整循环，超时会走神、易错。', s: '洛 P45–46, P84', cap: 'ultradian-blocks' },
+    { id: 'microbreak', label: '微休息', l: 2, b: 'lo', d: '5–15 分钟离开工位真正换频道；刷手机不是休息；会议 90+15。', s: '洛 P49, P84；萌 P124–126', cap: 'ultradian-blocks' },
+    { id: 'wave-chart', label: '精力波点图', l: 2, b: 'zh', d: '每小时给精力打 0–10 分、连记 7 天求均值，画出个人波峰与波谷。', s: '萌 P38–40', cap: 'energy-audit' },
+    { id: 'peak-point', label: '极限点', l: 2, b: 'lo', d: '一天中最易疲倦的时段，多在下午 3–4 点；用走动或 20 分钟小睡越过。', s: '洛 P75', cap: 'chrono-schedule' },
+    { id: 'power-nap', label: '20 分钟小睡', l: 2, b: 'pa', d: '起床后约 6 小时睡 20–30 分钟，不超 30–40 分钟；超过会睡眠惰性。', s: '休 P92；萌 P80', cap: 'power-nap' },
+    { id: 'coffee-nap', label: '咖啡盹', l: 2, b: 'zh', d: '喝黑咖啡后立刻睡 20 分钟，借咖啡因起效延迟叠加小睡；仅 13 点前、无失眠者。', s: '萌 P80–81', cap: 'power-nap' },
+    { id: 'walk-think', label: '散步思考', l: 2, b: 'pa', d: '卡住时走 10–20 分钟，不设目的地，兜里带小本只记关键词。', s: '休 P71–81', cap: 'walk-and-breakthrough' },
+    { id: 'incubation', label: '不相干中断', l: 2, b: 'pa', d: '认真投入 2 分钟 → 做 5 分钟完全不相干的事 → 回来再想 2 分钟。', s: '休 P101', cap: 'walk-and-breakthrough' },
+
+    // L3 燃料
+    { id: 'four-sources', label: '精力四源', l: 3, b: 'lo', d: '体能、情感、思维、意志；成长自下而上，改变自上而下。', s: '洛 P11, P150', cap: 'energy-audit' },
+    { id: 'physical', label: '体能精力', l: 3, b: 'lo', d: '呼吸、进食、睡眠、间歇、运动；其他三源的地基。', s: '洛 P61–85', cap: 'energy-audit' },
+    { id: 'emotional', label: '情感精力', l: 3, b: 'lo', d: '正面情感与关系深度；自信、自控、共情、耐心像肌肉一样可训练。', s: '洛 P86–106', cap: 'stress-circuit-breaker' },
+    { id: 'mental', label: '思维精力', l: 3, b: 'lo', d: '专注、现实乐观、时间管理、创造力；长期反刍会耗空。', s: '洛 P107–122', cap: 'chrono-schedule' },
+    { id: 'will', label: '意志精力', l: 3, b: 'lo', d: '价值观与超越个人利益的目标；热情、诚实、正直、决心。', s: '洛 P123–140', cap: 'purpose-alignment' },
+    { id: 'energy-tri', label: '能量金三角', l: 3, b: 'zh', d: '输入（呼吸/饮食/睡眠/运动）—输出（情绪释放/排压）—守恒（情绪/思维/习惯/目标）。', s: '萌 P24–28', cap: 'energy-audit' },
+    { id: 'emotion-account', label: '情绪账户', l: 3, b: 'zh', d: '储存让人从负面情绪迅速回复的资源；可用仪式习惯扩容。', s: '萌 P158, P175–179', cap: 'stress-circuit-breaker' },
+    { id: 'realistic-optimism', label: '现实乐观主义', l: 3, b: 'lo', d: '看清最坏情况并接受其后果，再把注意力转向可行动的挑战与机会。', s: '洛 P119', cap: 'stress-circuit-breaker' },
+    { id: 'values4q', label: '价值四问', l: 3, b: 'lo', d: '人生尽头三件事、敬重之人的品质、最好的自己、墓志铭；圈出 4–6 条价值观。', s: '洛 P156', cap: 'purpose-alignment' },
+    { id: 'life11q', label: '人生十一问', l: 3, b: 'zh', d: '以十年为单位的 11 个目标问题；加速度 =（增量 − 存量）÷ 可控时间。', s: '萌 P239–249', cap: 'purpose-alignment' },
+    { id: 'high-positive', label: '高—正面象限', l: 3, b: 'lo', d: '精力储量高且情感为正的象限，是唯一产生最佳表现的象限。', s: '洛 P21–23', cap: 'chrono-schedule' },
+
+    // L4 恢复
+    { id: 'deliberate-rest', label: '刻意休息', l: 4, b: 'pa', d: '主动规划、用于恢复并为潜意识留出酝酿时间的休息；不是工作的剩余。', s: '休 P56, P181–182', cap: 'deep-play-vacation' },
+    { id: 'four-hours', label: '每天四小时', l: 4, b: 'pa', d: '每天 2–3 段 90–120 分钟、合计约 4 小时深度工作；这是上限，不是义务。', s: '休 P47, P54', cap: 'deep-work-four-hours' },
+    { id: 'morning-ritual', label: '早晨惯例', l: 4, b: 'pa', d: '前一晚准备、固定动作链、到点坐下不等灵感，只规定最低动作。', s: '休 P58–70', cap: 'deep-work-four-hours' },
+    { id: 'stop-while', label: '适时停工', l: 4, b: 'pa', d: '在“知道下一步但还没做”时停下，留一点尾巴给明天的自己。', s: '休 P98', cap: 'deep-work-four-hours' },
+    { id: 'detachment', label: '心理剥离', l: 4, b: 'pa', d: '完全不去想工作；几晚与几周效果相近，所以要反复、短而频地断开。', s: '休 P126–128', cap: 'stress-circuit-breaker' },
+    { id: 'recovery4', label: '恢复四要素', l: 4, b: 'pa', d: '放松、控制、掌控体验、心理剥离——缺了就像“没有营养的热量”。', s: '休 P125', cap: 'deep-play-vacation' },
+    { id: 'deep-play', label: '深层游戏', l: 4, b: 'pa', d: '需思考、可迁移技能、与工作同量级更直接、与童年相连的长期爱好。', s: '休 P151–152', cap: 'deep-play-vacation' },
+    { id: 'short-vacation', label: '短而频休假', l: 4, b: 'pa', d: '每 2–3 个月一次短假优于一年一次长假；幸福感约第 8 天见顶。', s: '休 P128–129, P180', cap: 'deep-play-vacation' },
+    { id: 'supercomp', label: '超量补偿', l: 4, b: 'lo', d: '超出惯常极限后充分恢复，能力高于原水平；过度训练与训练不足同样削弱。', s: '洛 P44, P54', cap: 'ultradian-blocks' },
+    { id: 'circuit-breaker', label: '情绪熔断', l: 4, b: 'lo', d: '3 吸 6 呼、预设暂停句、降音量、事后修复；在情绪临界点前打断。', s: '洛 P65, P103', cap: 'stress-circuit-breaker' },
+
+    // L5 系统
+    { id: 'ritual', label: '仪式习惯', l: 5, b: 'lo', d: '定义明确、高度计划化、具体到时间地点动作的自动程序。', s: '洛 P183, P188', cap: 'ritual-design' },
+    { id: 'one-thing', label: '一次一项', l: 5, b: 'lo', d: '30–60 天周期只锁定一个改变，起点小到几乎不可能失败。', s: '洛 P188–191', cap: 'ritual-design' },
+    { id: 'if-then', label: '如果…就…', l: 5, b: 'lo', d: '为特定情境预设正面行为，替代“我不…”式誓言。', s: '洛 P190', cap: 'ritual-design' },
+    { id: 'daily-check', label: '每日自查表', l: 5, b: 'lo', d: '每天 5 分制记录完成度，只记录不批判；失败查因不惩罚。', s: '洛 P192', cap: 'ritual-design' },
+    { id: 'gift-cycle', label: '18 周期礼物法', l: 5, b: 'zh', d: '一年约 18 个 21 天周期，80% 天达标给小奖励；把 21 天当检查点而非终点。', s: '萌 P218–219', cap: 'ritual-design' },
+    { id: 'time-quadrant', label: '时间四象限', l: 5, b: 'zh', d: '可控 × 精力高低：高点耗电做要事，低点充电做轻活。', s: '萌 P225–226', cap: 'chrono-schedule' },
+    { id: 'blueprint', label: '精力蓝图', l: 5, b: 'zh', d: '把十年目标翻译成可控时间里的行动；加速度 =（增量 − 存量）÷ 可控时间。', s: '萌 P239–251', cap: 'purpose-alignment' },
+    { id: 'energy-audit', label: '精力审计', l: 5, b: 'zh', d: '波点图＋能量金三角＋亲近者他评，三张表交叉纠偏，只修最低一项。', s: '萌 P38–52；洛 P27', cap: 'energy-audit' }
+  ];
+  var EDGES = [
+    ['circadian', 'scn'], ['circadian', 'entrain'], ['entrain', 'morning-light'], ['entrain', 'evening-light'],
+    ['morning-light', 'sleep-window'], ['evening-light', 'sleep-window'], ['social-jetlag', 'circadian'],
+    ['social-jetlag', 'sleep-window'], ['key4h', 'sleep-window'], ['sleep-window', 'caffeine'], ['sleep-window', 'power-nap'],
+    ['circadian', 'tre'], ['tre', 'caffeine'], ['tre', 'power-nap'],
+    ['four-sources', 'physical'], ['four-sources', 'emotional'], ['four-sources', 'mental'], ['four-sources', 'will'],
+    ['four-sources', 'energy-tri'], ['energy-tri', 'emotion-account'], ['emotional', 'emotion-account'],
+    ['emotional', 'circuit-breaker'], ['circuit-breaker', 'detachment'], ['circuit-breaker', 'emotion-account'],
+    ['will', 'values4q'], ['will', 'life11q'], ['values4q', 'life11q'], ['values4q', 'blueprint'],
+    ['mental', 'realistic-optimism'], ['mental', 'high-positive'], ['realistic-optimism', 'circuit-breaker'],
+    ['physical', 'sleep-window'], ['physical', 'supercomp'], ['physical', 'power-nap'], ['physical', 'tre'],
+    ['brac', 'supercomp'], ['brac', 'microbreak'], ['brac', 'four-hours'], ['brac', 'peak-point'],
+    ['microbreak', 'walk-think'], ['walk-think', 'incubation'], ['incubation', 'four-hours'],
+    ['four-hours', 'morning-ritual'], ['morning-ritual', 'stop-while'], ['four-hours', 'deliberate-rest'],
+    ['deliberate-rest', 'detachment'], ['deliberate-rest', 'recovery4'], ['recovery4', 'deep-play'],
+    ['recovery4', 'detachment'], ['deep-play', 'short-vacation'], ['deliberate-rest', 'short-vacation'],
+    ['ritual', 'one-thing'], ['one-thing', 'if-then'], ['ritual', 'daily-check'], ['if-then', 'daily-check'],
+    ['one-thing', 'gift-cycle'], ['one-thing', 'supercomp'], ['ritual', 'energy-audit'],
+    ['time-quadrant', 'peak-point'], ['time-quadrant', 'wave-chart'], ['wave-chart', 'energy-audit'],
+    ['wave-chart', 'high-positive'], ['peak-point', 'power-nap'], ['power-nap', 'coffee-nap'],
+    ['detachment', 'short-vacation'], ['blueprint', 'time-quadrant'], ['time-quadrant', 'morning-ritual'],
+    ['energy-audit', 'four-sources'], ['energy-audit', 'ritual'], ['daily-check', 'gift-cycle'],
+    ['sleep-window', 'four-hours'], ['caffeine', 'coffee-nap'], ['morning-light', 'physical']
+  ];
+
+  var svg = document.getElementById('graphSvg');
+  var panel = document.getElementById('nodePanel');
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var W = 1000, H = 640;
+  var BOOKS = { pd: { n: '潘达《昼夜节律的密码》', c: C.pd }, lo: { n: '洛尔《精力管理》', c: C.lo }, zh: { n: '张萌《精力管理手册》', c: C.zh }, pa: { n: '庞《科学休息》', c: C.pa }, all: { n: '综合', c: C.ink } };
+  var LAYERS = { 1: '01 时钟层 · 何时做', 2: '02 节律层 · 做多久休多久', 3: '03 燃料层 · 哪里漏电', 4: '04 恢复层 · 怎么恢复', 5: '05 系统层 · 怎么坚持' };
+  var cluster = { 1: [500, 110], 2: [800, 270], 3: [650, 520], 4: [320, 520], 5: [170, 250] };
+
+  var nodes = NODES.map(function (n, i) {
+    var c = cluster[n.l];
+    var ang = i * 2.399963;
+    var rad = 30 + (i % 7) * 14;
+    return Object.assign({}, n, { i: i, x: c[0] + Math.cos(ang) * rad, y: c[1] + Math.sin(ang) * rad, vx: 0, vy: 0, deg: 0 });
+  });
+  var byId = {};
+  nodes.forEach(function (n) { byId[n.id] = n; });
+  var edges = EDGES.map(function (e) { var a = byId[e[0]], b = byId[e[1]]; return { a: a, b: b }; });
+  edges.forEach(function (e) { e.a.deg++; e.b.deg++; });
+  nodes.forEach(function (n) { n.r = 5.5 + Math.min(7, n.deg * 0.62); n.fx = null; n.fy = null; });
+
+  var fBook = 'all', fLayer = 0, selected = null, hover = null;
+  var visible = function (n) { return (fBook === 'all' || n.b === fBook) && (!fLayer || n.l === fLayer); };
+
+  // build SVG DOM
+  var gEdges = document.createElementNS(SVG_NS, 'g');
+  var gNodes = document.createElementNS(SVG_NS, 'g');
+  svg.appendChild(gEdges); svg.appendChild(gNodes);
+  var edgeEls = edges.map(function (e) {
+    var l = document.createElementNS(SVG_NS, 'line');
+    l.setAttribute('class', 'edge');
+    gEdges.appendChild(l);
+    return l;
+  });
+  var nodeEls = nodes.map(function (n) {
+    var g = document.createElementNS(SVG_NS, 'g');
+    g.setAttribute('class', 'node');
+    g.dataset.id = n.id;
+    var c = document.createElementNS(SVG_NS, 'circle');
+    c.setAttribute('r', n.r);
+    c.setAttribute('fill', BOOKS[n.b].c);
+    var t = document.createElementNS(SVG_NS, 'text');
+    t.setAttribute('text-anchor', 'middle');
+    t.setAttribute('y', n.r + 14);
+    t.textContent = n.label;
+    g.appendChild(c); g.appendChild(t);
+    gNodes.appendChild(g);
+    return g;
+  });
+
+  function alpha() { return fBook === 'all' && !fLayer ? 1 : 0.85; }
+  function simulate(iterations) {
+    var vis = nodes.filter(visible);
+    var visSet = {}; vis.forEach(function (n) { visSet[n.id] = 1; });
+    var ve = edges.filter(function (e) { return visSet[e.a.id] && visSet[e.b.id]; });
+    for (var it = 0; it < iterations; it++) {
+      var i, j, n, m, dx, dy, d, d2;
+      for (i = 0; i < vis.length; i++) {
+        n = vis[i]; n.vx *= 0.84; n.vy *= 0.84;
+      }
+      for (i = 0; i < vis.length; i++) {
+        n = vis[i];
+        for (j = i + 1; j < vis.length; j++) {
+          m = vis[j]; dx = n.x - m.x; dy = n.y - m.y; d2 = dx * dx + dy * dy;
+          if (d2 < 1) { dx = 0.7 * (i - j); dy = 0.6; d2 = dx * dx + dy * dy; }
+          if (d2 > 120000) continue;
+          d = Math.sqrt(d2);
+          var f = Math.min(2.6, 5200 / d2);
+          n.vx += dx / d * f; n.vy += dy / d * f;
+          m.vx -= dx / d * f; m.vy -= dy / d * f;
+        }
+      }
+      for (i = 0; i < ve.length; i++) {
+        var e = ve[i], sp = 0.03, L = (fLayer ? 70 : 86);
+        dx = e.b.x - e.a.x; dy = e.b.y - e.a.y; d = Math.sqrt(dx * dx + dy * dy) || 1;
+        var fs = sp * (d - L);
+        e.a.vx += dx / d * fs; e.a.vy += dy / d * fs;
+        e.b.vx -= dx / d * fs; e.b.vy -= dy / d * fs;
+      }
+      for (i = 0; i < vis.length; i++) {
+        n = vis[i];
+        n.vx += (500 - n.x) * 0.003; n.vy += (H / 2 - n.y) * 0.004;
+        if (n.fx != null) { n.x = n.fx; n.y = n.fy; n.vx = 0; n.vy = 0; continue; }
+        var v = Math.sqrt(n.vx * n.vx + n.vy * n.vy);
+        if (v > 7) { n.vx = n.vx / v * 7; n.vy = n.vy / v * 7; }
+        n.x += n.vx; n.y += n.vy;
+        n.x = Math.max(30, Math.min(W - 30, n.x));
+        n.y = Math.max(26, Math.min(H - 26, n.y));
+      }
+      // collision
+      for (i = 0; i < vis.length; i++) {
+        n = vis[i];
+        for (j = i + 1; j < vis.length; j++) {
+          m = vis[j]; dx = n.x - m.x; dy = n.y - m.y; d = Math.sqrt(dx * dx + dy * dy) || 0.1;
+          var minD = n.r + m.r + 28;
+          if (d < minD) {
+            var push = (minD - d) / 2;
+            dx /= d; dy /= d;
+            if (n.fx == null) { n.x -= dx * push; n.y -= dy * push; }
+            if (m.fx == null) { m.x += dx * push; m.y += dy * push; }
+          }
+        }
+      }
+      for (i = 0; i < vis.length; i++) { n = vis[i]; n.x = Math.max(30, Math.min(W - 30, n.x)); n.y = Math.max(26, Math.min(H - 26, n.y)); }
+    }
+  }
+
+  function paint() {
+    nodes.forEach(function (n, i) {
+      var el = nodeEls[i], ok = visible(n);
+      el.style.display = ok ? '' : 'none';
+      el.setAttribute('transform', 'translate(' + n.x.toFixed(1) + ',' + n.y.toFixed(1) + ')');
+    });
+    edges.forEach(function (e, i) {
+      var el = edgeEls[i], ok = visible(e.a) && visible(e.b);
+      el.style.display = ok ? '' : 'none';
+      if (!ok) return;
+      el.setAttribute('x1', e.a.x.toFixed(1)); el.setAttribute('y1', e.a.y.toFixed(1));
+      el.setAttribute('x2', e.b.x.toFixed(1)); el.setAttribute('y2', e.b.y.toFixed(1));
+    });
+    applyHighlight();
+  }
+
+  function neighborsOf(id) {
+    var s = {}; s[id] = 1;
+    edges.forEach(function (e) {
+      if (e.a.id === id) s[e.b.id] = 1;
+      if (e.b.id === id) s[e.a.id] = 1;
+    });
+    return s;
+  }
+
+  function applyHighlight() {
+    var focus = hover || selected;
+    if (!focus) {
+      nodeEls.forEach(function (g) { g.classList.remove('dim', 'sel'); });
+      edgeEls.forEach(function (l) { l.classList.remove('dim', 'hi'); });
+      return;
+    }
+    var near = neighborsOf(focus);
+    nodes.forEach(function (n, i) {
+      var el = nodeEls[i];
+      el.classList.toggle('dim', !near[n.id]);
+      el.classList.toggle('sel', n.id === selected && n.id === focus);
+    });
+    edges.forEach(function (e, i) {
+      var l = edgeEls[i];
+      var hi = (e.a.id === focus || e.b.id === focus);
+      l.classList.toggle('hi', hi);
+      l.classList.toggle('dim', !hi);
+    });
+  }
+
+  function renderPanel(n) {
+    if (!n) {
+      panel.innerHTML = '<div class="np-k">NODE INSPECTOR</div><h4>47 个概念，5 层地基</h4><div class="np-book">点一个节点 · 拖拽移动 · 按书/层筛选</div><p class="np-desc">这张图不是装饰：每个节点都对应四本书里的一个可执行概念，并挂到一张能力卡上。先选“时钟层”或“节律层”看骨干，再按“燃料—恢复—系统”往外读。</p><div class="np-cap">颜色：<span style="color:' + C.pd + '">■</span> 潘达　<span style="color:' + C.lo + '">■</span> 洛尔　<span style="color:' + C.zh + '">■</span> 张萌　<span style="color:' + C.pa + '">■</span> 庞</div>';
+      return;
+    }
+    var near = Object.keys(neighborsOf(n.id)).filter(function (x) { return x !== n.id; });
+    panel.innerHTML = '<div class="np-k">' + LAYERS[n.l].split(' · ')[0] + ' · NODE</div><h4>' + n.label + '</h4><div class="np-book"><i class="dot" style="display:inline-block;background:' + BOOKS[n.b].c + ';margin-right:6px"></i>' + BOOKS[n.b].n + '　' + n.s + '</div><p class="np-desc">' + n.d + '</p><div class="np-rel"><b>相邻概念</b>' + near.map(function (id) { return '<button data-go="' + id + '">' + byId[id].label + '</button>'; }).join('') + '</div><div class="np-cap">对应能力卡：<a data-slug="' + n.cap + '">' + n.cap + ' →</a></div>';
+  }
+
+  function rebuildFilters() {
+    var fb = document.getElementById('filterBook');
+    fb.innerHTML = '<span>按书</span>';
+    [['all', '全部', C.ink], ['pd', '潘达 · 昼夜节律', C.pd], ['lo', '洛尔 · 精力管理', C.lo], ['zh', '张萌 · 手册', C.zh], ['pa', '庞 · 科学休息', C.pa]].forEach(function (x) {
+      var b = document.createElement('button');
+      b.className = 'pill' + (fBook === x[0] ? ' on' : '');
+      b.dataset.book = x[0];
+      b.innerHTML = (x[0] === 'all' ? '' : '<i class="dot" style="background:' + x[2] + ';margin-right:6px;width:7px;height:7px"></i>') + x[1];
+      b.onclick = function () { fBook = x[0]; rebuildFilters(); refreshGraph(true); };
+      fb.appendChild(b);
+    });
+    var fl = document.getElementById('filterLayer');
+    fl.innerHTML = '<span>按层</span>';
+    [[0, '全部'], [1, '01 时钟'], [2, '02 节律'], [3, '03 燃料'], [4, '04 恢复'], [5, '05 系统']].forEach(function (x) {
+      var b = document.createElement('button');
+      b.className = 'pill' + (fLayer === x[0] ? ' on' : '');
+      b.dataset.layer = x[0];
+      b.textContent = x[1];
+      b.onclick = function () { fLayer = x[0]; rebuildFilters(); refreshGraph(true); };
+      fl.appendChild(b);
+    });
+  }
+
+  function refreshGraph(reheat) {
+    if (reheat) { selected = null; hover = null; renderPanel(null); simulate(fLayer || fBook !== 'all' ? 300 : 160); }
+    paint();
+  }
+
+  nodeEls.forEach(function (g, i) {
+    var n = nodes[i];
+    g.addEventListener('pointerdown', function (ev) {
+      ev.preventDefault();
+      var rect = svg.getBoundingClientRect();
+      var scale = W / rect.width;
+      n.fx = (ev.clientX - rect.left) * scale; n.fy = (ev.clientY - rect.top) * scale;
+      g.setPointerCapture(ev.pointerId);
+      var moved = false;
+      function move(e2) {
+        moved = true;
+        n.fx = Math.max(24, Math.min(W - 24, (e2.clientX - rect.left) * scale));
+        n.fy = Math.max(22, Math.min(H - 22, (e2.clientY - rect.top) * scale));
+        n.x = n.fx; n.y = n.fy; paint();
+      }
+      function up(e3) {
+        g.removeEventListener('pointermove', move);
+        g.removeEventListener('pointerup', up);
+        g.removeEventListener('pointercancel', up);
+        n.fx = null; n.fy = null;
+        if (!moved) {
+          selected = (selected === n.id) ? null : n.id;
+          renderPanel(selected ? n : null);
+          paint();
+        } else { simulate(90); paint(); }
+      }
+      g.addEventListener('pointermove', move);
+      g.addEventListener('pointerup', up);
+      g.addEventListener('pointercancel', up);
+    });
+    g.addEventListener('pointerenter', function () { hover = n.id; applyHighlight(); });
+    g.addEventListener('pointerleave', function () { hover = null; applyHighlight(); });
+  });
+
+  panel.addEventListener('click', function (e) {
+    var go = e.target.closest('[data-go]');
+    if (go) {
+      selected = go.dataset.go;
+      renderPanel(byId[selected]);
+      paint();
+      return;
+    }
+    var sl = e.target.closest('[data-slug]');
+    if (sl) openProtocol(sl.dataset.slug);
+  });
+
+  rebuildFilters();
+  simulate(420);
+  paint();
+  renderPanel(null);
+
+  /* =========================================================
+     QUIZ + RADAR
+  ========================================================= */
+  var LAYER_META = [
+    { id: 1, name: '时钟', full: '时钟层', msg: '短板在时钟层：先把起床、晨光、最后一餐和咖啡截止变成固定时间点，再谈效率技巧。' },
+    { id: 2, name: '节律', full: '节律层', msg: '短板在节律层：先给工作切 90 分钟块、加真正的微休息，并把午后小睡或散步写进日程。' },
+    { id: 3, name: '燃料', full: '燃料层', msg: '短板在燃料层：先查睡眠是否够、情绪账户与意义感哪一项在漏电——单靠咖啡和意志补不上。' },
+    { id: 4, name: '恢复', full: '恢复层', msg: '短板在恢复层：恢复不是“躺更久”，而是心理剥离、掌控体验与深层游戏；同时把每天深度工作压回 4 小时左右。' },
+    { id: 5, name: '系统', full: '系统层', msg: '短板在系统层：把好做法写成“几点、在哪、做什么”，一次只改一项，用每日自查代替决心。' }
+  ];
+  var QUESTIONS = [
+    { id: 'q1', l: 1, t: '我每天起床的时间（包括周末）前后相差不超过 1 小时' },
+    { id: 'q2', l: 1, t: '醒后 1 小时内，我会接触到户外自然光或在窗边活动' },
+    { id: 'q3', l: 1, t: '我最后一餐（或最后一口零食）距上床睡觉至少 3 小时' },
+    { id: 'q4', l: 1, t: '我下午之后不再喝咖啡、浓茶或能量饮料' },
+    { id: 'q5', l: 2, t: '工作时我大约每 90 分钟会真正离开屏幕休息 5–15 分钟' },
+    { id: 'q6', l: 2, t: '午后犯困时，我会小睡 20 分钟左右、下楼走动或喝水，而不是硬灌咖啡' },
+    { id: 'q7', l: 2, t: '卡住或没思路时，我会先离开桌子走一走，而不是继续盯着屏幕' },
+    { id: 'q8', l: 3, t: '我平均每周至少有 5 晚睡够 7 小时' },
+    { id: 'q9', l: 3, t: '我每周至少有两段真正让我有情绪能量的人或活动时间（不是刷手机）' },
+    { id: 'q10', l: 3, t: '我能说出当下最重要的 1 件事，并且每天为它留出时间' },
+    { id: 'q11', l: 4, t: '下班后或周末，我至少能做到半天基本不想工作' },
+    { id: 'q12', l: 4, t: '我有一项与工作无关、会主动投入的爱好或活动' },
+    { id: 'q13', l: 4, t: '我每天最需要思考的工作，总计不超过 4–5 小时且中间有恢复' },
+    { id: 'q14', l: 5, t: '我的好习惯有固定的时间、地点和动作，不靠每天重新下决心' },
+    { id: 'q15', l: 5, t: '我用某种方式（打卡、日记、简单打分）记录自己的执行情况' }
+  ];
+  var OPT_LABELS = ['几乎没有', '偶尔', '经常', '总是'];
+  var answers = {};
+
+  function renderQuiz() {
+    var form = document.getElementById('quiz');
+    var html = '';
+    QUESTIONS.forEach(function (q, idx) {
+      var num = (idx + 1 < 10 ? '0' : '') + (idx + 1);
+      html += '<div class="q"><div class="qt"><em>' + num + '</em><span>' + q.t + '</span></div><div class="opts">';
+      for (var v = 0; v < 4; v++) {
+        html += '<label><input type="radio" name="' + q.id + '" value="' + v + '" data-q="' + idx + '"><span>' + OPT_LABELS[v] + '</span></label>';
+      }
+      html += '</div></div>';
+    });
+    form.innerHTML = html;
+    form.addEventListener('change', function (e) {
+      var inp = e.target;
+      if (inp && inp.type === 'radio') { answers[inp.dataset.q] = +inp.value; updateResult(); }
+    });
+  }
+
+  function layerScores() {
+    var sums = { 1: [0, 0], 2: [0, 0], 3: [0, 0], 4: [0, 0], 5: [0, 0] };
+    QUESTIONS.forEach(function (q, i) {
+      if (answers[i] != null) { sums[q.l][0] += answers[i]; sums[q.l][1] += 3; }
+    });
+    var out = {};
+    for (var k = 1; k <= 5; k++) out[k] = sums[k][1] ? Math.round(sums[k][0] / sums[k][1] * 100) : null;
+    return out;
+  }
+  function answeredCount() { return Object.keys(answers).length; }
+
+  function drawRadar(scores) {
+    var cx = 150, cy = 146, R = 92;
+    var axes = [];
+    for (var i = 0; i < 5; i++) { var a = (-90 + i * 72) * Math.PI / 180; axes.push([Math.cos(a), Math.sin(a)]); }
+    var html = '';
+    [0.25, 0.5, 0.75, 1].forEach(function (f) {
+      var pts = axes.map(function (v) { return (cx + v[0] * R * f).toFixed(1) + ',' + (cy + v[1] * R * f).toFixed(1); }).join(' ');
+      html += '<polygon points="' + pts + '" fill="none" stroke="rgba(27,25,22,.13)" stroke-width="1"/>';
+    });
+    axes.forEach(function (v) {
+      html += '<line x1="' + cx + '" y1="' + cy + '" x2="' + (cx + v[0] * R).toFixed(1) + '" y2="' + (cy + v[1] * R).toFixed(1) + '" stroke="rgba(27,25,22,.13)" stroke-width="1"/>';
+    });
+    var pts = [];
+    axes.forEach(function (v, i) {
+      var sc = scores[i + 1];
+      var r = R * (sc == null ? 0 : sc / 100);
+      pts.push([cx + v[0] * r, cy + v[1] * r, sc]);
+    });
+    var poly = pts.map(function (p) { return p[0].toFixed(1) + ',' + p[1].toFixed(1); }).join(' ');
+    var hasAny = pts.some(function (p) { return p[2] != null; });
+    if (hasAny) html += '<polygon points="' + poly + '" fill="rgba(181,70,42,.18)" stroke="' + C.accent + '" stroke-width="1.8" stroke-linejoin="round"/>';
+    pts.forEach(function (p, i) {
+      if (p[2] != null) html += '<circle cx="' + p[0].toFixed(1) + '" cy="' + p[1].toFixed(1) + '" r="3.2" fill="' + C.accent + '"/>';
+    });
+    axes.forEach(function (v, i) {
+      var lx = cx + v[0] * (R + 26), ly = cy + v[1] * (R + 22) + 4;
+      var anchor = Math.abs(v[0]) < 0.25 ? 'middle' : (v[0] > 0 ? 'start' : 'end');
+      html += '<text x="' + lx.toFixed(1) + '" y="' + ly.toFixed(1) + '" text-anchor="' + anchor + '" font-size="11.5" fill="' + C.ink + '" font-family="PingFang SC,Microsoft YaHei,sans-serif">' + LAYER_META[i].name + (scores[i + 1] != null ? ' ' + scores[i + 1] : '') + '</text>';
+    });
+    document.getElementById('radar').innerHTML = html;
+  }
+
+  var RECS = {
+    1: [['circadian-anchor', '固定起床与晨光'], ['sleep-window', '睡眠窗口与咖啡截止'], ['eating-window', '进食窗口 12→10h']],
+    2: [['ultradian-blocks', '90 分钟专注块与微休息'], ['power-nap', '午后 20 分钟小睡'], ['walk-and-breakthrough', '卡住时散步中断']],
+    3: [['energy-audit', '精力审计：找最低项'], ['sleep-window', '先补睡眠'], ['purpose-alignment', '价值校准']],
+    4: [['stress-circuit-breaker', '心理剥离与情绪熔断'], ['deep-play-vacation', '恢复四要素与深层游戏'], ['deep-work-four-hours', '每天四小时上限']],
+    5: [['ritual-design', '仪式习惯设计'], ['chrono-schedule', '把要事放进波峰'], ['energy-audit', '每周复盘一次']]
+  };
+
+  function updateResult() {
+    var scores = layerScores();
+    drawRadar(scores);
+    var n = answeredCount();
+    var el = document.getElementById('quizResult');
+    if (n === 0) {
+      el.innerHTML = '<p>答完 15 题，这里会出现五层得分、最该先修的那一层，以及三条下一步。全部答完才会给出结论。</p><p class="dis">这不是诊断量表。它只帮你定位精力管理习惯的薄弱层；若持续失眠、情绪低落或身体不适，请先就医。</p>';
+      return;
+    }
+    var sum = 0, cnt = 0, low = null, lowVal = 999;
+    for (var k = 1; k <= 5; k++) { if (scores[k] != null) { sum += scores[k]; cnt++; if (scores[k] < lowVal) { lowVal = scores[k]; low = k; } } }
+    var overall = cnt ? Math.round(sum / cnt) : 0;
+    var html = '<div class="score"><b>' + overall + '</b><span>/ 100　综合得分　已完成 ' + n + '/' + QUESTIONS.length + '</span></div>';
+    if (n < QUESTIONS.length) {
+      html += '<h5>还差 ' + (QUESTIONS.length - n) + ' 题</h5><p>先答完，再给结论。目前最低的是「' + (low ? LAYER_META[low - 1].full : '—') + '」。</p>';
+    } else {
+      var meta = LAYER_META[low - 1];
+      html += '<h5>先修：' + meta.full + '</h5><p>' + meta.msg + '</p><ul>';
+      RECS[low].forEach(function (r) { html += '<li><b data-slug="' + r[0] + '">' + r[1] + ' →</b><br>' + r[0] + '</li>'; });
+      html += '</ul>';
+      if (overall >= 78) html += '<p style="margin-top:8px">整体已经在轨道上：选最低一层做一个小实验即可，不必大改。</p>';
+    }
+    html += '<p class="dis">这不是诊断量表，也不制造分数焦虑。若持续失眠、打鼾憋醒、情绪低落 ≥2 周或伴有身体不适，请先就医。</p>';
+    el.innerHTML = html;
+  }
+
+  renderQuiz();
+  updateResult();
+  document.getElementById('quizResult').addEventListener('click', function (e) {
+    var sl = e.target.closest('[data-slug]');
+    if (sl) openProtocol(sl.dataset.slug);
+  });
+
+  /* =========================================================
+     PROTOCOL CARDS
+  ========================================================= */
+  var PROTOS = [
+    {
+      slug: 'energy-audit', num: '01', layer: 'fuel', books: ['zh', 'lo'], ev: 'm', evn: '中',
+      title: '精力审计：波点图与四源自评', one: '先连记 7 天每小时 0–10 分的精力波点图，再用输入/输出/守恒与四源自评找最低分项，只修一项。',
+      why: '“总累但说不清是睡、吃、情绪还是没动力”——先测再改。波点图画时间曲线，能量金三角查结构，亲近者他评纠偏。',
+      steps: ['建 24 小时表，每小时给精力打 0–10 分，以刚醒时的状态为基准，连记 7 天', '第 8 天对同一时点求均值，标出 1–3 个波峰与 3–5 个波谷', '填能量金三角：输入 7 项、输出 3 问（有效/经济/可持续）、守恒 4 维（情绪/思维/习惯/目标）', '请 1–3 位亲近的人各说 3 句“最近的你”，找出自评与他评的最大落差', '只选最低的一项，写一条未来 7 天的最小行动，第 8 天复测'],
+      warn: '自评容易普遍打高分；出差、倒班、经期前一周的曲线不作基线。它不是诊断，不能据此判断抑郁、甲减或睡眠呼吸暂停。持续低落 ≥2 周请就医。',
+      src: '萌 P38–52；洛 P27–28, P199–207'
+    },
+    {
+      slug: 'circadian-anchor', num: '02', layer: 'clock', books: ['pd'], ev: 'm', evn: '中',
+      title: '昼夜节律锚定：晨光、固定起床、夜间降光', one: '固定起床（周末差 ≤1h），醒后尽快见 5–15 分钟户外晨光，白天凑够 1 小时 ≥1000 勒克斯，入夜关顶灯降色温。',
+      why: '生物钟是一个每天要对表的硬件：早晨的光把时钟往前拉，夜里的光往后推。先修光，再修睡眠与日程。',
+      steps: ['选一个每天都能做到的起床时间（含周末，误差 ≤1 小时），先比现在提前 20–30 分钟', '醒后 30–60 分钟内出门或靠窗 5–15 分钟，不戴墨镜；阴天照做', '把午餐、通话或一对一搬到户外/窗边；每 2 小时走到有光处 5 分钟，白天累计 ≥60 分钟', '日落后换 ≤2200K 暖光、关顶灯只留台灯；屏幕开夜览；睡前 1 小时离屏', '连记 7 天：关灯后入睡分钟数、夜醒次数、晨起清醒度（1–5）'],
+      warn: '不能直视太阳；双相情感障碍、睡眠时相延迟障碍的光照疗法须医生指导。白天别戴滤蓝光眼镜（会滤掉对时所需的蓝光）。轮班者固定主睡眠时段、下班路上戴墨镜避光，不照搬朝九晚五时间点。',
+      src: '节 P47–55, P106, P139, P163–169；洛 P73–74'
+    },
+    {
+      slug: 'sleep-window', num: '03', layer: 'clock', books: ['pd', 'lo'], ev: 'm', evn: '中',
+      title: '睡眠窗口：睡够 7–8 小时，守住入睡后前 4 小时', one: '成人卧床 8 小时、实睡 ≥7 小时；22 点前后上床守住入睡后前 4 小时；咖啡因中午截止；卧室 ≤21°C、暗、静。',
+      why: '睡够还累，多半是时长、相位或摄入没管住。先拿掉咖啡因与晚食的干扰，再谈睡前技巧。',
+      steps: ['从目标起床时间倒推 8 小时卧床（如 7:00 起 → 23:00 上床），前 3 周只改这一件', '固定起床时间含周末（差 ≤1 小时），闹钟放远处必须下床关', '咖啡/浓茶放 12–13 点前，总量 ≤2 杯；下午用白水、无咖啡因茶或走路提神', '最后一餐距就寝 ≥3 小时；酒精不助眠', '睡前 60–90 分钟：关顶灯 → 温水澡 → 写 10 分钟“脑子里的事” → 读非小说 → 关灯', '卧室 ≤21°C、遮光、耳塞/白噪音；床只用于睡', '记录 2 周入睡分钟数与夜醒次数；4 周无改善请就医'],
+      warn: '本卡不是失眠症的 CBT-I。慢性失眠、睡眠呼吸暂停、不宁腿、发作性睡病须专业诊疗。褪黑素只复述书中原则（目标就寝前 2–3 小时、从 1mg 起、餐后间隔）——不给个人剂量，孕哺、慢病、服药者先问医生。',
+      src: '节 P76–90, P100, P104, P121；洛 P70–73'
+    },
+    {
+      slug: 'eating-window', num: '04', layer: 'clock', books: ['pd', 'lo', 'zh'], ev: 'm', evn: '中',
+      title: '进食窗口：限制时间饮食与三餐节律', one: '把一天所有入口食物压进 12→10→8 小时窗口，第一口在醒后 1 小时内，最后一口距睡前 3–4 小时；想减重与代谢优先限时，体弱易低血糖者走三餐＋规律加餐。',
+      why: '食物不仅给器官供能，还每天给肝、肠等器官钟对表。夜里进食＝让器官按白天工作，而大脑已按夜晚休息。',
+      steps: ['先记 3–7 天进食图谱：所有入口（水以外）拍照或记时间，找真实的第一口与最后一口', '第一口醒后 1 小时内：蛋白＋复合碳水＋好脂肪（鸡蛋、燕麦/全麦、奶/豆浆、坚果），别只喝甜饮', '最后一口睡前 3–4 小时；夜里饿只喝水或无糖茶', '阶梯推进：12h×2 周 → 11h×2 周 → 10h×2–3 周 → 需要时 8–9h；达标回 10–11h 维持。不要从 16h 直跳 8h', '含热量的咖啡、奶茶、果汁都计入窗口；午餐先蛋白蔬菜后主食；下午犯困别用甜食硬顶', '2 周后复评体重/腰围、午后困倦、夜间反流与睡眠；头晕心慌手抖即停'],
+      warn: '禁用：孕哺期、儿童青少年（只做 12h）、1 型糖尿病、使用胰岛素或磺脲类降糖药者、BMI<18.5、进食障碍史或倾向、术后/感染/恶性肿瘤治疗期。不要同时叠加算热量＋生酮＋高强度训练。',
+      src: '节 P54, P76–77, P110–119；洛 P66；萌 P64–70'
+    },
+    {
+      slug: 'chrono-schedule', num: '05', layer: 'rhythm', books: ['zh', 'pd', 'lo'], ev: 'w', evn: '弱',
+      title: '一日精力排程：要事放波峰，低点只做轻活', one: '先画 24 小时表标可控 × 精力高低，把最费脑的事放进可控高精力块（多数人 10–15 点），低谷只安排运动、杂事、沟通与恢复。',
+      why: '排程不是把待办塞满空格，而是做两道匹配：任务要多少脑力 × 这个时段你给得起多少精力。',
+      steps: ['每格标“可控/不可控 × 高/中/低精力”', '把 1–2 件要事放进最大的可控高精力块，给 90–120 分钟整块', '深度块写进日历，通知免打扰，告诉同事“这段不在”', '低谷只做运动、杂事、整理、例行沟通、输入型学习', '午餐七分饱少精制碳水，饭后走 10–15 分钟；困了 20 分钟小睡', '每天 2 分钟复盘：今天要事几点做的？明天往前还是往后挪？'],
+      warn: '排程不能创造睡眠与健康。10–15 点黄金窗是群体平均，夜猫子整体后移。带娃、值守、流水线岗位只守住“第一段高精力给要事”。',
+      src: '萌 P225–226；节 P135；洛 P120–121'
+    },
+    {
+      slug: 'ultradian-blocks', num: '06', layer: 'rhythm', books: ['lo', 'zh', 'pa'], ev: 'm', evn: '中',
+      title: '90 分钟节律：专注块与微休息', one: '每 90–120 分钟离开任务真正换频道 5–15 分钟；会议 90+15 且休息不谈工作；休息要离开屏幕与工位。',
+      why: '清醒时约 90–120 分钟一个活跃—休整周期。顶级小提琴生也是 80–90 分钟一段、中间休 30 分钟——优势是休得规律，不是练得久。',
+      steps: ['上午/下午各切 1–2 个 90–120 分钟专注块，块间插 10–15 分钟', '块开头写“这一块只做的一件事”；手机静音、IM 免打扰', '闹钟响后 3 分钟内离开工位', '微休息选 1–2 项：走动/下楼/看远处、喝水、听 1–2 首歌、热饮、拉伸、和同事聊几句', '休息不做决策、不处理会引爆情绪的消息；不刷短视频与工作群', '会议 90 分钟一节，节间 15 分钟不谈工作', '连记 5 天每块结束时的专注分（1–5），把要事挪到掉分之前'],
+      warn: '值守、前台、流水线改为每 60–90 分钟站起 2 分钟＋喝水＋看远处的微休息；外科、驾驶不可中断。90 分钟不是教条，25+5 的番茄钟同样可用。若休息时反复反刍工作，转 stress-circuit-breaker。',
+      src: '洛 P45–49, P84；萌 P124–126；休 P54–55'
+    },
+    {
+      slug: 'deep-work-four-hours', num: '07', layer: 'recover', books: ['pa', 'lo'], ev: 'm', evn: '中',
+      title: '每天四小时深度工作与早晨惯例', one: '把最需原创的活装进每天 2–3 段 90–120 分钟、合计约 4 小时的深度工作，首段排在早晨惯例之后；其余时间安排轻活、散步与恢复。',
+      why: '高产者不是干得更久，而是把最高强度的专注集中在 4 小时左右，其余时间用于恢复与酝酿。',
+      steps: ['选定唯一一项深度任务，未来 2 周只为它留深度块', '前一晚 3 分钟写下明早第一步动作；摆好衣物、早餐、桌面', '早晨惯例固定 4–5 步：喝水 → 见光快走 10 分钟 → 轻早餐 → 写下这一块要交付的一句话', '到点坐下，先做 5 分钟最容易的启动动作；手机静音、门关上或戴耳机', '块① 90 分钟 → 休 10–15 分钟 → 块② 90 分钟；合计 3–4 小时即停，不追加', '会议、电话、回邮件统一排到 11 点后', '到点停工，在“知道下一步但还没做”处写一句“明早从这继续”'],
+      warn: '4 小时是上限不是义务，新手 1–2 小时很正常。照护者切 2 个 45 分钟；值守/急诊岗位改为 1 个 45–60 分钟保护块。不要拿它考核别人或自责。夜猫子用起床后的第一个 3 小时。',
+      src: '休 P41–57, P58–70；洛 P120–121'
+    },
+    {
+      slug: 'walk-and-breakthrough', num: '08', layer: 'rhythm', books: ['pa', 'pd'], ev: 'm', evn: '中',
+      title: '散步思考与卡住时的中断', one: '卡住时先认真投入 2 分钟，再离开做 5 分钟不相干的事或走 10–20 分钟，兜里带小本只记关键词，回来立刻写成提纲。',
+      why: '注意力松开时默认网络启动，把刚吸收的材料在后台重组。前提是“先投入”，散步才叫酝酿，否则只是逃避。',
+      steps: ['写下问题、已试的两条路、卡在哪一句', '设 5–10 分钟，出门或楼道走，不带工作手机', '冒出的念头只记关键词；回来 5 分钟内写成提纲或下一步动作', '仍卡：做 5 分钟完全不相干的小事（浇花、洗杯），回来再想 2 分钟', '需要联想的顿悟题放低谷（多数人午后/傍晚）；精确分析放波峰', '步行会议 30–40 分钟，提前给 2 个议题，结束记 3 行结论'],
+      warn: '散步对发散思维有帮助（替代用途测验 81% 学生得分更高），对需要收敛的精确任务可能略降——别边走边算账。膝关节或心肺疾病者遵医嘱选强度。走完更焦虑说明是反刍循环，转 stress-circuit-breaker。',
+      src: '休 P63, P71–81, P98–103；节 P153–156'
+    },
+    {
+      slug: 'power-nap', num: '09', layer: 'rhythm', books: ['pa', 'zh', 'lo', 'pd'], ev: 'm', evn: '中',
+      title: '小睡：20 分钟恢复、按时间点定制与咖啡盹', one: '午后（起床后约 6 小时）睡 20–30 分钟、不超 40 分钟；要创造力才用 1 小时整周期；失眠者不午睡。',
+      why: '超过 30–40 分钟会进入深睡，醒后产生睡眠惰性，比不睡更累；时间点与长度决定你是清醒还是更昏。',
+      steps: ['起床后约 6 小时设 20–30 分钟闹钟（如 7:00 起 → 13:00）', '靠椅半躺、眼罩、调暗；别趴着压眼球', '醒后起身、见光、喝水、走动 2 分钟', '咖啡盹仅限 13 点前、无失眠、当晚睡得着的人；每周 ≤2 次', '不能睡时：10 分钟闭目呼吸＋10 分钟慢走，或听 2–3 首熟悉的歌', '记 1 周：醒后是否更昏、当晚入睡是否推迟 >30 分钟；是则缩短到 15 分钟或取消'],
+      warn: '失眠症不午睡；胃食管反流饭后 2 小时内不平躺；1 小时午睡不等于 8 小时夜睡；连续熬夜后靠午睡顶班驾驶/操作很危险；打鼾憋醒、白天秒睡先排查睡眠呼吸暂停。',
+      src: '休 P84–97；萌 P79–83；洛 P72–75；节 P86–89'
+    },
+    {
+      slug: 'stress-circuit-breaker', num: '10', layer: 'recover', books: ['lo', 'pa', 'zh'], ev: 'm', evn: '中',
+      title: '情绪熔断与心理剥离', one: '情绪上来先停嘴：3 吸 6 呼（或吸 3 屏 3 呼 6 做 8 组）＋预设暂停句；下班—周末—休假做心理剥离，用占注意力的活动把工作赶出脑子。',
+      why: '情绪不是“忍”住的，而是在临界点前用身体动作打断；“下班还在想工作”则是无法脱离，需要反复、短而频地断开。',
+      steps: ['写下 2 个身体前兆与 1 个典型场景；设计一句暂停句（“我需要一点时间想一下，稍后回复你”），练 5 遍', '离开现场 1–3 分钟，3 吸 6 呼 ×8 组，放松下颌、肩、手掌', '冷却三问：事实 / 我的解读 / 下一步；只对事实回应', '需要时 24 小时内道歉认责，不加“但是”', '每周固定一段不被打断的对话；反馈用三明治、倾听用复述', '设定下班断联时间；通勤最后 10 分钟做下班仪式；周末至少半天不带工作设备'],
+      warn: '霸凌、家暴、持续羞辱不是情绪管理问题——保留证据并寻求工会/法务/警方/专业机构支持。创伤、PTSD、抑郁焦虑须专业治疗。呼吸训练可能头晕，哮喘/惊恐障碍者短组或遵医嘱。',
+      src: '洛 P65, P101–104；休 P120–132；萌 P62, P159–182'
+    },
+    {
+      slug: 'ritual-design', num: '11', layer: 'system', books: ['lo', 'zh'], ev: 'm', evn: '中',
+      title: '仪式习惯设计：一次一项、30–60 天固化', one: '一次只改一项，写清几点在哪做什么，起点小到不可能失败，用“如果…就…”替代“我不…”，30–60 天周期配每日 5 分制自查。',
+      why: '所有好建议最后都败在“每天重新下决心”。仪式习惯把行为变成自动程序，减少对自律的消耗。',
+      steps: ['选唯一一项，写公式：每周【哪几天】的【几点】，在【哪里】，做【什么】至少【多久】', '锚在已有事件上（起床后/午饭后/关电脑后）', '起点减半，小到状态最差那天也能完成', '为 3 个最可能阻碍写“如果…就…”', '改环境：跑鞋放门口、零食移出视野、深度块进日历并设免打扰', '每天固定时点打 1–5 分，只记数字＋一个词原因，不批评自己', '第 14/30 天看达标率：≥80% 维持或只加 10% 难度；<80% 缩小目标或改时间地点，不要加码'],
+      warn: '“30 天养成”不是定律（研究显示 18–254 天不等）。每日自查表不是控制他人的 KPI。成瘾行为（烟酒、赌博、暴食）需专业帮助。反复失败若与创伤、ADHD、抑郁相关，先评估而非自责。',
+      src: '洛 P179–192；萌 P216–222'
+    },
+    {
+      slug: 'deep-play-vacation', num: '12', layer: 'recover', books: ['pa'], ev: 'm', evn: '中',
+      title: '深层游戏与短而频的休假', one: '周末恢复要看四要素（放松、控制、掌控体验、心理剥离）而非时长；养一项需投入、有反馈、能玩多年的深层游戏；休假每 2–3 个月一次短假。',
+      why: '躺两天还是累，通常不是休得不够久，而是被动娱乐不构成恢复。假期幸福感约第 8 天见顶，短而频比一年一次长假更有效。',
+      steps: ['盘点上次“周末结束仍累”实际做了什么，逐项标四要素', '补短缺：加一项有挑战的活动，或留一段完全自主的时间，或选一项需专注的剥离活动', '设计 4–6 小时周末模块：户外/运动 1 项＋手工/学习 1 项＋真实相处 1 段＋独处放空 1 段', '养一项深层游戏（需思考/可迁移/同量级更直接/与童年相连，至少一条），每周固定时段，不设 KPI', '休假前告知“只处理 X 类事”、设自动回复；休中每天保留 30–60 分钟主动智力投入', '每 2–3 个月安排一次 2–4 天短假；回来第一天不排重要决策'],
+      warn: '名人“每 7 年休一年”有财力与职业资本前提，不是标准。工作过量结构不改，再会休息也会反弹，需要与上级谈分工。抑郁时的兴趣丧失不是“缺爱好”，持续 ≥2 周应就医。',
+      src: '休 P120–132, P149–166, P167–180'
+    },
+    {
+      slug: 'purpose-alignment', num: '13', layer: 'fuel', books: ['lo', 'zh'], ev: 'w', evn: '弱',
+      title: '价值校准：价值观、目标与意志精力', one: '用“人生尽头三件事”五问圈出 4–6 条价值观，各写成一句“为了实践 X，我会…”；再用三题自评（兴奋度/内在动机/负责程度）校准时间分配。',
+      why: '没精力有时不是电量问题，是方向问题：每天做的事和真正在意的东西不一致，意志精力持续漏电。',
+      steps: ['30 分钟写价值四问：人生尽头三件事及原因、最敬重之人的三种品质、最好的自己、墓志铭；不停笔、不修改', '圈 4–6 条并排序，每条改写成“为了实践【X】，我会【具体动作】”', '写“理想的一天”与“现在的一天”，标出差距最大的 3 项', '用 24 小时表算 5 条价值观每周各分到几小时；粗算（目标增量−存量）÷ 可控时间', '选一条路径：增加固定时段 / 删掉一件消耗 / 重新解释现有工作的意义', '三题各打 1–10 分（≥27 较清晰，≤22 像走过场），每月重测', '每周 1–2 小时做对他人有用的具体事（带后辈、志愿服务、社区）'],
+      warn: '不是心理治疗或职业咨询；三题与公式不是测量工具。≤22 分且持续低落 ≥2 周先排查抑郁。警惕把收入差距、疾病归因于“不够乐观/不够利他”的受害者有罪论。重大取舍需现实信息与专业咨询。',
+      src: '洛 P146–158, P131–132；萌 P239–253'
+    }
+  ];
+  var PFL = { clock: '时钟', rhythm: '节律', fuel: '燃料', recover: '恢复', system: '系统' };
+
+  function renderProtocols() {
+    var grid = document.getElementById('protocolGrid');
+    var html = '';
+    PROTOS.forEach(function (p) {
+      var books = p.books.map(function (b) { return '<i class="dot" style="background:' + BOOKS[b].c + ';width:8px;height:8px" title="' + BOOKS[b].n + '"></i>'; }).join('');
+      html += '<article class="proto" id="proto-' + p.slug + '" data-layer="' + p.layer + '">' +
+        '<div class="ptop"><span>' + p.num + ' · ' + PFL[p.layer] + '层</span><span class="tags">' + books + '<span class="ev ' + p.ev + '">证据 · ' + p.evn + '</span></span></div>' +
+        '<h3>' + p.title + '</h3>' +
+        '<p class="one">' + p.one + '</p>' +
+        '<details><summary>展开：何时用 · 怎么做 · 边界</summary><div class="pbody">' +
+        '<h6>什么时候用</h6><p>' + p.why + '</p>' +
+        '<h6>怎么做</h6><ol>' + p.steps.map(function (s) { return '<li>' + s + '</li>'; }).join('') + '</ol>' +
+        '<h6>边界与警告</h6><p>' + p.warn + '</p>' +
+        '<h6>原文与页码</h6><p class="src">' + p.src + '</p>' +
+        '</div></details></article>';
+    });
+    grid.innerHTML = html;
+    var fl = document.getElementById('pfilters');
+    fl.innerHTML = '';
+    [['all', '全部 13'], ['clock', '时钟 4'], ['rhythm', '节律 4'], ['fuel', '燃料 2'], ['recover', '恢复 3'], ['system', '系统 1']].forEach(function (x) {
+      var b = document.createElement('button');
+      b.className = 'pill' + (x[0] === 'all' ? ' on' : '');
+      b.textContent = x[1];
+      b.dataset.pl = x[0];
+      b.onclick = function () {
+        fl.querySelectorAll('.pill').forEach(function (y) { y.classList.remove('on'); });
+        b.classList.add('on');
+        document.querySelectorAll('.proto').forEach(function (el) {
+          el.classList.toggle('hide', !(x[0] === 'all' || el.dataset.layer === x[0]));
+        });
+      };
+      fl.appendChild(b);
+    });
+  }
+  // counts fix: clock=3, rhythm=4, fuel=2, recover=3, system=1
+  renderProtocols();
+  (function () {
+    var counts = { all: 0, clock: 0, rhythm: 0, fuel: 0, recover: 0, system: 0 };
+    PROTOS.forEach(function (p) { counts.all++; counts[p.layer]++; });
+    var labels = { all: '全部', clock: '时钟', rhythm: '节律', fuel: '燃料', recover: '恢复', system: '系统' };
+    document.querySelectorAll('#pfilters .pill').forEach(function (b) {
+      var k = b.dataset.pl; b.textContent = labels[k] + ' ' + counts[k];
+    });
+  })();
+
+  function openProtocol(slug) {
+    var el = document.getElementById('proto-' + slug);
+    if (!el) return;
+    var f = el.dataset.layer;
+    var pill = document.querySelector('#pfilters .pill[data-pl="' + f + '"]');
+    if (pill) pill.click();
+    var det = el.querySelector('details');
+    if (det) det.open = true;
+    el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    el.style.transition = 'background .4s';
+    el.style.background = 'rgba(181,70,42,.07)';
+    setTimeout(function () { el.style.background = 'transparent'; }, 1400);
+  }
+
+  /* =========================================================
+     PLAN CHECKLIST
+  ========================================================= */
+  (function () {
+    var KEY = 'energy-atlas-plan-v1';
+    var boxes = document.querySelectorAll('#plan input[type=checkbox]');
+    var bar = document.getElementById('planBar'), cnt = document.getElementById('planCount');
+    function load() { try { return JSON.parse(localStorage.getItem(KEY) || '{}'); } catch (e) { return {}; } }
+    function save(o) { try { localStorage.setItem(KEY, JSON.stringify(o)); } catch (e) { } }
+    function update() {
+      var st = load(), n = 0;
+      boxes.forEach(function (b) { b.checked = !!st[b.dataset.plan]; if (b.checked) n++; });
+      bar.style.width = (n / boxes.length * 100) + '%';
+      cnt.textContent = n + ' / ' + boxes.length;
+    }
+    boxes.forEach(function (b) {
+      b.addEventListener('change', function () {
+        var st = load(); if (b.checked) st[b.dataset.plan] = 1; else delete st[b.dataset.plan]; save(st); update();
+      });
+    });
+    update();
+  })();
+
+  /* =========================================================
+     SCROLL SPY + REVEAL
+  ========================================================= */
+  (function () {
+    var secs = Array.prototype.slice.call(document.querySelectorAll('main section.sec'));
+    var links = Array.prototype.slice.call(document.querySelectorAll('#railnav a, #topnav a'));
+    function spy() {
+      var y = window.scrollY + window.innerHeight * 0.32;
+      var cur = null;
+      secs.forEach(function (s) { if (s.offsetTop <= y) cur = s.id; });
+      links.forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); });
+    }
+    window.addEventListener('scroll', spy, { passive: true });
+    spy();
+
+    if ('IntersectionObserver' in window) {
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
+      }, { threshold: 0.08 });
+      document.querySelectorAll('.sec-head, .layer, .debate, .tier, .proto, .book, .phase, .graph-layout, .audit-layout, #timeline, .method').forEach(function (el) {
+        el.classList.add('rv'); io.observe(el);
+      });
+    }
+  })();
+})();
+
+</script>
+</body>
+</html>

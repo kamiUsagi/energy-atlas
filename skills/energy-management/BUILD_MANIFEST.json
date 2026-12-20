@@ -1,0 +1,43 @@
+{
+  "tool": "cangjie-tools v2.5.0",
+  "published_hashes": {
+    "references\\capabilities\\chrono-schedule.md": "1716d0051ecf39561c2785fc665d108888d40677e311c85688cafdd57defe07b",
+    "references\\capabilities\\circadian-anchor.md": "eaf73cc39519dc1581b95c6110fd02075bd3ed29e2af6f6135439ed25f736c38",
+    "references\\capabilities\\deep-play-vacation.md": "2d35355a488a56c537aee46b98ede7befd3f4ee59b0322d9a64f71a01191bfed",
+    "references\\capabilities\\deep-work-four-hours.md": "fe1208bab02d215ef17ef41ed3f5e2fc9371b4f0eaf7bee53e4a6a380f586848",
+    "references\\capabilities\\eating-window.md": "3696026688a1487524c797957203c9fc590e0a2ea0bfc643b3bded90f545b32e",
+    "references\\capabilities\\energy-audit.md": "cf2ea654363d698fb791c5d0a3a6cff485a9b227a4490b9072e3a520d800fdf1",
+    "references\\capabilities\\power-nap.md": "9b5a7250da6819ef4a86e1fa6a1520de935319a9fa151ee691ae2b2dedde5265",
+    "references\\capabilities\\purpose-alignment.md": "42e945bd636a81ced9c256ee33a2116b6cd8819cf670afcb388979201cb06a87",
+    "references\\capabilities\\ritual-design.md": "c160f05d7b5535a53acdae065a48298233b5cf3d77059bcfc685063c930cb534",
+    "references\\capabilities\\sleep-window.md": "1d5bf5ad247ec2dec37717289c6aca104d5659e3d81a7811420581f42e6d3576",
+    "references\\capabilities\\stress-circuit-breaker.md": "23b8e931a186ea1172f1f1682e8a58e34138fd81bcf2344dc694191b5ce07f43",
+    "references\\capabilities\\ultradian-blocks.md": "fc34b51534f53776f7f63c02d79225c10426625ebefa6769be997253ecfd9ae5",
+    "references\\capabilities\\walk-and-breakthrough.md": "1ef3d664a18906db19896c3bd219e4a0088158f93f3bd0c6b1de3edf9b8679fa",
+    "references\\capability-index.md": "441e31ed6d791f9e8b23df0aadd8d4a9abba95d0b9128b716c4bb838fcd474f1",
+    "references\\cheatsheet.md": "4cc4e19477c45a098837a0ffe287e5d036ed1866974fd65a47fb3ce5b5f002a1",
+    "references\\glossary.md": "ff04aaa807be5845de4b7960a39ccae39bcac4b2456c47fec3bd5cf860a6d048",
+    "references\\overview.md": "a4025d2d2600f037d3e82f0c995ddb908b851ec2628c9c7f0f5bee3195639b80",
+    "SKILL.md": "d465a348e7f14e683022d0da581704b21b6fb638988422391e4e808e2f282e18"
+  },
+  "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
+  "bundle_id": "bundle.energy-management",
+  "bundle_sha256": "cce46eb27e0513635e31989c4b62f940ef086943ae460190c857b4fabe27119e",
+  "variant": "single",
+  "run_id": "run-20261220-191324-f6ad3b",
+  "decision": {
+    "schema_version": 1,
+    "requested": "single",
+    "selected": "single",
+    "decision_policy": "single-first-v1",
+    "skill_budget": 8,
+    "promoted_count": 0,
+    "capability_count": 13,
+    "reasons": [
+      "用户显式选择 single，auto 决策器不覆盖用户选择"
+    ],
+    "alternative": "compact pack（1 个来源路由入口 + 0 个晋级 Skill，共 1 个可发现入口）",
+    "user_confirmed": true,
+    "preserve_strategy_on_update": true
+  }
+}
