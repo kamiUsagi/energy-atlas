@@ -4,11 +4,12 @@ description: |
   把三本书里证据较硬的结论合成一套日常精力管理系统：昼夜节律定"何时做"（晨光、进食窗口、睡眠窗口），分段工作法定"做多久休多久"，体能/情感/思维三源定"哪里漏电"，恢复与仪式习惯定"怎么落地"。无出处、与更强证据冲突或仅属个人经验的内容（如 4 点起床、21 天习惯、咖啡盹、价值测评、深层游戏、90 分钟生理周期）已剔除。
   当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释三本书的主张与分歧（仅限证据可查的部分）。
   不适用于：睡眠障碍/代谢病/心血管病等临床诊断与治疗、药物与补剂剂量决定、心理治疗、未成年人喂养与孕产妇方案、企业排班制度设计、原文逐字检索。
+  另配 3 张来自外部指南与量表的卡：screening-triage（量表分流：红旗＋STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ）、environment-fit（CO₂/噪声/温度）、shift-work（轮班与夜班）；按筛查结果分流到对应能力卡或建议就医。
 metadata:
   cangjie.generated-by: cangjie-tools v2.5.0
   cangjie.variant: single
   cangjie.bundle-id: bundle.energy-management
-  cangjie.capability-count: 12
+  cangjie.capability-count: 15
   cangjie.entrypoint-count: 1
 ---
 # 精力管理三书合编（《精力管理》《科学休息》《昼夜节律的密码》） — 全书能力入口
@@ -50,6 +51,9 @@ metadata:
 | 一急就发火、说话变快、事后后悔；下班了脑子还在上班、周末也在想工作；休假还在回消息，回来更累；被批评就崩、跟家人没耐心 | references/capabilities/stress-circuit-breaker.md | references/capabilities/ritual-design.md、references/capabilities/deep-play-vacation.md、references/capabilities/walk-and-breakthrough.md |
 | 决心改变但三天就放弃；早起、运动、戒糖总是坚持不下来；计划列了做不到、自律不管用；怎么把一个方法变成长期习惯 | references/capabilities/ritual-design.md | references/capabilities/energy-audit.md、references/capabilities/ultradian-blocks.md、references/capabilities/deep-play-vacation.md |
 | 周末躺了两天还是累；除了工作不知道自己喜欢什么；年假怎么休才真恢复、回来不崩溃；假期越长越好吗 | references/capabilities/deep-play-vacation.md | references/capabilities/stress-circuit-breaker.md、references/capabilities/ritual-design.md、references/capabilities/deep-work-four-hours.md |
+| 我总累该从哪张卡开始、是不是病了；打鼾、白天困、开会秒睡；睡够还累，是不是失眠症；情绪低落、提不起劲，是没精力吗；我是早型还是晚型 | references/capabilities/screening-triage.md | references/capabilities/energy-audit.md、references/capabilities/sleep-window.md、references/capabilities/stress-circuit-breaker.md、references/capabilities/shift-work.md |
+| 一到下午开会就脑子发木、办公室闷；临街/楼上吵，晚上睡不好；卧室太热或太冷，半夜醒；室内有味道、潮湿发霉 | references/capabilities/environment-fit.md | references/capabilities/sleep-window.md、references/capabilities/deep-work-four-hours.md、references/capabilities/circadian-anchor.md |
+| 上夜班怎么睡、倒班倒不过来；夜班后睡不着、总缓不过来；夜班能不能喝咖啡、能不能吃夜宵；轮班会不会影响月经或怀孕 | references/capabilities/shift-work.md | references/capabilities/sleep-window.md、references/capabilities/circadian-anchor.md、references/capabilities/power-nap.md、references/capabilities/screening-triage.md、references/capabilities/environment-fit.md |
 
 **非能力类查询**：
 - 书名/作者/章节/整书概览 → references/overview.md

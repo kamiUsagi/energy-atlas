@@ -2,7 +2,7 @@
 
 | capability_id | 标题 | 重要度 | 意图 | 关键词 | 能力卡 |
 |---|---|---|---|---|---|
-| cap.energy-management.energy-audit | 精力审计：波点图与四源自评 | critical | 不知道自己一天什么时候精力最好；总累但说不清是睡、吃、情绪还是没动力；想开始精力管理但不知从哪一步起；想评估自己这套作息到底行不行 | 精力自评、波点图、精力审计、四源、他评、energy audit | capabilities/energy-audit.md |
+| cap.energy-management.energy-audit | 精力审计：波点图与三源自评 | critical | 不知道自己一天什么时候精力最好；总累但说不清是睡、吃、情绪还是没动力；想开始精力管理但不知从哪一步起；想评估自己这套作息到底行不行 | 精力自评、波点图、精力审计、三源、他评、energy audit | capabilities/energy-audit.md |
 | cap.energy-management.circadian-anchor | 昼夜节律锚定：晨光、固定起床、夜间降光 | critical | 早上起不来、起来也昏沉；晚上越熬越精神，躺下睡不着；周末补觉后周一更累、像倒时差；想让生物钟回到正轨 | 昼夜节律、生物钟、晨光、蓝光、固定起床、社交时差、circadian、jetlag | capabilities/circadian-anchor.md |
 | cap.energy-management.sleep-window | 睡眠窗口：睡够 7–8 小时，守住入睡后前 4 小时 | critical | 每天到底该睡几个小时、几点睡；睡够了还是累、白天困；半夜醒、早醒、醒了就睡不着；下午靠咖啡硬撑 | 睡眠时长、深度睡眠、咖啡因、午睡、褪黑素、7小时、sleep | capabilities/sleep-window.md |
 | cap.energy-management.eating-window | 进食窗口：限制时间饮食与三餐节律 | high | 想减重但不想算卡路里；晚饭太晚、睡前夜宵、早上没胃口；一到下午就想吃甜食、饭后困；少食多餐还是轻断食，听谁的 | 限制饮食、TRE、进食窗口、轻断食、8小时、早餐、低GI、time-restricted eating | capabilities/eating-window.md |
@@ -14,3 +14,6 @@
 | cap.energy-management.stress-circuit-breaker | 情绪熔断与心理剥离 | high | 一急就发火、说话变快、事后后悔；下班了脑子还在上班、周末也在想工作；休假还在回消息，回来更累；被批评就崩、跟家人没耐心 | 情绪、发火、呼吸、剥离、下班、压力、detachment、3-3-6呼吸、暂停 | capabilities/stress-circuit-breaker.md |
 | cap.energy-management.ritual-design | 仪式习惯设计：一次一项，约 8–12 周 | critical | 决心改变但三天就放弃；早起、运动、戒糖总是坚持不下来；计划列了做不到、自律不管用；怎么把一个方法变成长期习惯 | 习惯、仪式习惯、坚持、自律、打卡、如果就、habit、ritual | capabilities/ritual-design.md |
 | cap.energy-management.deep-play-vacation | 恢复体验与休假：四要素、心理剥离、短而频 | medium | 周末躺了两天还是累；除了工作不知道自己喜欢什么；年假怎么休才真恢复、回来不崩溃；假期越长越好吗 | 休息日、周末、业余爱好、休假、假期、vacation、恢复、心理剥离 | capabilities/deep-play-vacation.md |
+| cap.energy-management.screening-triage | 量表分流：先排除医学原因，再选哪张卡 | critical | 我总累该从哪张卡开始、是不是病了；打鼾、白天困、开会秒睡；睡够还累，是不是失眠症；情绪低落、提不起劲，是没精力吗；我是早型还是晚型 | 量表、筛查、分流、STOP-BANG、PSQI、ESS、PHQ-9、GAD-7、MCTQ、睡眠日记、screening | capabilities/screening-triage.md |
+| cap.energy-management.environment-fit | 环境：通风与 CO₂、噪声、温度 | high | 一到下午开会就脑子发木、办公室闷；临街/楼上吵，晚上睡不好；卧室太热或太冷，半夜醒；室内有味道、潮湿发霉 | CO2、通风、噪声、温度、卧室、室内空气、ventilation、noise | capabilities/environment-fit.md |
+| cap.energy-management.shift-work | 轮班与夜班：分段睡、避光通勤、策略性小睡 | high | 上夜班怎么睡、倒班倒不过来；夜班后睡不着、总缓不过来；夜班能不能喝咖啡、能不能吃夜宵；轮班会不会影响月经或怀孕 | 轮班、夜班、倒班、倒时差、shift work、值班 | capabilities/shift-work.md |

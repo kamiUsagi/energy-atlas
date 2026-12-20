@@ -89,6 +89,12 @@
 - 每日自查表是给自觉者的工具，不是控制他人的 KPI；不要用于考核孩子、伴侣或下属。
 - 如果失败反复与创伤、ADHD、抑郁相关，先寻求专业评估，不要把神经发育差异当"懒"。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **睡眠与就寝习惯**：CBT-I 中的刺激控制/睡眠限制是行为组件（A02）；若目标是“调作息”，先看 sleep-window 与 circadian-anchor，再用本卡固化。
+- **记录**：每日自查＋Consensus Sleep Diary（B06）；波点图记录法见 energy-audit。
+- **别拿习惯坑自己**：持续情绪低落、注意力问题（ADHD）先筛查（B03a；screening-triage），不是意志力问题。
+
 ## 相关能力
 
 [energy-audit.md](energy-audit.md)、[ultradian-blocks.md](ultradian-blocks.md)、[deep-play-vacation.md](deep-play-vacation.md)

@@ -4,13 +4,14 @@ book:
   title: 精力管理三书合编（《精力管理》《科学休息》《昼夜节律的密码》）
   author: 吉姆·洛尔 & 托尼·施瓦茨；亚历克斯·索勇-金·庞；萨钦·潘达
   source_pack: books/energy-management
-  baseline_tag: v2-three-books-evidence-purged
+  baseline_tag: v3-three-books-guidelines-scales
 entry:
   name: energy-management
   description: |
     把三本书里证据较硬的结论合成一套日常精力管理系统：昼夜节律定"何时做"（晨光、进食窗口、睡眠窗口），分段工作法定"做多久休多久"，体能/情感/思维三源定"哪里漏电"，恢复与仪式习惯定"怎么落地"。无出处、与更强证据冲突或仅属个人经验的内容（如 4 点起床、21 天习惯、咖啡盹、价值测评、深层游戏、90 分钟生理周期）已剔除。
     当用户问"为什么下午总没精神""睡多久、几点睡、怎么午睡""什么时候吃饭、喝咖啡、运动""一天怎么排、要事放几点""休息日怎么过""怎么坚持早起或戒掉一个习惯""我是不是精力管理有问题"时使用；也用于解释三本书的主张与分歧（仅限证据可查的部分）。
     不适用于：睡眠障碍/代谢病/心血管病等临床诊断与治疗、药物与补剂剂量决定、心理治疗、未成年人喂养与孕产妇方案、企业排班制度设计、原文逐字检索。
+    另配 3 张来自外部指南与量表的卡：screening-triage（量表分流：红旗＋STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ）、environment-fit（CO₂/噪声/温度）、shift-work（轮班与夜班）；按筛查结果分流到对应能力卡或建议就医。
   core_principles:
   - 管精力，不是挤时间：先看能量供给与恢复，再谈日程与效率。
   - 时间是底层变量：昼夜节律决定"何时做"——晨光锚定早晨，所有进食压进白天窗口，睡眠守住 7–8 小时与入睡后前 4 小时。
@@ -42,20 +43,20 @@ capabilities:
   revision: 1
   status: active
   slug: energy-audit
-  title: 精力审计：波点图与四源自评
+  title: 精力审计：波点图与三源自评
   importance: critical
   importance_rationale: 所有后续安排的入口；用户最常单独问"我为什么总累、从哪开始"；有独立输入输出（7 天记录→分数表→第一优先项）；不依赖其他卡即可跑；每次重启计划复用。
-  one_liner: 先连记 7 天每小时 0–10 分的精力波点图（自评记录，非量表），再用四源自评与他评找出最该修的一项。
+  one_liner: 先连记 7 天每小时 0–10 分的精力波点图（自评记录，非量表），再用三源自评与他评找出最该修的一项。
   intents:
   - 不知道自己一天什么时候精力最好
   - 总累但说不清是睡、吃、情绪还是没动力
   - 想开始精力管理但不知从哪一步起
   - 想评估自己这套作息到底行不行
-  keywords: [精力自评, 波点图, 精力审计, 四源, 他评, energy audit]
+  keywords: [精力自评, 波点图, 精力审计, 三源, 他评, energy audit]
   also_read: [chrono-schedule, circadian-anchor, sleep-window]
   card: cards/energy-audit.md
   frontmatter:
-    description: 用户说"不知道自己什么时候精力好""总累但说不清哪出问题""想开始精力管理从哪步起"时调用；产出 7 天波点图、四源自评与他评、唯一优先项。
+    description: 用户说"不知道自己什么时候精力好""总累但说不清哪出问题""想开始精力管理从哪步起"时调用；产出 7 天波点图、三源自评与他评、唯一优先项。
     tags: [energy, audit, self-assessment]
   source_evidence:
   - source_id: src-zhangmeng
@@ -67,6 +68,9 @@ capabilities:
   - source_id: src-circadian
     version_id: panda-2022
     location: P73–P80 六问与进食图谱
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: B06 Consensus Sleep Diary；B01/B02/B04 标准化筛查（转 screening-triage）
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -97,6 +101,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P73–P74 睡前关机与晨间激活双仪式
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A04/A05 睡眠时长共识；A06 节律障碍指南；A07 轮班；C01 光与节律综述；B05a/b MCTQ
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -127,6 +134,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P70–P73 睡眠与睡前仪式
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A01/A02 CBT-I 一线；A03 褪黑素等弱反对；A04/A05 时长；B02 PSQI；B04 ESS；D02 咖啡因 400 mg
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -157,6 +167,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P66 5–6 小餐；P70 血糖与进食
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: D01 Liu 2022 NEJM；D04 酒精与睡眠；D05 中国居民膳食指南 2022；A10 WHO 2020 身体活动
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -187,6 +200,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P120–P121 黄金时间块
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: B05a/b MCTQ 时型；A07 轮班；A04 睡眠时长
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -217,6 +233,9 @@ capabilities:
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P54–P55 顶尖小提琴生 80–90 分钟一段
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: C02/C03 NIOSH 工间休息与长工时；A07 轮班
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -247,6 +266,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P120–P121 黄金时间块
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: F01/F02 CO₂ 与认知；C04 WHO 噪声；B04 ESS
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -277,6 +299,9 @@ capabilities:
   - source_id: src-circadian
     version_id: panda-2022
     location: P153–P156 晨间/餐后活动
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A10 WHO 2020 身体活动；F04 EPA 室内空气
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -310,6 +335,9 @@ capabilities:
   - source_id: src-circadian
     version_id: panda-2022
     location: P86–P89 睡眠债与轮班补睡
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A07 夜班前小睡；B04 ESS；A01/A02 慢性失眠
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -340,6 +368,9 @@ capabilities:
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P120–P132 心理剥离与恢复四要素
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: E01 WHO 倦怠；E02 Maslach & Leiter；E03 NCCIH 正念；H03 NHS 呼吸练习；B03a/b PHQ-9/GAD-7；D04 酒精与睡眠
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -367,6 +398,9 @@ capabilities:
   - source_id: src-full-engagement
     version_id: loehr-2015
     location: P179–P192 仪式习惯；P190 事前准备；P192 每日自查
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: B06 共识睡眠日记；A02 行为治疗成分（刺激控制/睡眠限制）
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
@@ -394,7 +428,95 @@ capabilities:
   - source_id: src-rest-pang
     version_id: pang-2021
     location: P120–P132 恢复四要素与心理剥离；P167–P180 休假
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A10 WHO 2020 身体活动；D04 酒精与睡眠；E01/E02 倦怠六大错配
   promotion:
     destination: router
     gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
     notes: 独立场景，不与工作日程混用
+- capability_id: cap.energy-management.screening-triage
+  revision: 1
+  status: active
+  slug: screening-triage
+  title: 量表分流：先排除医学原因，再选哪张卡
+  importance: critical
+  importance_rationale: 所有会话的前置闸门；把“该就医”和“该改行为”分开，并用量表结果路由到具体能力卡；高频问题“我该从哪开始/是不是病了”。
+  one_liner: 先用红旗清单与 STOP-BANG、PSQI、ESS、PHQ-9/GAD-7、MCTQ 做筛查（不是诊断），该就医的转就医，其余按得分落到 sleep-window、circadian-anchor、stress-circuit-breaker 或 shift-work。
+  intents:
+  - 我总累该从哪张卡开始、是不是病了
+  - 打鼾、白天困、开会秒睡
+  - 睡够还累，是不是失眠症
+  - 情绪低落、提不起劲，是没精力吗
+  - 我是早型还是晚型
+  keywords: [量表, 筛查, 分流, STOP-BANG, PSQI, ESS, PHQ-9, GAD-7, MCTQ, 睡眠日记, screening]
+  also_read: [energy-audit, sleep-window, stress-circuit-breaker, shift-work]
+  card: cards/screening-triage.md
+  frontmatter:
+    description: 用户问“总累从哪开始/是不是病了/打鼾白天困/睡够还累/情绪低落没精力/我是什么时型”时调用；用红旗清单与 STOP-BANG、PSQI、ESS、PHQ-9、GAD-7、MCTQ 分流，给出就医或能力卡建议。
+    tags: [screening, scales, triage]
+  source_evidence:
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A01 ACP 2016；A02 AASM 2021；A03 AASM 2017；A04/A05 时长共识；A06/A07 节律与轮班
+  - source_id: src-gap-scales
+    version_id: gapsrc-2026-12
+    location: B01 STOP-BANG；B02 PSQI；B03a/b PHQ-9/GAD-7；B04 ESS；B05a/b MCTQ；B06 Consensus Sleep Diary；B07/B08 女性与月经
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 前置分流卡；任何“总累/没精神”会话先过红旗与量表
+- capability_id: cap.energy-management.environment-fit
+  revision: 1
+  status: active
+  slug: environment-fit
+  title: 环境：通风与 CO₂、噪声、温度
+  importance: high
+  importance_rationale: 三书几乎没讲、但可直接改变专注与睡眠的一层；有受控实验与指南；独立场景“办公室闷/卧室吵热”。
+  one_liner: 用 CO₂ 仪与温度计先量：会议室/办公室 >1000 ppm 就开窗换气，卧室偏凉（约 ≤21°C）、遮光安静；CO₂ 升高与决策表现下降相关，噪声与温度干扰睡眠。
+  intents:
+  - 一到下午开会就脑子发木、办公室闷
+  - 临街/楼上吵，晚上睡不好
+  - 卧室太热或太冷，半夜醒
+  - 室内有味道、潮湿发霉
+  keywords: [CO2, 通风, 噪声, 温度, 卧室, 室内空气, ventilation, noise]
+  also_read: [sleep-window, deep-work-four-hours, circadian-anchor]
+  card: cards/environment-fit.md
+  frontmatter:
+    description: 用户说“办公室闷/开会脑子发木/临街吵/卧室太热半夜醒/室内有味道”时调用；给 CO₂ 通风、噪声遮蔽、卧室温度与空气源的测量与改法。
+    tags: [environment, air-quality, noise, temperature]
+  source_evidence:
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: F01 Allen 2016 EHP；F02 Satish 2012 EHP；F03 Okamoto-Mizuno 2012；C04 WHO 2018 噪声；F04 EPA；A10 WHO 2020
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 物理环境层；与 sleep-window（卧室环境）和 deep-work-four-hours（办公环境）互引
+- capability_id: cap.energy-management.shift-work
+  revision: 1
+  status: active
+  slug: shift-work
+  title: 轮班与夜班：分段睡、避光通勤、策略性小睡
+  importance: high
+  importance_rationale: 轮班人群刚需、独立场景；有 2026 AASM 指南与 NIOSH 资料；与常规作息卡边界清楚。
+  one_liner: 按 AASM 2026 条件性建议：夜班前小睡＋咖啡因、夜班亮光、下班戴墨镜避光、固定主睡眠段并遮光；顺时针轮转优于逆时针；莫达非尼/褪黑素等由医生评估。
+  intents:
+  - 上夜班怎么睡、倒班倒不过来
+  - 夜班后睡不着、总缓不过来
+  - 夜班能不能喝咖啡、能不能吃夜宵
+  - 轮班会不会影响月经或怀孕
+  keywords: [轮班, 夜班, 倒班, 倒时差, shift work, 值班]
+  also_read: [sleep-window, circadian-anchor, power-nap, screening-triage, environment-fit]
+  card: cards/shift-work.md
+  frontmatter:
+    description: 用户说“上夜班怎么睡/倒班倒不过来/夜班后睡不着/夜班能不能喝咖啡/轮班影响月经吗”时调用；给锚睡眠、避光通勤、小睡与咖啡因时点、轮转方向与就医/用药边界。
+    tags: [shift-work, night-shift, circadian]
+  source_evidence:
+  - source_id: src-gap-guidelines
+    version_id: gapsrc-2026-12
+    location: A07 AASM 2026 轮班工作障碍指南；C02/C03/C05 CDC/NIOSH 轮班与长工时；A01/A02 失眠
+  promotion:
+    destination: router
+    gate: {independent_intent: true, independent_contract: true, independent_run: true, independent_reuse: true, independent_eval: true}
+    notes: 轮班场景独立卡；常规作息问题仍走 sleep-window/circadian-anchor

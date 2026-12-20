@@ -90,6 +90,12 @@
 - 庞与洛尔都反对"靠灵感"与"靠熬夜"；若你唯一能深度工作的时间是深夜，先修睡眠相位，而不是浪漫化熬夜。
 - 早起不是目的：固定起床＋睡够是前置条件；属于你的"头 4 小时"从起床后算起，不必与别人的 5 点比较。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **环境偷走专注**：受控实验显示 CO₂ 从 600 升到 1000 ppm 即出现决策测试 9 项中 6 项下降、2500 ppm 大幅下降（F02，22 人）；高通风＋低 VOC 办公条件认知分数更高（F01，24 人×6 天）。会议室发闷时先开窗/换气，见 environment-fit。
+- **噪声**：WHO 2018 环境噪声指南（C04）——噪声干扰睡眠与认知；开放办公室可用降噪耳机/耳塞。
+- **先排除病**：ESS >10（B04）或打鼾憋醒（STOP-BANG ≥3，B01）→ 先按 screening-triage 就医，不要把嗜睡当“懒”。
+
 ## 相关能力
 
 [chrono-schedule.md](chrono-schedule.md)、[ultradian-blocks.md](ultradian-blocks.md)、[walk-and-breakthrough.md](walk-and-breakthrough.md)、[ritual-design.md](ritual-design.md)

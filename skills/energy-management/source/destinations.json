@@ -4,6 +4,9 @@
     "cap.energy-management.energy-audit": {
       "served_by": "energy-management"
     },
+    "cap.energy-management.screening-triage": {
+      "served_by": "energy-management"
+    },
     "cap.energy-management.circadian-anchor": {
       "served_by": "energy-management"
     },
@@ -28,6 +31,9 @@
     "cap.energy-management.power-nap": {
       "served_by": "energy-management"
     },
+    "cap.energy-management.environment-fit": {
+      "served_by": "energy-management"
+    },
     "cap.energy-management.stress-circuit-breaker": {
       "served_by": "energy-management"
     },
@@ -35,6 +41,9 @@
       "served_by": "energy-management"
     },
     "cap.energy-management.deep-play-vacation": {
+      "served_by": "energy-management"
+    },
+    "cap.energy-management.shift-work": {
       "served_by": "energy-management"
     }
   }

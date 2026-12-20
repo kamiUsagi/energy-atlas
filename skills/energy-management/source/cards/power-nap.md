@@ -86,6 +86,12 @@
 - 小睡不是睡眠债的偿还方式——连续熬夜后靠午睡顶班是危险的（驾驶、操作机械、手术尤其）。
 - 1 小时午睡的认知收益来自小样本实验，不等于"和 8 小时夜睡一样"，更不能替代夜间睡眠。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **日间过度思睡先筛查**：ESS >10（B04）提示先查睡眠不足、睡眠呼吸暂停（STOP-BANG，B01）或药物，而不是多睡午觉。
+- **轮班前小睡**：AASM 2026 轮班指南（A07）对夜班前小睡给出条件性建议（very low certainty），并提醒醒后有睡眠惰性，开车前要留缓冲，见 shift-work。
+- **慢性失眠**：失眠症患者不午睡；CBT-I 是慢性失眠的一线（A01/A02）。
+
 ## 相关能力
 
 [sleep-window.md](sleep-window.md)、[chrono-schedule.md](chrono-schedule.md)、[ultradian-blocks.md](ultradian-blocks.md)、[circadian-anchor.md](circadian-anchor.md)

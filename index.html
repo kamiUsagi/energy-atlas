@@ -183,6 +183,46 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .quiz-result li b{color:var(--accent);font-weight:600}
 .quiz-result .dis{margin-top:12px;font-size:11px;color:var(--faint);line-height:1.7}
 
+/* ---------- screening scales ---------- */
+.screen-layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border:1px solid var(--line);background:rgba(255,255,255,.24)}
+.screen-main{min-width:0}
+.sc-block{border-bottom:1px solid var(--line);padding:20px 28px 16px}
+.sc-block:last-child{border-bottom:0}
+.sc-h{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+.sc-h b{font-family:var(--serif);font-size:19px;font-weight:700}
+.sc-h span{font-size:12px;color:var(--muted)}
+.sc-chip{font-family:var(--mono);font-style:normal;font-size:11px;letter-spacing:.04em;color:var(--accent);border:1px solid currentColor;border-radius:999px;padding:1px 8px;margin-left:6px;white-space:nowrap}
+.flag-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.flag{display:flex;gap:9px;align-items:flex-start;border:1px solid var(--line);padding:9px 11px;font-size:12.5px;line-height:1.6;color:var(--ink2);cursor:pointer;background:rgba(255,255,255,.2)}
+.flag input{margin-top:4px;accent-color:var(--accent);flex:none}
+.flag:has(input:checked){border-color:var(--accent);background:rgba(181,70,42,.07);color:var(--ink)}
+.opts.two{grid-template-columns:repeat(2,1fr)}
+.sc-block .q{padding:11px 0 10px}
+.sc-block .q .qt{font-size:13.5px;margin-bottom:7px}
+.psqi-top{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:6px 0 12px}
+.psqi-top label{font-size:11.5px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+.psqi-top input{font:inherit;font-size:13px;padding:6px 8px;border:1px solid var(--line);background:rgba(255,255,255,.55);color:var(--ink);border-radius:2px;width:100%;box-sizing:border-box}
+.psqi-sub{font-size:11.5px;color:var(--faint);margin:10px 0 2px;letter-spacing:.02em}
+.screen-side{border-left:1px solid var(--line);padding:22px 24px 18px;background:var(--paper2);position:sticky;top:0;align-self:start}
+.tr-scores{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 12px}
+.tr-scores span{font-family:var(--mono);font-size:10px;letter-spacing:.02em;color:var(--muted);border:1px solid var(--line);padding:3px 7px;background:rgba(255,255,255,.4);white-space:nowrap}
+.tr-scores b{color:var(--ink);font-weight:600}
+.tr-list{list-style:none;margin:0;padding:0}
+.tr-item{border-top:1px solid var(--line);padding:11px 0 10px}
+.tr-tag{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:.08em;padding:2px 7px;border-radius:999px;margin-bottom:5px}
+.tr-item.urgent .tr-tag{background:var(--accent);color:#fff}
+.tr-item.see .tr-tag{background:var(--ink);color:var(--paper)}
+.tr-item.card .tr-tag{background:transparent;color:var(--jade);border:1px solid var(--jade)}
+.tr-item.ok .tr-tag{background:transparent;color:var(--muted);border:1px solid var(--line)}
+.tr-item p{margin:0;font-size:12.5px;line-height:1.7;color:var(--ink2)}
+.tr-item .tr-src{font-family:var(--mono);font-size:9.5px;color:var(--faint);margin-top:4px;display:block}
+.tr-act{margin-top:6px;display:flex;flex-wrap:wrap;gap:6px}
+.tbtn{border:1px solid var(--accent);color:var(--accent);background:transparent;font-size:11.5px;padding:4px 9px;border-radius:2px}
+.tbtn:hover{background:var(--accent);color:#fff}
+.tr-empty{font-size:13px;color:var(--ink2);line-height:1.8;margin:8px 0 0}
+.tr-reset{margin-top:12px;border:0;background:none;padding:0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-decoration:underline}
+.screen-src{margin-top:18px;font-size:11.5px;color:var(--faint);line-height:1.7}
+.triage-dis{font-size:11px;color:var(--faint);line-height:1.7;margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
 /* ---------- protocols ---------- */
 .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--ink)}
@@ -266,7 +306,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   .topnav a{font-size:12px;color:var(--ink2);padding:5px 10px;border:1px solid var(--line);border-radius:999px}
   .topnav a.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
   .hero{min-height:auto;padding-top:70px}
-  .graph-layout,.audit-layout{grid-template-columns:1fr}
+  .graph-layout,.audit-layout,.screen-layout{grid-template-columns:1fr}
+  .screen-side{border-left:0;border-top:1px solid var(--line);position:static}
   .node-panel{border-left:0;border-top:1px solid var(--line);min-height:0}
   .audit-side{border-left:0;border-top:1px solid var(--line);position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 24px;align-items:start}
   .audit-side .as-k,.audit-side .quiz-result{grid-column:1 / -1}
@@ -292,6 +333,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   .debate{grid-template-columns:1fr}
   .audit-side{display:block}
   .opts{grid-template-columns:repeat(2,1fr)}
+  .flag-grid,.psqi-top{grid-template-columns:1fr 1fr}
+  .sc-block{padding:16px 14px 12px}
   #timeline{padding:16px 12px 4px}
   .hero-stats div{flex-basis:44%}
   .hero-stats div:nth-child(even){border-right:0}
@@ -310,15 +353,16 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <a href="#day"><em>02</em>一天的地图</a>
     <a href="#graph"><em>03</em>知识图谱</a>
     <a href="#audit"><em>04</em>两分钟自测</a>
-    <a href="#protocols"><em>05</em>12 张能力卡</a>
-    <a href="#debate"><em>06</em>分歧与证据</a>
-    <a href="#start"><em>07</em>14 天起步</a>
-    <a href="#sources"><em>08</em>书与引用</a>
+    <a href="#screen"><em>05</em>量表分流</a>
+    <a href="#protocols"><em>06</em>15 张能力卡</a>
+    <a href="#debate"><em>07</em>分歧与证据</a>
+    <a href="#start"><em>08</em>14 天起步</a>
+    <a href="#sources"><em>09</em>书与引用</a>
   </nav>
-  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br><span style="color:var(--faint)">证据审查版 · 无出处内容已剔除</span></div>
+  <div class="rail-foot"><b>SOURCES</b>《精力管理》洛尔 &amp; 施瓦茨 2003<br>《科学休息》庞 2016<br>《昼夜节律的密码》潘达 2018<br>指南 · 量表（2026-12 补充）<br><span style="color:var(--faint)">证据审查版 · 无出处内容已剔除</span></div>
 </aside>
 <nav class="topnav" id="topnav">
-  <a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#audit">自测</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
+  <a href="#model">五层模型</a><a href="#day">一天地图</a><a href="#graph">知识图谱</a><a href="#audit">自测</a><a href="#screen">量表</a><a href="#protocols">能力卡</a><a href="#debate">分歧证据</a><a href="#start">14天</a><a href="#sources">书</a>
 </nav>
 
 <main>
@@ -340,7 +384,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       <span><i class="dot" style="background:var(--lo)"></i>《精力管理》洛尔 &amp; 施瓦茨</span>
       <span><i class="dot" style="background:var(--pa)"></i>《科学休息》庞</span>
     </div>
-    <div class="scrollhint">向下 ↓ 五层模型 · 24 小时地图 · 37 个概念 · 自测 · 12 张能力卡</div>
+    <div class="scrollhint">向下 ↓ 五层模型 · 24 小时地图 · 42 个概念 · 自测 · 量表分流 · 15 张能力卡</div>
   </div>
 </header>
 
@@ -486,7 +530,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     <div class="sec-head">
       <div class="sec-num">03</div>
       <div>
-        <span class="kicker">THE ATLAS · 37 CONCEPTS</span>
+        <span class="kicker">THE ATLAS · 42 CONCEPTS</span>
         <h2>知识图谱：概念之间怎么连</h2>
         <p>点一个节点看它的定义、出处与相应能力卡；拖拽可移动节点；按书或按层筛选。颜色代表主要来源，连线不代表因果，只代表“读它时最好一起读”。</p>
       </div>
@@ -524,15 +568,37 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 05 PROTOCOLS ================= -->
-<section class="sec" id="protocols">
+<!-- ================= 05 SCREEN ================= -->
+<section class="sec" id="screen">
   <div class="wrap">
     <div class="sec-head">
       <div class="sec-num">05</div>
       <div>
-        <span class="kicker">THE PROTOCOLS · 12 CAPABILITY CARDS</span>
-        <h2>12 张能力卡：按场景取用</h2>
-        <p>每张卡都是一段可以直接照做的流程，标注证据强度与原文页码。展开看“什么时候用 / 怎么做 / 边界”。完整版能力卡已随技能包装进 <code>energy-management</code>。</p>
+        <span class="kicker">THE SCALES · SCREENING &amp; TRIAGE</span>
+        <h2>量表分流：先量一量，再选哪张卡</h2>
+        <p>红旗清单＋ 6 个验证过的筛查工具（STOP-BANG、ESS、PHQ-9、GAD-7、PSQI、MCTQ）：先判断该去医院还是该改行为，再落到对应的能力卡。全部是筛查，不是诊断；计算只在你的浏览器里完成，不上传。</p>
+      </div>
+    </div>
+    <div class="screen-layout">
+      <div class="screen-main" id="screenMain"></div>
+      <aside class="screen-side">
+        <div class="as-k">YOUR TRIAGE · 分流结果</div>
+        <div id="triageResult"></div>
+      </aside>
+    </div>
+    <div class="screen-src">量表与界值来源：STOP-BANG（Chung）；PSQI（Buysse 1989，匹兹堡大学官方评分表）；ESS（Johns）；PHQ-9 / GAD-7；MCTQ（Roenneberg）；红旗与处置参照 ACP 2016、AASM 2015–2026 指南。原始 PDF 与指南全文见 <code>gap-sources/</code>（索引 <code>gap-sources/INDEX.md</code>）。</div>
+  </div>
+</section>
+
+<!-- ================= 06 PROTOCOLS ================= -->
+<section class="sec" id="protocols">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-num">06</div>
+      <div>
+        <span class="kicker">THE PROTOCOLS · 15 CAPABILITY CARDS</span>
+        <h2>15 张能力卡：按场景取用</h2>
+        <p>每张卡都是一段可以直接照做的流程，标注证据强度与出处（三书页码或外部指南/研究编号）。展开看“什么时候用 / 怎么做 / 边界”。第 13–15 张来自补充指南与量表：量表分流、环境、轮班；完整版已随技能包装进 <code>energy-management</code>。</p>
       </div>
     </div>
     <div class="pfilters" id="pfilters"></div>
@@ -540,11 +606,11 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 06 DEBATE ================= -->
+<!-- ================= 07 DEBATE ================= -->
 <section class="sec" id="debate">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">06</div>
+      <div class="sec-num">07</div>
       <div>
         <span class="kicker">THE DISAGREEMENTS · EVIDENCE TIERS</span>
         <h2>五处分歧，与一张证据地图</h2>
@@ -618,11 +684,11 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     </div>
 </section>
 
-<!-- ================= 07 START ================= -->
+<!-- ================= 08 START ================= -->
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">07</div>
+      <div class="sec-num">08</div>
       <div>
         <span class="kicker">THE FIRST 14 DAYS</span>
         <h2>14 天起步：一次只改一件事</h2>
@@ -665,15 +731,15 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 08 SOURCES ================= -->
+<!-- ================= 09 SOURCES ================= -->
 <section class="sec" id="sources">
   <div class="wrap">
     <div class="sec-head">
-      <div class="sec-num">08</div>
+      <div class="sec-num">09</div>
       <div>
         <span class="kicker">THE BOOKS · HOW THIS WAS MADE</span>
         <h2>三本书，与引用说明</h2>
-        <p>本图库与同名的 <code>energy-management</code> 技能包，由三本书（另取用一本手册里的一张自评记录表）全文蒸馏，并做了一轮证据审查：无出处、仅属个案或与更强证据冲突的内容已剔除，最终合成为 12 张能力卡、37 个图谱概念。所有页码为各书 PDF 页码；主要文献与“已剔除清单”见仓库的 <code>skills/energy-management/source/book/overview.md</code>。</p>
+        <p>本图库与同名的 <code>energy-management</code> 技能包，由三本书（另取用一本手册里的一张自评记录表）全文蒸馏，并做了一轮证据审查：无出处、仅属个案或与更强证据冲突的内容已剔除，最终合成为 12 张能力卡与 37 个图谱概念；另补入 3 张来自外部指南与量表的能力卡（量表分流、环境、轮班，原始资料存于 <code>gap-sources/</code>），合计 15 张卡、42 个图谱概念。所有页码为各书 PDF 页码；主要文献与“已剔除清单”见仓库的 <code>skills/energy-management/source/book/overview.md</code>。</p>
       </div>
     </div>
     <div class="books">
@@ -700,10 +766,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       </div>
       </div>
     <div class="method">
-      <b>方法与局限说明：</b>本页是三本书的合成品（另取用一本手册的自评记录表），不是其中任何一本的摘要。五层模型、12 张能力卡与 24 小时地图是本图库的二次组织；无出处、仅属个案或与更强证据冲突的内容已剔除，清单与主要文献见仓库 overview。每条保留下来的数字与引语均可按标注的 PDF 页码核对（《昼夜节律的密码》底本为扫描件，经 OCR 识别，个别字词已按上下文校顺）。证据分级是本页编者的判断，不是原书作者的声明。<br><br>
+      <b>方法与局限说明：</b>本页是三本书的合成品（另取用一本手册的自评记录表），不是其中任何一本的摘要。五层模型、15 张能力卡与 24 小时地图是本图库的二次组织；无出处、仅属个案或与更强证据冲突的内容已剔除，清单与主要文献见仓库 overview。每条保留下来的数字与引语均可按标注的 PDF 页码核对（《昼夜节律的密码》底本为扫描件，经 OCR 识别，个别字词已按上下文校顺）。证据分级是本页编者的判断，不是原书作者的声明。<br><br>
       <b>免责声明：</b>本页不构成医疗建议。持续失眠、打鼾憋醒、体重异常变化、情绪低落或自伤念头、进食障碍、孕哺期、1 型糖尿病或使用胰岛素/降糖药者，请先咨询医生或专业人员；本页的断食、运动中高强度间歇、褪黑素等内容对这些人群不适用。若你正在被霸凌、家暴或持续性羞辱，那不是“情绪管理”问题——请寻求外部支持。
     </div>
-    <footer><span>精力图库 ENERGY ATLAS · 由三本书蒸馏，经证据审查，为日常使用而编</span><span>SKILL：energy-management · 12 CAPABILITY CARDS · 37 CONCEPTS</span></footer>
+    <footer><span>精力图库 ENERGY ATLAS · 由三本书蒸馏，经证据审查，为日常使用而编</span><span>SKILL：energy-management · 15 CAPABILITY CARDS · 42 CONCEPTS</span></footer>
   </div>
 </section>
 </main>
@@ -922,6 +988,11 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'sleep-window', label: '睡眠窗口', l: 1, b: 'pd', d: '成人卧床 8 小时、实睡 7–9 小时（AASM/SRS 共识）；固定起床比固定入睡更可控。', s: '节 P85–89', cap: 'sleep-window' },
     { id: 'key4h', label: '关键 4 小时', l: 1, b: 'pd', d: '入睡后的前 4 小时（约 22:00–02:00）睡眠质量最高，慢波与修复最集中。', s: '节 P85', cap: 'sleep-window' },
 
+    { id: 'env-co2', label: '通风与 CO₂', l: 1, b: 'ev', d: '会议室 CO₂ >1000 ppm 时决策测试 6/9 项下降（2500 ppm 更差）；高通风+低 VOC 办公条件认知分数更高。', s: 'F01/F02', cap: 'environment-fit' },
+    { id: 'env-noise', label: '环境噪声', l: 1, b: 'ev', d: '噪声干扰睡眠与专注；卧室尽量安静，做不到就耳塞+白噪音遮蔽。', s: 'C04；F03', cap: 'environment-fit' },
+    { id: 'env-temp', label: '卧室温度', l: 1, b: 'ev', d: '热或冷都增加觉醒、减少慢波与 REM；卧室偏凉（约 ≤21°C）、被褥分层可调。', s: 'F03', cap: 'environment-fit' },
+    { id: 'shift-work', label: '轮班与夜班', l: 1, b: 'ev', d: 'AASM 2026：夜班前小睡、夜班咖啡因+亮光、固定日间睡眠、避光通勤；全部为条件性建议。', s: 'A07', cap: 'shift-work' },
+
     // L2 节律
     { id: 'brac', label: '专注块（经验规则）', l: 2, b: 'lo', d: '把工作切成 60–120 分钟一段，段间离开任务休 5–15 分钟。这是常用工作法，不是生理定律；BRAC 仅为假说，证据有限。', s: '洛 P45–49, P84', cap: 'ultradian-blocks' },
     { id: 'microbreak', label: '微休息', l: 2, b: 'lo', d: '5–15 分钟离开工位真正换频道；刷手机不是休息；会议 90+15。', s: '洛 P49, P84；萌 P124–126', cap: 'ultradian-blocks' },
@@ -954,8 +1025,9 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'one-thing', label: '一次一项', l: 5, b: 'lo', d: '以 4/8/12 周为检查点，一次只锁定一个改变，起点小到几乎不可能失败。', s: '洛 P188–191', cap: 'ritual-design' },
     { id: 'if-then', label: '如果…就…', l: 5, b: 'lo', d: '为特定情境预设正面行为，替代“我不…”式誓言。', s: '洛 P190', cap: 'ritual-design' },
     { id: 'daily-check', label: '每日自查表', l: 5, b: 'lo', d: '每天 5 分制记录完成度，只记录不批判；失败查因不惩罚。', s: '洛 P192', cap: 'ritual-design' },
+    { id: 'screening', label: '量表分流', l: 5, b: 'ev', d: 'STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ 先筛查（不是诊断）：该就医就就医，其余落到对应能力卡。', s: 'A01–A07；B01–B06', cap: 'screening-triage' },
     { id: 'time-quadrant', label: '可控 × 精力排程', l: 5, b: 'zh', d: '实践框架（非量表）：可控 × 精力高低——高点做要事，低点做轻活。', s: '萌 P225–226（记录框架）', cap: 'chrono-schedule' },
-    { id: 'energy-audit', label: '精力审计', l: 5, b: 'lo', d: '波点图＋四源自评＋亲近者他评，三张表交叉纠偏，只修最低一项。', s: '洛 P27, P199–207；记录法：萌 P38–40', cap: 'energy-audit' }
+    { id: 'energy-audit', label: '精力审计', l: 5, b: 'lo', d: '波点图＋三源自评＋亲近者他评，三张表交叉纠偏，只修最低一项。', s: '洛 P27, P199–207；记录法：萌 P38–40', cap: 'energy-audit' }
   ];
   var EDGES = [
     ['circadian', 'scn'], ['circadian', 'entrain'], ['entrain', 'morning-light'], ['entrain', 'evening-light'],
@@ -971,14 +1043,17 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     ['one-thing', 'if-then'], ['ritual', 'daily-check'], ['if-then', 'daily-check'], ['one-thing', 'supercomp'],
     ['ritual', 'energy-audit'], ['time-quadrant', 'peak-point'], ['time-quadrant', 'wave-chart'], ['wave-chart', 'energy-audit'],
     ['peak-point', 'power-nap'], ['detachment', 'short-vacation'], ['time-quadrant', 'morning-ritual'], ['energy-audit', 'four-sources'],
-    ['energy-audit', 'ritual'], ['sleep-window', 'four-hours'], ['morning-light', 'physical']
+    ['energy-audit', 'ritual'], ['sleep-window', 'four-hours'], ['morning-light', 'physical'],
+    ['env-co2', 'four-hours'], ['env-co2', 'brac'], ['env-noise', 'sleep-window'], ['env-temp', 'sleep-window'],
+    ['env-temp', 'physical'], ['shift-work', 'sleep-window'], ['shift-work', 'circadian'], ['shift-work', 'power-nap'],
+    ['screening', 'sleep-window'], ['screening', 'energy-audit'], ['screening', 'circuit-breaker']
   ];
 
   var svg = document.getElementById('graphSvg');
   var panel = document.getElementById('nodePanel');
   var SVG_NS = 'http://www.w3.org/2000/svg';
   var W = 1000, H = 640;
-  var BOOKS = { pd: { n: '潘达《昼夜节律的密码》', c: C.pd }, lo: { n: '洛尔《精力管理》', c: C.lo }, zh: { n: '手册（仅自评记录表）', c: C.zh }, pa: { n: '庞《科学休息》', c: C.pa }, all: { n: '综合', c: C.ink } };
+  var BOOKS = { pd: { n: '潘达《昼夜节律的密码》', c: C.pd }, lo: { n: '洛尔《精力管理》', c: C.lo }, zh: { n: '手册（仅自评记录表）', c: C.zh }, pa: { n: '庞《科学休息》', c: C.pa }, ev: { n: '指南 · 量表（补充证据）', c: '#5d6470' }, all: { n: '综合', c: C.ink } };
   var LAYERS = { 1: '01 时钟层 · 何时做', 2: '02 节律层 · 做多久休多久', 3: '03 燃料层 · 哪里漏电', 4: '04 恢复层 · 怎么恢复', 5: '05 系统层 · 怎么坚持' };
   var cluster = { 1: [500, 110], 2: [800, 270], 3: [650, 520], 4: [320, 520], 5: [170, 250] };
 
@@ -1138,7 +1213,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   function rebuildFilters() {
     var fb = document.getElementById('filterBook');
     fb.innerHTML = '<span>按书</span>';
-    [['all', '全部', C.ink], ['pd', '潘达 · 昼夜节律', C.pd], ['lo', '洛尔 · 精力管理', C.lo], ['zh', '手册 · 仅自评表', C.zh], ['pa', '庞 · 科学休息', C.pa]].forEach(function (x) {
+    [['all', '全部', C.ink], ['pd', '潘达 · 昼夜节律', C.pd], ['lo', '洛尔 · 精力管理', C.lo], ['zh', '手册 · 仅自评表', C.zh], ['pa', '庞 · 科学休息', C.pa], ['ev', '指南 · 量表', '#5d6470']].forEach(function (x) {
       var b = document.createElement('button');
       b.className = 'pill' + (fBook === x[0] ? ' on' : '');
       b.dataset.book = x[0];
@@ -1352,10 +1427,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   var PROTOS = [
     {
       slug: 'energy-audit', num: '01', layer: 'fuel', books: ['lo'], ev: 'm', evn: '中',
-      title: '精力审计：7 天波点图与四源自评',
-      one: '连记 7 天每小时 0–10 分的精力曲线（自评记录，非量表），再做体能/情感/思维/意志四源自评与亲近者他评，只修最低的一项。',
+      title: '精力审计：7 天波点图与三源自评',
+      one: '连记 7 天每小时 0–10 分的精力曲线（自评记录，非量表），再做体能/情感/思维三源自评与亲近者他评，只修最低的一项。',
       why: '“总累但说不清是睡、吃、情绪还是没动力”——先测再改。自评容易偏高，他评用来纠偏。',
-      steps: ['建 24 小时表，每小时给精力打 0–10 分（以刚醒时的状态为基准），连记 7 天', '第 8 天对同一时点求均值，标出 1–3 个波峰与 3–5 个波谷', '做四源自评：体能（睡眠/饮食/饮水/运动）、情感（关系与情绪）、思维（专注/反刍）、意志（目标感）各 0–10 分', '请 1–3 位亲近的人各说 3 句“最近的你”，找自评与他评的最大落差', '只选最低的一项，写一条未来 7 天的最小行动，第 8 天复测'],
+      steps: ['建 24 小时表，每小时给精力打 0–10 分（以刚醒时的状态为基准），连记 7 天', '第 8 天对同一时点求均值，标出 1–3 个波峰与 3–5 个波谷', '做三源自评：体能（睡眠/饮食/饮水/运动）、情感（关系与情绪）、思维（专注/反刍）各 0–10 分', '请 1–3 位亲近的人各说 3 句“最近的你”，找自评与他评的最大落差', '只选最低的一项，写一条未来 7 天的最小行动，第 8 天复测'],
       warn: '自评与波点图没有信效度，不是心理测量或医学诊断。出差、倒班、经期前一周的曲线不作基线。持续低落 ≥2 周、打鼾憋醒、体重异常变化请先就医。',
       src: '洛 P27–28, P199–207；波点图记录法：萌 P38–40'
     },
@@ -1457,6 +1532,33 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       steps: ['盘点上次“周末结束仍累”时实际做了什么，逐项标四要素', '补短缺：加一项有挑战的活动，或留一段完全自主的时间，或选一项需专注的剥离活动', '设计 4–6 小时周末模块：户外/运动 1 项＋手工/学习 1 项＋真实相处 1 段＋独处放空 1 段', '养一项主动爱好：需投入注意力、能把你从工作里拉出来；每周固定时段，只记进步不设 KPI', '休假前告知“只处理 X 类事”、设自动回复；休中每天保留 30–60 分钟主动智力投入', '每 2–3 个月安排一次 2–4 天短假；回来第一天不排重要决策'],
       warn: '工作过量结构不改，再会休息也会反弹，需要与上级谈分工。抑郁时的兴趣丧失不是“缺爱好”，持续 ≥2 周应就医。名人“每 7 年休一年”等案例已剔除，不作参考。',
       src: '休 P120–132, P167–180'
+    },
+    {
+      slug: 'screening-triage', num: '13', layer: 'system', books: ['ev'], ev: 's', evn: '指南/量表',
+      title: '量表分流：先排除医学原因，再选哪张卡',
+      one: '先过红旗清单，再用 STOP-BANG、PSQI、ESS、PHQ-9、GAD-7、MCTQ 做筛查（不是诊断）：该就医的转就医，其余按得分落到 sleep-window、circadian-anchor、stress-circuit-breaker 或 shift-work。',
+      why: '“总累、睡不够、白天困、情绪低”可能不是习惯问题。先用验证过的工具把该看医生的分出来，再决定改什么。',
+      steps: ['红旗自查：任一命中（打鼾憋醒＋白天秒睡、体重下降/发热、胸痛心悸、神经症状、异常出血、情绪低落≥2周或自伤念头、慢性失眠≥3月、孕哺/慢病/服药）→ 先就医/求助', 'STOP-BANG 8 项：≥3 → 睡眠门诊/呼吸科评估 OSA；≥5 或 ESS >10 尽快', 'ESS：>10 提示日间过度思睡 → 先排查睡眠不足/OSA/药物/酒精，不疲劳驾驶', 'PHQ-9 / GAD-7：≥10 → 专业评估；PHQ-9 第 9 题 >0 → 立即求助', 'PSQI：>5 → sleep-window＋circadian-anchor；≥10 或持续 ≥3 月影响白天 → 慢性失眠，一线 CBT-I（A01/A02）', 'MCTQ：MSFsc 偏晚或社交时差 ≥1–2h → chrono-schedule 按波峰排程；全部阴性 → energy-audit 7 天波点图'],
+      warn: '所有量表都是筛查、不是诊断；界值多来自西方样本，不能自我贴标签。PHQ-9 第 9 题阳性必须当场给求助通道。自编 15 题与波点图不具信效度，不能对外称“量表”。',
+      src: 'A01–A07（ACP 2016；AASM 2015/2016/2017/2021/2026）；B01–B08（STOP-BANG/PSQI/ESS/PHQ-9/GAD-7/MCTQ/睡眠日记）'
+    },
+    {
+      slug: 'environment-fit', num: '14', layer: 'clock', books: ['ev'], ev: 'm', evn: '中等',
+      title: '环境：通风与 CO₂、噪声、温度',
+      one: '会议室/办公室 CO₂ >1000 ppm 就开窗换气（受控实验：600→1000 ppm 决策测试 6/9 项下降）；卧室偏凉（约 ≤21°C）、遮光、安静，噪声大用耳塞＋白噪音。',
+      why: '注意力与睡眠不只在脑子里，也在房间的空气、声音和温度里。这些是当天就能改的变量。',
+      steps: ['测：CO₂ 仪放办公桌/会议室（白天各记 3 次）；手机测噪声或试耳塞；卧室放温度计、湿度计', '通风：CO₂ >1000 ppm 开窗 5–10 分钟或调新风；会议室人多每小时换气；常 >1500 ppm 找行政谈新风/人数', '噪声：卧室夜间尽量安静；耳塞（降 20–30 dB）＋白噪音/风扇；关电器提示音', '温度：睡前 1–2 小时把卧室调到偏凉（约 18–21°C，以自己舒服为准）；热水澡后体温自然下降；被子分层', '空气源：做饭开抽油烟机、室内不吸烟、少香薰、潮湿除湿（<60% RH）、清霉', '复评 2 周：下午专注分、入睡分钟、夜醒次数'],
+      warn: 'CO₂ 研究样本小（22–24 人）、短期暴露，不能外推成“通风治病”。噪声与心血管证据主要来自交通噪声流行病学。温度个体差异大，孕婴/老人/慢病听医生的。持续头痛、咳嗽、气短 → 就医。',
+      src: 'F01 Allen 2016；F02 Satish 2012；F03 Okamoto-Mizuno 2012；C04 WHO 2018；F04 EPA'
+    },
+    {
+      slug: 'shift-work', num: '15', layer: 'clock', books: ['ev'], ev: 'm', evn: '条件性',
+      title: '轮班与夜班：分段睡、避光通勤、策略性小睡',
+      one: '按 AASM 2026 条件性建议：夜班前小睡、夜班中咖啡因与亮光、下班戴墨镜避光、固定主睡眠段并遮光；顺时针轮转优于逆时针；莫达非尼/褪黑素等由医生评估。',
+      why: '轮班逆着生物钟：别追求“完全倒过来”，先减少睡眠债、保住一个固定的核心睡眠段，再谈技巧。',
+      steps: ['红旗：打鼾憋醒/白天秒睡、开车险情、胸闷心悸、情绪低落 ≥2 周 → 先就医（screening-triage）', '定主睡眠段：每天固定 4–6 小时核心段（如 09:00–14:00），其余 20–90 分钟补；卧室遮光、耳塞、≤21°C', '夜班前：尽量睡 90–120 分钟或 20–30 分钟；醒后留 20–30 分钟清睡眠惰性再开车', '夜班中：前半夜亮光；咖啡因在班次前半段（距入睡 ≥6h）；吃小食不大餐；每 1–2 小时活动 5 分钟', '下班：墨镜＋避晨光；不再喝咖啡；回家直接睡', '轮转：优先顺时针；换班留过渡日；请主管按更稳定班次排（A07 / NIOSH）。药物只由医生评估'],
+      warn: 'AASM 2026 全部为条件性建议、证据确定性 low–very low；莫达非尼、褪黑素、雷美替胺、苏沃雷生等由医生决定，不自行用。孕妇、哺乳、癫痫、精神疾病、慢病、服抗凝/免疫抑制剂者先问医生。频繁轮换不要追求完全适应。',
+      src: 'A07 AASM 2026 轮班工作障碍指南；C02/C03/C05 CDC/NIOSH；A01/A02'
     }
   ];
   var PFL = { clock: '时钟', rhythm: '节律', fuel: '燃料', recover: '恢复', system: '系统' };
@@ -1519,6 +1621,324 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     el.style.background = 'rgba(181,70,42,.07)';
     setTimeout(function () { el.style.background = 'transparent'; }, 1400);
   }
+
+  /* =========================================================
+     SCREENING & TRIAGE — 量表分流
+  ========================================================= */
+  (function () {
+    var main = document.getElementById('screenMain');
+    var out = document.getElementById('triageResult');
+    if (!main || !out) return;
+
+    function blank() {
+      return {
+        flags: {},
+        stop: [null, null, null, null, null, null, null, null],
+        ess: [null, null, null, null, null, null, null, null],
+        phq: [null, null, null, null, null, null, null, null, null],
+        gad: [null, null, null, null, null, null, null],
+        psqi: { q1: '', q2: '', q3: '', q4: '', q5: [null, null, null, null, null, null, null, null, null, null], q6: null, q7: null, q8: null, q9: null },
+        mctq: { wb: '', ww: '', fb: '', fw: '' }
+      };
+    }
+    var st = blank();
+    var touched = false;
+
+    var FLAGS = [
+      '打鼾响＋家人目击呼吸暂停/憋醒，或白天开车/开会秒睡',
+      '非意愿体重下降、发热/盗汗、淋巴结肿大、持续疼痛',
+      '心悸、胸痛、气短、晕厥、下肢水肿',
+      '新发或加重的头痛、视物模糊、肢体无力/麻木、言语不清',
+      '月经量多、黑便/便血、脸色苍白',
+      '情绪低落/失去兴趣 ≥2 周、明显焦虑，或有自伤念头',
+      '失眠每周 ≥3 晚、持续 ≥3 个月，且影响白天功能',
+      '妊娠/产后/围绝经期、慢病控制不佳、正在服用可能影响睡眠的药物'
+    ];
+    var STOP = [
+      ['打鼾响', '比说话还响，或隔壁房间能听到'],
+      ['白天疲乏/嗜睡', '常感疲劳、疲倦或白天打瞌睡'],
+      ['目击呼吸暂停', '有人看到你睡眠中呼吸暂停或憋醒'],
+      ['高血压', '有高血压，或正在服降压药'],
+      ['BMI > 35', '体重指数超过 35 kg/m²'],
+      ['年龄 > 50 岁', ''],
+      ['颈围粗', '男 ≥43 cm / 女 ≥41 cm'],
+      ['男性', '']
+    ];
+    var ESS = [
+      '坐着阅读时', '看电视时', '在公共场所静坐（如剧院、会议室）', '连续乘车 1 小时以上（不含自己开车）',
+      '条件允许时下午躺下休息', '坐着与人谈话时', '午餐后安静坐着（未饮酒）', '开车遇堵车或停车等候几分钟时'
+    ];
+    var ESSOPT = ['从不', '很少', '有时', '很可能'];
+    var FREQ = ['完全不会', '好几天', '一半以上天数', '几乎每天'];
+    var FREQP = ['无', '<1 次/周', '1–2 次/周', '≥3 次/周'];
+    var PHQ = [
+      '做事时提不起劲或没有兴趣', '感到心情低落、沮丧或绝望', '入睡困难、睡不安稳或睡得过多',
+      '感觉疲倦或没有活力', '食欲不振或吃太多', '觉得自己很糟，或很失败，或让自己/家人失望',
+      '注意力不集中，例如阅读报纸或看电视时', '动作或说话缓慢到别人已经察觉；或烦躁、坐立不安、动来动去更胜于平常',
+      '有不如死掉或用某种方式伤害自己的念头'
+    ];
+    var GAD = [
+      '感觉紧张、焦虑或急切', '不能停止或控制担忧', '对各种各样的事情担忧过多', '很难放松下来',
+      '由于不安而无法静坐', '变得容易烦恼或急躁', '感到似乎将有可怕的事情发生而害怕'
+    ];
+    var PSQI_DIST = ['入睡困难（30 分钟内不能入睡）', '夜间易醒或早醒', '夜间去厕所', '呼吸不畅', '咳嗽或鼾声高', '感觉冷', '感觉热', '做噩梦', '疼痛不适', '其他原因（如噪音、灯亮）'];
+
+    function row(sc, i, label, opts, val) {
+      var h = '<div class="q"><div class="qt"><em>' + (typeof i === 'number' ? (i + 1) : i) + '</em><span>' + label + '</span></div><div class="opts' + (opts.length === 2 ? ' two' : '') + '">';
+      for (var k = 0; k < opts.length; k++) {
+        h += '<label><input type="radio" name="' + sc + '_' + i + '" data-sc="' + sc + '" data-i="' + i + '" value="' + k + '"' + (val === k ? ' checked' : '') + '><span>' + opts[k] + '</span></label>';
+      }
+      return h + '</div></div>';
+    }
+    function block(id, title, sub, body) {
+      return '<div class="sc-block" id="' + id + '"><div class="sc-h"><b>' + title + '</b><span>' + sub + '</span></div>' + body + '</div>';
+    }
+
+    function buildMain() {
+      var h = '';
+      h += block('scFlags', 'A · 红旗自查', '任一命中 → 先就医/求助，不留在技巧层',
+        '<div class="flag-grid">' + FLAGS.map(function (f, i) {
+          return '<label class="flag"><input type="checkbox" data-sc="flag" data-i="' + i + '"' + (st.flags[i] ? ' checked' : '') + '><span>' + f + '</span></label>';
+        }).join('') + '</div>');
+      h += block('scStop', 'B · STOP-BANG', '睡眠呼吸暂停风险 · 8 项是/否 <em class="sc-chip" id="chipStop">未填</em>',
+        STOP.map(function (s, i) { return row('stop', i, '<b>' + s[0] + '</b>' + (s[1] ? '　' + s[1] : ''), ['否', '是'], st.stop[i]); }).join(''));
+      h += block('scEss', 'C · ESS 嗜睡量表', '8 个情景 · 0–24 <em class="sc-chip" id="chipEss">未填</em>',
+        ESS.map(function (e, i) { return row('ess', i, e, ESSOPT, st.ess[i]); }).join(''));
+      h += block('scPhq', 'D · PHQ-9 抑郁筛查', '近 2 周 · 9 题 · 0–27 <em class="sc-chip" id="chipPhq">未填</em>',
+        PHQ.map(function (q, i) { return row('phq', i, q + (i === 8 ? '（第 9 题）' : ''), FREQ, st.phq[i]); }).join(''));
+      h += block('scGad', 'E · GAD-7 焦虑筛查', '近 2 周 · 7 题 · 0–21 <em class="sc-chip" id="chipGad">未填</em>',
+        GAD.map(function (q, i) { return row('gad', i, q, FREQ, st.gad[i]); }).join(''));
+
+      var p = st.psqi;
+      var pq = '<div class="psqi-top">' +
+        '<label>通常几点上床<input type="time" data-sc="psqi" data-i="q1" value="' + (p.q1 || '') + '"></label>' +
+        '<label>通常多久入睡（分钟）<input type="number" min="0" max="300" data-sc="psqi" data-i="q2" value="' + (p.q2 === '' ? '' : p.q2) + '"></label>' +
+        '<label>通常几点起床<input type="time" data-sc="psqi" data-i="q3" value="' + (p.q3 || '') + '"></label>' +
+        '<label>实际睡着（小时）<input type="number" step="0.5" min="0" max="16" data-sc="psqi" data-i="q4" value="' + (p.q4 === '' ? '' : p.q4) + '"></label>' +
+        '</div><div class="psqi-sub">过去一个月，因以下原因睡不好的频率（5a–5j）：</div>' +
+        PSQI_DIST.map(function (d, i) { return row('psqi5', i, d, FREQP, p.q5[i]); }).join('') +
+        '<div class="psqi-sub">其余 4 题：</div>' +
+        row('psqi', 'q6', '总体如何评价自己的睡眠质量？', ['很好', '较好', '较差', '很差'], p.q6) +
+        row('psqi', 'q7', '用药物（医生开的或自行购买的）帮助睡眠的频率？', FREQP, p.q7) +
+        row('psqi', 'q8', '白天常感到困倦、难以保持清醒（如开车、吃饭、社交）的频率？', FREQP, p.q8) +
+        row('psqi', 'q9', '做事时精力不足、提不起劲的频率？', FREQP, p.q9);
+      h += block('scPsqi', 'F · PSQI 睡眠质量', '近 1 个月 · 7 成分 · 0–21 <em class="sc-chip" id="chipPsqi">待填</em>', pq);
+
+      var m = st.mctq;
+      var mh = '<div class="psqi-top">' +
+        '<label>工作日入睡<input type="time" data-sc="mctq" data-i="wb" value="' + (m.wb || '') + '"></label>' +
+        '<label>工作日起床<input type="time" data-sc="mctq" data-i="ww" value="' + (m.ww || '') + '"></label>' +
+        '<label>自由日入睡<input type="time" data-sc="mctq" data-i="fb" value="' + (m.fb || '') + '"></label>' +
+        '<label>自由日起床<input type="time" data-sc="mctq" data-i="fw" value="' + (m.fw || '') + '"></label>' +
+        '</div><div class="psqi-sub">“自由日”＝不用闹钟、没有工作/上课安排的日子。MSFsc＝校正睡眠债后的自由日睡眠中点；社交时差＝MSF−MSW。</div>';
+      h += block('scMctq', 'G · MCTQ 时型（简版）', '时型与社交时差 <em class="sc-chip" id="chipMctq">待填</em>', mh);
+      main.innerHTML = h;
+    }
+
+    function onEdit(e) {
+      var t = e.target;
+      if (!t || !t.dataset || !t.dataset.sc) return;
+      var sc = t.dataset.sc, i = t.dataset.i;
+      touched = true;
+      if (sc === 'flag') { if (t.checked) st.flags[i] = 1; else delete st.flags[i]; }
+      else if (sc === 'stop' || sc === 'ess' || sc === 'phq' || sc === 'gad') { st[sc][+i] = +t.value; }
+      else if (sc === 'psqi5') { st.psqi.q5[+i] = +t.value; }
+      else if (sc === 'psqi') {
+        if (t.type === 'radio') st.psqi[i] = +t.value;
+        else if (i === 'q1' || i === 'q3') st.psqi[i] = t.value;
+        else st.psqi[i] = t.value === '' ? '' : +t.value;
+      }
+      else if (sc === 'mctq') { st.mctq[i] = t.value; }
+      render();
+    }
+
+    function sumAll(a) { var s = 0; for (var i = 0; i < a.length; i++) { if (a[i] == null) return null; s += a[i]; } return s; }
+    function filled(a) { var n = 0; for (var i = 0; i < a.length; i++) if (a[i] != null) n++; return n; }
+    function chipTxt(a, tot) { var n = filled(a), s = sumAll(a); if (!n) return '未填'; return s == null ? '已填 ' + n + '/' + tot : s + ' / ' + tot; }
+    function setChip(id, t) { var el = document.getElementById(id); if (el) el.textContent = t; }
+
+    function psqiScore() {
+      var q = st.psqi;
+      if (!q.q1 || !q.q3 || q.q2 === '' || q.q4 === '' || q.q6 == null || q.q7 == null || q.q8 == null || q.q9 == null) return null;
+      for (var j = 0; j < 9; j++) { if (q.q5[j] == null) return null; }
+      var q5 = q.q5.map(function (v) { return v == null ? 0 : v; });
+      var b = toMin(q.q1), w = toMin(q.q3), tib = w - b;
+      if (tib <= 0) tib += 1440;
+      tib = tib / 60;
+      var q4 = +q.q4;
+      if (!(tib > 0) || !(q4 > 0)) return null;
+      var C1 = +q.q6;
+      var lat = +q.q2;
+      var ls = lat <= 15 ? 0 : lat <= 30 ? 1 : lat <= 60 ? 2 : 3;
+      var s2 = ls + q5[0];
+      var C2 = s2 === 0 ? 0 : s2 <= 2 ? 1 : s2 <= 4 ? 2 : 3;
+      var C3 = q4 > 7 ? 0 : q4 > 6 ? 1 : q4 > 5 ? 2 : 3;
+      var eff = q4 / tib * 100;
+      var C4 = eff >= 85 ? 0 : eff >= 75 ? 1 : eff >= 65 ? 2 : 3;
+      var sd = 0;
+      for (var i = 1; i <= 9; i++) sd += q5[i];
+      var C5 = sd === 0 ? 0 : sd <= 9 ? 1 : sd <= 18 ? 2 : 3;
+      var C6 = +q.q7;
+      var ds = (+q.q8) + (+q.q9);
+      var C7 = ds === 0 ? 0 : ds <= 2 ? 1 : ds <= 4 ? 2 : 3;
+      return { c: [C1, C2, C3, C4, C5, C6, C7], total: C1 + C2 + C3 + C4 + C5 + C6 + C7, eff: Math.round(eff), tib: tib };
+    }
+
+    function mctqCalc() {
+      var m = st.mctq;
+      if (!m.fb || !m.fw) return null;
+      var sdF = toMin(m.fw) - toMin(m.fb);
+      if (sdF <= 0) sdF += 1440;
+      var msfRaw = (toMin(m.fb) + sdF / 2) % 1440;
+      var res = { sdF: sdF / 60, msf: msfRaw, msfsc: msfRaw, debt: null, sjl: null, msw: null };
+      if (m.wb && m.ww) {
+        var sdW = toMin(m.ww) - toMin(m.wb);
+        if (sdW <= 0) sdW += 1440;
+        var msw = (toMin(m.wb) + sdW / 2) % 1440;
+        res.msw = msw;
+        res.debt = sdF > sdW ? (sdF - sdW) / 60 : 0;
+        if (sdF > sdW) res.msfsc = (msfRaw - (sdF - sdW) / 2 + 1440) % 1440;
+        var sjl = res.msfsc - msw;
+        if (sjl > 720) sjl -= 1440;
+        if (sjl < -720) sjl += 1440;
+        res.sjl = sjl / 60;
+      }
+      return res;
+    }
+
+    function chronoLabel(min) {
+      var h = min / 60;
+      return h < 4 ? '偏早型' : h < 6 ? '中间型' : '偏晚型';
+    }
+
+    function render() {
+      var stop = sumAll(st.stop), ess = sumAll(st.ess), phq = sumAll(st.phq), gad = sumAll(st.gad);
+      var pq = psqiScore(), mq = mctqCalc();
+      setChip('chipStop', chipTxt(st.stop, 8));
+      setChip('chipEss', chipTxt(st.ess, 24));
+      setChip('chipPhq', chipTxt(st.phq, 27));
+      setChip('chipGad', chipTxt(st.gad, 21));
+      setChip('chipPsqi', pq == null ? '待填' : pq.total + ' / 21');
+      setChip('chipMctq', mq == null ? '待填' : fmt(mq.msfsc));
+
+      var items = [];
+      var flagIds = Object.keys(st.flags).map(Number);
+
+      if (flagIds.length) {
+        items.push({
+          lvl: 'urgent', tag: '红旗 · 先就医',
+          text: '命中 ' + flagIds.length + ' 项红旗（“' + FLAGS[flagIds[0]] + '”等）。先带着这些情况去看医生（全科 / 睡眠门诊 / 对应专科）；若是情绪危机或有自伤念头，立即联系心理援助热线或就近精神科/急诊。技巧清单先放下，不要自己硬扛。',
+          slugs: [['screening-triage', '分流规则']], src: '红旗清单（本包分流规则，参照 A11 与 NICE 评估思路）'
+        });
+      }
+      if (st.phq[8] != null && st.phq[8] > 0) {
+        items.push({
+          lvl: 'urgent', tag: '安全 · 立即求助',
+          text: 'PHQ-9 第 9 题 > 0：出现自伤念头时不要独处，立即联系心理援助热线或就近精神科 / 急诊，并告诉一个可信任的人。',
+          slugs: [], src: 'PHQ-9（B03a）第 9 题'
+        });
+      }
+      if (stop != null && stop >= 3) {
+        var lvl = stop >= 5 ? '高风险（5–8）' : '中风险（3–4）';
+        var t = 'STOP-BANG ' + stop + '/8，' + lvl + '。建议预约睡眠门诊 / 呼吸科评估阻塞性睡眠呼吸暂停（诊断靠多导睡眠监测，STOP-BANG 只是筛查）。';
+        if (stop >= 5 || (ess != null && ess > 10)) t += ' 尽快，不要拖；未评估前不要疲劳驾驶。';
+        items.push({ lvl: 'see', tag: '就医评估 · STOP-BANG', text: t, slugs: [['screening-triage', '分流规则']], src: 'STOP-BANG（B01，Chung）' });
+      }
+      if (ess != null && ess > 10) {
+        items.push({
+          lvl: 'see', tag: '先排查 · ESS',
+          text: 'ESS ' + ess + '/24（>10 提示日间过度思睡）。先查：睡眠不足、睡眠呼吸暂停（做 STOP-BANG）、药物 / 酒精；未评估前不要疲劳驾驶或操作机械，也不要靠加咖啡因硬顶。',
+          slugs: [['screening-triage', '分流规则'], ['power-nap', '小睡的边界']], src: 'ESS（B04，Johns）'
+        });
+      }
+      if (phq != null && phq >= 10) {
+        var sev = phq >= 20 ? '重度' : phq >= 15 ? '中重度' : '中度';
+        items.push({
+          lvl: 'see', tag: '专业评估 · PHQ-9',
+          text: 'PHQ-9 ' + phq + '/27（' + sev + '）。建议尽快找心理 / 精神科或全科医生评估；不要自己诊断，也不要靠“精力方法”硬扛。呼吸、正念只作辅助。',
+          slugs: [['stress-circuit-breaker', '情绪熔断（辅助）'], ['screening-triage', '分流规则']], src: 'PHQ-9（B03a）'
+        });
+      } else if (phq != null && phq >= 5) {
+        items.push({
+          lvl: 'card', tag: '自助 + 复测 · PHQ-9',
+          text: 'PHQ-9 ' + phq + '/27（轻度）。先把睡眠、运动、社交与饮酒稳住，2 周后复测；≥10 或持续变差 → 专业评估。',
+          slugs: [['sleep-window', '先把睡眠稳住'], ['walk-and-breakthrough', '白天走动']], src: 'PHQ-9（B03a）'
+        });
+      }
+      if (gad != null && gad >= 10) {
+        var gsev = gad >= 15 ? '重度' : '中度';
+        items.push({
+          lvl: 'see', tag: '专业评估 · GAD-7',
+          text: 'GAD-7 ' + gad + '/21（' + gsev + '）。建议找专业评估；减少咖啡因与酒精，把延长呼气的呼吸练习当辅助而不是治疗。',
+          slugs: [['stress-circuit-breaker', '情绪熔断（辅助）'], ['screening-triage', '分流规则']], src: 'GAD-7（B03b）'
+        });
+      } else if (gad != null && gad >= 5) {
+        items.push({
+          lvl: 'card', tag: '自助 + 复测 · GAD-7',
+          text: 'GAD-7 ' + gad + '/21（轻度）。先做延长呼气的呼吸练习（3 吸 6 呼 ×8 组）、减少咖啡因、保证睡眠；2 周后复测，≥10 → 专业评估。',
+          slugs: [['stress-circuit-breaker', '情绪熔断']], src: 'GAD-7（B03b）'
+        });
+      }
+      if (pq != null && pq.total > 5) {
+        var ps = 'PSQI ' + pq.total + '/21（>5 提示睡眠质量差；成分 C1–C7 = ' + pq.c.join('·') + '，睡眠效率约 ' + pq.eff + '%）。先做 sleep-window 的睡眠窗口与咖啡截止，加 circadian-anchor 固定起床与晨光；';
+        if (pq.total >= 10) ps += '分数偏高：若失眠每周 ≥3 晚、持续 ≥3 个月且影响白天，按 ACP 2016 / AASM 2021，一线是 CBT-I（不是先吃安眠药，褪黑素对慢性失眠为弱反对）。';
+        else ps += '2–4 周后复测；若无改善或影响白天 → 就医评估 CBT-I。';
+        items.push({ lvl: 'card', tag: '行为调整 · PSQI', text: ps, slugs: [['sleep-window', '睡眠窗口'], ['circadian-anchor', '固定起床与晨光']], src: 'PSQI（B02，Buysse 1989）；A01 / A02 / A03' });
+      }
+      if (mq != null) {
+        var cl = chronoLabel(mq.msfsc);
+        var late = mq.msfsc / 60 >= 6;
+        var sjlBig = mq.sjl != null && Math.abs(mq.sjl) >= 1.5;
+        if (late || sjlBig) {
+          var mt = 'MSFsc ' + fmt(mq.msfsc) + '（' + cl + '）';
+          if (mq.sjl != null) mt += '；社交时差 ' + (mq.sjl >= 0 ? '+' : '') + mq.sjl.toFixed(1) + ' h';
+          mt += '。用 chrono-schedule 把要事放进你的波峰；起床时间每周只往前提 15–30 分钟（circadian-anchor）；别硬套朝九晚五。';
+          items.push({ lvl: 'card', tag: '排程 · MCTQ', text: mt, slugs: [['chrono-schedule', '一日精力排程'], ['circadian-anchor', '晨光与固定起床']], src: 'MCTQ（B05a/b）；界值各研究略有差异' });
+        }
+      }
+      if (!items.length) {
+        var anyDone = stop != null || ess != null || phq != null || gad != null || pq != null || mq != null;
+        if (anyDone) {
+          items.push({ lvl: 'ok', tag: '未见异常 · 从审计开始', text: '已完成的项目未触及红旗或阈值。下一步：做 7 天波点图（energy-audit），按最低的那一层选能力卡；2–4 周后复测 PSQI / ESS。', slugs: [['energy-audit', '精力审计'], ['sleep-window', '睡眠窗口']], src: '分流规则' });
+        } else if (touched) {
+          items.push({ lvl: 'ok', tag: '已开始 · 请填完整张量表', text: '同一张量表的条目要全部填完才会计分（已填 ' + [['STOP-BANG', filled(st.stop), 8], ['ESS', filled(st.ess), 8], ['PHQ-9', filled(st.phq), 9], ['GAD-7', filled(st.gad), 7]].filter(function (x) { return x[1] > 0; }).map(function (x) { return x[0] + ' ' + x[1] + '/' + x[2]; }).join('，') + '）。不要只填几题就下结论。', slugs: [], src: '计分规则' });
+        } else {
+          items.push({ lvl: 'ok', tag: '开始', text: '先勾「红旗自查」（10 秒）；没有红旗，再从 STOP-BANG 或 PSQI 任选一个开始。每填完一张量表，这里会出现对应的建议与能力卡。', slugs: [], src: '' });
+        }
+      }
+
+      var chips = '<div class="tr-scores">' + [
+        ['STOP-BANG', stop == null ? '—' : stop + '/8'],
+        ['ESS', ess == null ? '—' : ess + '/24'],
+        ['PHQ-9', phq == null ? '—' : phq + '/27'],
+        ['GAD-7', gad == null ? '—' : gad + '/21'],
+        ['PSQI', pq == null ? '—' : pq.total + '/21'],
+        ['MSFsc', mq == null ? '—' : fmt(mq.msfsc)],
+        ['社交时差', (mq && mq.sjl != null) ? mq.sjl.toFixed(1) + 'h' : '—']
+      ].map(function (c) { return '<span>' + c[0] + ' <b>' + c[1] + '</b></span>'; }).join('') + '</div>';
+
+      var h = chips + '<ol class="tr-list">' + items.map(function (it) {
+        var btns = it.slugs.map(function (s) { return '<button class="tbtn" data-slug="' + s[0] + '">' + s[1] + ' →</button>'; }).join('');
+        return '<li class="tr-item ' + it.lvl + '"><span class="tr-tag">' + it.tag + '</span><p>' + it.text + '</p>' +
+          (it.src ? '<span class="tr-src">' + it.src + '</span>' : '') +
+          (btns ? '<div class="tr-act">' + btns + '</div>' : '') + '</li>';
+      }).join('') + '</ol>';
+      h += '<p class="triage-dis">筛查不是诊断：分数只说明“值得进一步评估”，不能替代医生。自编 15 题与波点图不是量表；这里用的是 STOP-BANG、PSQI、ESS、PHQ-9、GAD-7、MCTQ 的条目（中文措辞按常见译法整理，以官方原表为准；PDF 见 gap-sources/raw/）。</p><button class="tr-reset" id="trReset">清空重填</button>';
+      out.innerHTML = h;
+
+      var rs = document.getElementById('trReset');
+      if (rs) rs.onclick = function () { st = blank(); touched = false; buildMain(); render(); };
+    }
+
+    out.addEventListener('click', function (e) {
+      var b = e.target.closest('[data-slug]');
+      if (b) openProtocol(b.dataset.slug);
+    });
+    main.addEventListener('input', onEdit);
+    main.addEventListener('change', onEdit);
+    buildMain();
+    render();
+  })();
 
   /* =========================================================
      PLAN CHECKLIST

@@ -87,6 +87,11 @@
 - 休息不是偷懒的遮羞布，也不是必须"每天刚好好"的教条；产出不达标时先查任务安排与睡眠，而不是把休息砍掉。
 - 若休息时反复反刍工作、无法安静，转 stress-circuit-breaker；若午后困到无法工作、打鼾严重，转 sleep-window 并考虑就医。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **工间休息的机构证据**：CDC/NIOSH《Sleep and Work》（2012，C03）建议每 1–2 小时短暂休息优于少数长休、每天至少 10–11 小时连续离岗、避免过长班次；5×8 或 4×10 排班比 12 小时长班更耐受（C02/C03）。这些是机构/排班层面，个人能做的是“每 1–2 小时起身＋短暂休息”。
+- **轮班**：夜班间的休息与策略性小睡见 shift-work（A07）。
+
 ## 相关能力
 
 [chrono-schedule.md](chrono-schedule.md)、[power-nap.md](power-nap.md)、[ritual-design.md](ritual-design.md)、[walk-and-breakthrough.md](walk-and-breakthrough.md)

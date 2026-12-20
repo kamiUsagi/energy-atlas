@@ -91,6 +91,12 @@
 - 夜间户外步行注意安全与光线：夜间强光会抑制褪黑素，尽量在睡前 1–2 小时前结束。
 - 步行会议不适合绩效面谈、裁员、冲突调解等需要严肃安静与记录的场合；也不适合需要白板/屏幕的协作。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **身体活动指南**：WHO 2020（A10）——成人每周 150–300 分钟中等强度（或 75–150 分钟高强度），加每周 2 天力量训练；日常步行计入。
+- **环境**：选空气好的路线/公园；室内 CO₂ 与通风影响认知（F01/F02，见 environment-fit）；室内空气基础见 EPA（F04）。
+- **不是所有卡住都靠走**：焦虑性反刍越走越重时，转 stress-circuit-breaker。
+
 ## 相关能力
 
 [ultradian-blocks.md](ultradian-blocks.md)、[deep-work-four-hours.md](deep-work-four-hours.md)、[power-nap.md](power-nap.md)、[circadian-anchor.md](circadian-anchor.md)

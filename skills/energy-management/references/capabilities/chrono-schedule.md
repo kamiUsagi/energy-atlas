@@ -83,6 +83,12 @@
 - 不要把"高点耗电"理解成把 24 小时塞满；低谷同样要留白。
 - 四象限中的"可控"对带娃、照护、流水线岗位极低；需要家人协商与制度空间，不是个人效率问题。
 
+
+## 指南与证据（补充资料 · 2026-12）
+- **先测时型**：MCTQ（B05a/b）的自由日睡眠中点 MSFsc 决定“波峰”大致在哪；社交时差（MSF − MSW）≥1–2 小时时，先把起床时间稳定下来（circadian-anchor），再谈排程。
+- **轮班/夜班**：按 AASM 2026 轮班指南（A07）与 shift-work 卡，不按“朝九晚五”排。
+- **定位**：“可控 × 精力”是排程框架，不是量表；要量化请用波点图＋PSQI/ESS（B02/B04）。
+
 ## 相关能力
 
 [energy-audit.md](energy-audit.md)、[ultradian-blocks.md](ultradian-blocks.md)、[deep-work-four-hours.md](deep-work-four-hours.md)、[power-nap.md](power-nap.md)
