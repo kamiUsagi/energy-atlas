@@ -25,14 +25,14 @@
     "references\\capability-index.md": "9025b5ee22063c3576a7ba6bc9781e175cb90358e0c8f5a743781245bed70720",
     "references\\cheatsheet.md": "8d947f9fcbe0987b3411045ad45905d60ebdddc479690b68843056ea6f678055",
     "references\\glossary.md": "551be018c65172b91b4445b6140a7c7dc4540a03b6e248b81390de9a3650c3e2",
-    "references\\overview.md": "afe9913c76e05548aa8525aafee9215191d84b55d2fdc1132d29e554fef65358",
+    "references\\overview.md": "146b4f42d4fb554039984666fe178aed8780401813a453299daec8aef96f735b",
     "SKILL.md": "e58fb792bdab417ea9263fcd03102f852e6c7edc2062f243aac560e98409781f"
   },
   "note": "update/重编译前比对 published_hashes；检测到本地手改不得静默覆盖",
   "bundle_id": "bundle.energy-management",
   "bundle_sha256": "d9219b15bd4592cdcf636f5ab18cf4d1ac962dabad12dd2268304ed6fa2d162f",
   "variant": "single",
-  "run_id": "run-20261221-003607-010983",
+  "run_id": "run-20261225-134445-bd9fb1",
   "decision": {
     "schema_version": 1,
     "requested": "single",
