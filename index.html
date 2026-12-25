@@ -25,7 +25,6 @@ a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer}
 ::selection{background:rgba(181,70,42,.22)}
 
-/* ---------- rail ---------- */
 .rail{position:fixed;left:0;top:0;bottom:0;width:var(--rail);border-right:1px solid var(--line);background:rgba(243,238,227,.92);backdrop-filter:blur(6px);z-index:20;display:flex;flex-direction:column;padding:34px 26px 24px}
 .brand{display:flex;flex-direction:column;align-items:flex-start;gap:4px;border-bottom:1px solid var(--ink);padding-bottom:16px;white-space:nowrap}
 .brand b{font-family:var(--serif);font-size:22px;letter-spacing:.04em}
@@ -41,7 +40,6 @@ button{font-family:inherit;cursor:pointer}
 main{margin-left:var(--rail);position:relative;z-index:1}
 .wrap{max-width:1160px;margin:0 auto;padding:0 clamp(22px,4.5vw,64px)}
 
-/* ---------- hero ---------- */
 .hero{position:relative;min-height:94vh;display:flex;flex-direction:column;justify-content:center;padding:110px 0 60px;overflow:hidden}
 .hero::after{content:"";position:absolute;right:-180px;top:50%;width:680px;height:680px;transform:translateY(-50%);border-radius:50%;
   background:repeating-radial-gradient(circle at center,transparent 0 46px,rgba(27,25,22,.055) 46px 47px);opacity:.9;pointer-events:none;z-index:-1}
@@ -63,7 +61,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex:none}
 .scrollhint{margin-top:44px;font-family:var(--mono);font-size:11px;letter-spacing:.14em;color:var(--faint)}
 
-/* ---------- sections ---------- */
 .sec{padding:110px 0 40px;border-top:1px solid var(--ink);position:relative}
 .sec:first-of-type{border-top:0}
 .sec-head{display:grid;grid-template-columns:86px 1fr;gap:0 10px;align-items:start;margin-bottom:34px}
@@ -74,7 +71,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .note{font-size:12.5px;color:var(--muted);line-height:1.8}
 .note b{color:var(--ink2)}
 
-/* ---------- layers ---------- */
 .layers{border-top:1px solid var(--ink)}
 .layer{border-bottom:1px solid var(--line);display:grid;grid-template-columns:74px 1fr 230px;gap:10px 24px;padding:24px 4px 22px;cursor:pointer;transition:background .25s;position:relative}
 .layer:hover{background:rgba(27,25,22,.025)}
@@ -93,7 +89,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .layer-detail p b{font-weight:600;color:var(--ink)}
 .layer-detail p span{color:var(--muted);font-family:var(--mono);font-size:10.5px;letter-spacing:.04em}
 
-/* ---------- day timeline ---------- */
 .tl-controls{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;margin-bottom:20px}
 .pill{border:1px solid var(--line);background:transparent;color:var(--ink2);padding:7px 14px;font-size:12.5px;border-radius:999px;letter-spacing:.02em;transition:all .2s}
 .pill:hover{border-color:var(--ink);color:var(--ink)}
@@ -128,7 +123,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .day-detail .dd-side b{color:var(--ink2);font-weight:600}
 .day-detail .dd-side a{color:var(--accent);border-bottom:1px solid rgba(181,70,42,.35);cursor:pointer}
 
-/* ---------- graph ---------- */
 .gfilters{display:flex;flex-direction:column;gap:8px;margin-bottom:14px}
 .gfilters .row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
 .gfilters .row>span{font-family:var(--mono);font-size:10px;letter-spacing:.14em;color:var(--faint);width:44px}
@@ -156,7 +150,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .node-panel .np-cap{margin-top:auto;padding-top:14px;font-size:12px;color:var(--muted)}
 .node-panel .np-cap a{color:var(--accent);border-bottom:1px solid rgba(181,70,42,.3);cursor:pointer}
 
-/* ---------- audit ---------- */
 .audit-layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:0;border:1px solid var(--line);background:rgba(255,255,255,.24)}
 #quiz{padding:8px 28px 20px}
 .q{padding:16px 0 14px;border-bottom:1px solid var(--line2)}
@@ -183,7 +176,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .quiz-result li b{color:var(--accent);font-weight:600}
 .quiz-result .dis{margin-top:12px;font-size:11px;color:var(--faint);line-height:1.7}
 
-/* ---------- screening scales ---------- */
 .screen-layout{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:0;border:1px solid var(--line);background:rgba(255,255,255,.24)}
 .screen-main{min-width:0}
 .sc-block{border-bottom:1px solid var(--line);padding:20px 28px 16px}
@@ -221,7 +213,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .tr-empty{font-size:13px;color:var(--ink2);line-height:1.8;margin:8px 0 0}
 .tr-reset{margin-top:12px;border:0;background:none;padding:0;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--faint);text-decoration:underline}
 .triage-dis{font-size:11px;color:var(--faint);line-height:1.7;margin:12px 0 0;border-top:1px dashed var(--line);padding-top:10px}
-/* ---------- protocols ---------- */
 .pfilters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px}
 .protocol-grid{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--ink)}
 .proto{border-bottom:1px solid var(--line);padding:24px 0 20px}
@@ -243,7 +234,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .proto .pbody p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.75}
 .proto .pbody .src{font-family:var(--mono);font-size:10.5px;color:var(--muted);margin-top:8px}
 
-/* ---------- debate ---------- */
 .debates{border-top:1px solid var(--ink)}
 .debate{border-bottom:1px solid var(--line);display:grid;grid-template-columns:200px 1fr 1fr 1fr;gap:0 24px;padding:22px 0}
 .debate h4{margin:0;font-family:var(--serif);font-size:19px;line-height:1.4}
@@ -261,7 +251,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .tier li{padding:6px 0;border-bottom:1px solid var(--line2)}
 .tier li b{font-weight:600;color:var(--ink)}
 
-/* ---------- plan ---------- */
 .plan-top{display:flex;align-items:center;gap:16px;margin-bottom:22px}
 .progress{flex:1;height:4px;background:var(--paper3);position:relative;overflow:hidden}
 .progress i{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--accent);transition:width .4s}
@@ -278,7 +267,6 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .phase input:checked::after{content:"";position:absolute;left:4px;top:1px;width:5px;height:9px;border:solid var(--paper);border-width:0 1.5px 1.5px 0;transform:rotate(40deg)}
 .phase input:checked+span{color:var(--faint);text-decoration:line-through;text-decoration-color:rgba(27,25,22,.25)}
 
-/* ---------- sources ---------- */
 .books{display:grid;grid-template-columns:1fr 1fr;gap:0 40px;border-top:1px solid var(--ink)}
 .book{border-bottom:1px solid var(--line);padding:22px 0 18px}
 .book .bk{display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--muted)}
@@ -292,11 +280,9 @@ main{margin-left:var(--rail);position:relative;z-index:1}
 .method b{color:var(--ink2)}
 footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;font-size:11.5px;color:var(--faint);border-top:1px solid var(--line);margin-top:50px}
 
-/* reveal */
 .rv{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
 .rv.in{opacity:1;transform:none}
 
-/* ---------- responsive ---------- */
 @media(max-width:1080px){
   .rail{display:none}
   main{margin-left:0}
@@ -338,7 +324,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   .hero-stats div:nth-child(even){border-right:0}
 }
 
-/* ---------- 00 premise: reading essay ---------- */
 .rail{overflow-y:auto;scrollbar-width:none}
 .rail::-webkit-scrollbar{display:none}
 .rail nav{margin-top:22px}
@@ -404,7 +389,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
 </nav>
 
 <main>
-<!-- ================= HERO ================= -->
 <header class="hero">
   <div class="wrap">
     <div class="kicker">ENERGY ATLAS · 认知铺垫与精力管理</div>
@@ -435,7 +419,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </header>
 
-<!-- ================= 00 PREMISE ================= -->
 <section class="sec" id="premise">
   <div class="wrap">
     <div class="sec-head">
@@ -506,7 +489,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 01 MODEL ================= -->
 <section class="sec" id="model">
   <div class="wrap">
     <div class="sec-head">
@@ -609,7 +591,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 02 DAY ================= -->
 <section class="sec" id="day">
   <div class="wrap">
     <div class="sec-head">
@@ -642,7 +623,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 03 GRAPH ================= -->
 <section class="sec" id="graph">
   <div class="wrap">
     <div class="sec-head">
@@ -664,7 +644,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 04 SCREEN ================= -->
 <section class="sec" id="screen">
   <div class="wrap">
     <div class="sec-head">
@@ -685,7 +664,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 05 AUDIT ================= -->
 <section class="sec" id="audit">
   <div class="wrap">
     <div class="sec-head">
@@ -707,7 +685,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 06 PROTOCOLS ================= -->
 <section class="sec" id="protocols">
   <div class="wrap">
     <div class="sec-head">
@@ -723,7 +700,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 07 DEBATE ================= -->
 <section class="sec" id="debate">
   <div class="wrap">
     <div class="sec-head">
@@ -789,7 +765,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     </div>
 </section>
 
-<!-- ================= 08 START ================= -->
 <section class="sec" id="start">
   <div class="wrap">
     <div class="sec-head">
@@ -836,7 +811,6 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   </div>
 </section>
 
-<!-- ================= 09 SOURCES ================= -->
 <section class="sec" id="sources">
   <div class="wrap">
     <div class="sec-head">
@@ -938,9 +912,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     sleep: { c: C.night, n: '睡眠' }
   };
 
-  /* =========================================================
-     LAYER ACCORDION
-  ========================================================= */
+
+
   document.querySelectorAll('.layer').forEach(function (el) {
     el.addEventListener('click', function (e) {
       if (e.target.closest('a')) return;
@@ -948,9 +921,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     });
   });
 
-  /* =========================================================
-     TIMELINE
-  ========================================================= */
+
+
   var AXIS_START = 6 * 60;
   var WEEKDAY = [
     { s: '06:40', d: 15, cat: 'circadian', lane: 1, title: '起床 · 开帘见光', note: '固定起床，周末不超过 +1 小时；闹钟放远处', src: '节 P106', slug: 'circadian-anchor' },
@@ -1042,7 +1014,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       var style = 'left:' + p.toFixed(2) + '%;width:' + Math.max(w, 0.35).toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c;
       if (dark) style += ';color:#f3eee3';
       if (p + w > 100.05) {
-        // block crosses the axis end: draw clipped head and a wrapped tail
+
         var w1 = 100 - p, w2 = w - w1;
         html += '<button class="tl-block' + (dark ? ' lightc' : '') + (selectedBlock === i ? ' sel' : '') + '" data-i="' + i + '" style="left:' + p.toFixed(2) + '%;width:' + w1.toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c + (dark ? ';color:#f3eee3' : '') + '" title="' + b.title + '">' + (label && w1 >= 6 ? '<span class="lbl">' + label + '</span>' : '<span class="tick"></span>') + '</button>';
         html += '<button class="tl-block' + (dark ? ' lightc' : '') + (selectedBlock === i ? ' sel' : '') + '" data-i="' + i + '" style="left:0%;width:' + w2.toFixed(2) + '%;top:' + (b.lane * 44 + 2) + 'px;background:' + cat.c + (dark ? ';color:#f3eee3' : '') + '" title="' + b.title + '（接次日）"><span class="lbl">' + b.title + '</span></button>';
@@ -1052,7 +1024,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     });
     html += '</div>';
 
-    // diet window
+
     var eat = blocks.filter(function (b) { return b.cat === 'eating'; });
     var first = eat.length ? Math.min.apply(null, eat.map(function (b) { return b.sm; })) : null;
     var last = eat.length ? Math.max.apply(null, eat.map(function (b) { return b.sm + b.d; })) : null;
@@ -1090,7 +1062,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     if (db) db.addEventListener('click', function () {
       showCustom('进食窗口', rangeText(first, last - first), '把一天所有入口食物压进这个窗口：第一口在醒后 1 小时内，最后一口距睡前 3–4 小时。先从 12 小时开始，每 1–2 周缩 1 小时，到 10 小时已足够长期维持；8 小时减重最优但难长期坚持。', '节 P110–119；洛 P66', 'eating-window');
     });
-    if (selectedBlock !== null && blocks[selectedBlock]) { /* keep selection visual only */ }
+    if (selectedBlock !== null && blocks[selectedBlock]) {  }
   }
 
   function showBlock(b) {
@@ -1120,11 +1092,10 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     if (t) openProtocol(t.dataset.slug);
   });
 
-  /* =========================================================
-     GRAPH
-  ========================================================= */
+
+
   var NODES = [
-    // L1 时钟
+
     { id: 'circadian', label: '昼夜节律', l: 1, b: 'pd', d: '约 24 小时的内源节律，由主钟与器官钟共同维持；可被光与进食重置。', s: '节 P7–8', cap: 'circadian-anchor' },
     { id: 'scn', label: 'SCN 主钟', l: 1, b: 'pd', d: '下丘脑约两万细胞的主时钟，经视网膜蓝光信号对表，并指挥全身器官钟。', s: '节 P47', cap: 'circadian-anchor' },
     { id: 'entrain', label: '光牵引', l: 1, b: 'pd', d: '内部时钟每天与自然昼夜循环对齐的过程；晨光把它往前拉，夜光往后推。', s: '节 P30', cap: 'circadian-anchor' },
@@ -1144,7 +1115,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'r90', label: '90 分钟周期', l: 1, b: 'cg', d: '睡眠由约 90 分钟的 NREM–REM 周期组成（个体 70–120 分钟）；用周期安排起床与睡前缓冲，而不是精确算法。', s: '', cap: 'sleep-cycles' },
     { id: 'fixed-wake', label: '固定起床锚', l: 1, b: 'cg', d: '固定起床时间（含周末）是 R90 与节律卡共同的锚；按周期倒推入睡时间，不靠周末补觉。', s: '', cap: 'sleep-cycles' },
 
-    // L2 节律
+
     { id: 'brac', label: '专注块（经验规则）', l: 2, b: 'lo', d: '把工作切成 60–120 分钟一段，段间离开任务休 5–15 分钟。这是常用工作法，不是生理定律。', s: '洛 P45–49, P84', cap: 'ultradian-blocks' },
     { id: 'microbreak', label: '微休息', l: 2, b: 'lo', d: '5–15 分钟离开工位真正换频道；刷手机不是休息；会议 90+15。', s: '洛 P49, P84；萌 P124–126', cap: 'ultradian-blocks' },
     { id: 'wave-chart', label: '精力波点图', l: 2, b: 'zh', d: '每小时给精力打 0–10 分、连记 7 天求均值，画出个人波峰与波谷。是自评记录表，不是量表。', s: '萌 P38–40（记录法）', cap: 'energy-audit' },
@@ -1158,7 +1129,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'meta-awareness', label: '元觉知三问', l: 2, b: 'cg', d: '打开前问“我能得到什么价值？”；停留时问“已经花了多久？边际收益在降吗？”', s: '', cap: 'attention-switch' },
     { id: 'hook', label: '钩子与负空间', l: 2, b: 'cg', d: '给娱乐设一个自然结束点（通话/到站/候诊叫号），日程里留不耗认知资源的空白。', s: '', cap: 'attention-switch' },
 
-    // L3 燃料
+
     { id: 'four-sources', label: '精力三源（洛尔框架）', l: 3, b: 'lo', d: '洛尔的实践模型：体能是地基，情感与思维与之互补。', s: '洛 P11, P150', cap: 'energy-audit' },
     { id: 'physical', label: '体能精力', l: 3, b: 'lo', d: '呼吸、进食、睡眠、间歇、运动；其他三源的地基。', s: '洛 P61–85', cap: 'energy-audit' },
     { id: 'emotional', label: '情感精力', l: 3, b: 'lo', d: '正面情感与关系深度；自信、自控、共情、耐心像肌肉一样可训练。', s: '洛 P86–106', cap: 'stress-circuit-breaker' },
@@ -1167,7 +1138,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'cognitive-distortion', label: '认知扭曲', l: 3, b: 'cg', d: '自动思维里的十种系统性扭曲（非黑即白、以偏概全、读心、应该、贴标签…）；是习惯，不是人格缺陷。', s: '', cap: 'thought-check' },
     { id: 'three-column', label: '三栏法', l: 3, b: 'cg', d: '自动思维 → 扭曲类型 → 理性回应；每天 15 分钟写下来，比只在脑子里想有效。', s: '', cap: 'thought-check' },
 
-    // L4 恢复
+
     { id: 'deliberate-rest', label: '刻意休息', l: 4, b: 'pa', d: '主动规划、用于恢复并为潜意识留出酝酿时间的休息；不是工作的剩余。', s: '休 P56, P181–182', cap: 'deep-play-vacation' },
     { id: 'four-hours', label: '每天四小时', l: 4, b: 'pa', d: '每天 2–3 段 60–120 分钟、合计约 4 小时深度工作；这是高产者的常见上限（观察），不是定律。', s: '休 P47, P54', cap: 'deep-work-four-hours' },
     { id: 'morning-ritual', label: '早晨惯例', l: 4, b: 'pa', d: '前一晚准备、固定动作链、到点坐下不等灵感，只规定最低动作。', s: '休 P58–70', cap: 'deep-work-four-hours' },
@@ -1181,7 +1152,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     { id: 'challenge-response', label: '挑战反应', l: 4, b: 'cg', d: '把心跳加速解读为“我在准备”，而不是“我快不行了”；挑战反应对应更好的表现与更高 DHEA/皮质醇比。', s: '', cap: 'stress-recovery' },
     { id: 'self-compassion', label: '自我关怀', l: 4, b: 'cg', d: '像对朋友说话一样对自己；比自我批判更能坚持，别把它当借口。', s: '', cap: 'stress-recovery' },
 
-    // L5 系统
+
     { id: 'ritual', label: '仪式习惯', l: 5, b: 'lo', d: '定义明确、高度计划化、具体到时间地点动作的自动程序。', s: '洛 P183, P188', cap: 'ritual-design' },
     { id: 'one-thing', label: '一次一项', l: 5, b: 'lo', d: '以 4/8/12 周为检查点，一次只锁定一个改变，起点小到几乎不可能失败。', s: '洛 P188–191', cap: 'ritual-design' },
     { id: 'if-then', label: '如果…就…', l: 5, b: 'lo', d: '为特定情境预设正面行为，替代“我不…”式誓言。', s: '洛 P190', cap: 'ritual-design' },
@@ -1250,7 +1221,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   var fBook = 'all', fLayer = 0, selected = null, hover = null;
   var visible = function (n) { return (fBook === 'all' || n.b === fBook) && (!fLayer || n.l === fLayer); };
 
-  // build SVG DOM
+
   var gEdges = document.createElementNS(SVG_NS, 'g');
   var gNodes = document.createElementNS(SVG_NS, 'g');
   svg.appendChild(gEdges); svg.appendChild(gNodes);
@@ -1315,7 +1286,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
         n.x = Math.max(30, Math.min(W - 30, n.x));
         n.y = Math.max(26, Math.min(H - 26, n.y));
       }
-      // collision
+
       for (i = 0; i < vis.length; i++) {
         n = vis[i];
         for (j = i + 1; j < vis.length; j++) {
@@ -1467,9 +1438,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
   paint();
   renderPanel(null);
 
-  /* =========================================================
-     QUIZ + RADAR
-  ========================================================= */
+
+
   var LAYER_META = [
     { id: 1, name: '时钟', full: '时钟层', msg: '短板在时钟层：先把起床、晨光、最后一餐和咖啡截止变成固定时间点，再谈效率技巧。' },
     { id: 2, name: '节律', full: '节律层', msg: '短板在节律层：先给工作切 60–120 分钟块、加真正离开任务的微休息，并把午后小睡或散步写进日程。' },
@@ -1599,9 +1569,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     if (sl) openProtocol(sl.dataset.slug);
   });
 
-  /* =========================================================
-     PROTOCOL CARDS
-  ========================================================= */
+
+
   var PROTOS = [
     {
       slug: 'energy-audit', num: '01', layer: 'fuel', books: ['lo'], ev: 'm', evn: '中',
@@ -1828,7 +1797,7 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
       fl.appendChild(b);
     });
   }
-  // counts fix: clock=3, rhythm=4, fuel=2, recover=3, system=1
+
   renderProtocols();
   (function () {
     var counts = { all: 0, clock: 0, rhythm: 0, fuel: 0, recover: 0, system: 0 };
@@ -1853,9 +1822,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     setTimeout(function () { el.style.background = 'transparent'; }, 1400);
   }
 
-  /* =========================================================
-     SCREENING & TRIAGE — 量表分流
-  ========================================================= */
+
+
   (function () {
     var main = document.getElementById('screenMain');
     var out = document.getElementById('triageResult');
@@ -2170,9 +2138,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     render();
   })();
 
-  /* =========================================================
-     PLAN CHECKLIST
-  ========================================================= */
+
+
   (function () {
     var KEY = 'energy-atlas-plan-v1';
     var boxes = document.querySelectorAll('#plan input[type=checkbox]');
@@ -2193,9 +2160,8 @@ footer{padding:40px 0 60px;display:flex;justify-content:space-between;gap:20px;f
     update();
   })();
 
-  /* =========================================================
-     SCROLL SPY + REVEAL
-  ========================================================= */
+
+
   (function () {
     var secs = Array.prototype.slice.call(document.querySelectorAll('main section.sec'));
     var links = Array.prototype.slice.call(document.querySelectorAll('#railnav a, #topnav a'));
